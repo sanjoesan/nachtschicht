@@ -9,7 +9,11 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 - `src/lampen.js` Scheinwerfer und Rückleuchten
 - `src/marken.js` Aufkleber mit erfundenen Marken
 - `src/stadt.js` Menschen, Gebäude und Straßenobjekte
-- `src/motor.js` Wiedergabe und Überblendung der Motoraufnahmen
+- `src/motor.js` Wiedergabe und Überblendung der gerechneten Motorklänge
+- `src/motorton.js` gerechnete Motorklänge (erzeugt)
+- `tools/motor_sim.c`, `tools/motor_bau.py` Gasdynamik von 20 Motoren; bauen mit
+  `cc -O3 -march=native -ffast-math -fno-finite-math-only tools/motor_sim.c -o <Ordner>/motor_sim -lm` und `python3 tools/motor_bau.py <Ordner>`
+- `manifest.webmanifest`, `sw.js`, `icon*` App zum Installieren, offline spielbar
 - `src/musik.js` sechs Rock- und sieben Hip-Hop-Instrumentals sowie Spielgeräusche
 - `src/samples0.js` bis `src/samples2.js` eingebettete Mono-Aufnahmen (22,05 kHz, logarithmisch komprimiert). Zuordnung, Bearbeitung und Quellen in [AUDIO.md](AUDIO.md)
 - `src/pad.js` Controller

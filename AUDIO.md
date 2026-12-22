@@ -1,34 +1,6 @@
 # Nachtschicht – Tonquellen
 
-Die Stützstellen der 11 Motorbänke sind geschätzt. Mehrere Spielautos teilen sich eine Aufnahme. Die Quellenangaben entsprechen den Angaben der jeweiligen Dateiseiten. Die Musik besteht aus 13 eigenen instrumentalen Arrangements mit Einzelklängen.
-
-Motoren: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
-
-Ausschnitte über Wikimedia Commons, gekürzt, gefiltert, normalisiert, in Mono umgewandelt und als Schleifen bearbeitet.
-
-kreisel: Mazda RX-7 | Taz Ringer | https://commons.wikimedia.org/wiki/File:Mazda_RX-7_-_engine_and_exhaust_sound_(YouTube_4z0y1H2REvE).opus | ab 261.5, 62, 242.2 s
-
-motte cibo: Mazda MX-5 Miata | Ride in Japan | https://commons.wikimedia.org/wiki/File:Mazda_MX-5_Miata_-_engine_and_exhaust_sound_(YouTube_wKeTXxwpkS0).opus | ab 545.7, 369.5, 453.4 s
-
-kuro: Nissan Skyline GT-R | LowFps | https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_-_engine_and_exhaust_sound_(YouTube_NpqxDM7pejs).opus | ab 17.9, 14.9, 47.5, 245.2 s
-
-zephyr tyrann: Nissan 350Z | KG's Garage | https://commons.wikimedia.org/wiki/File:Nissan_350Z_-_engine_and_exhaust_sound_(YouTube_zNpHriHrNl0).opus | ab 183.7, 153.7, 157.9 s
-
-lionet levant: Renault Mégane RS | Electric Auto Sport | https://commons.wikimedia.org/wiki/File:Renault_Mégane_RS_-_engine_and_exhaust_sound_(YouTube_TplQIptv-ME).opus | ab 61.7, 38.5, 34 s
-
-kite vektor nion: Nissan Sentra with Borla exhaust | Pasión B13 | https://commons.wikimedia.org/wiki/File:Nissan_Sentra_with_Borla_exhaust_-_engine_and_exhaust_sound_(YouTube_qNDcQh6lyog).opus | ab 13.4, 48.8, 182.1 s
-
-aeon: Toyota Supra (A80) | Fabio Rojas Pichardo | https://commons.wikimedia.org/wiki/File:Toyota_Supra_(A80)_-_engine_and_exhaust_sound_(YouTube_YlRjnMnHRO4).opus | ab 19.1, 18.4, 4.8 s
-
-boxer: Subaru Impreza STI with modified exhaust | Great Explorer | https://commons.wikimedia.org/wiki/File:Subaru_Impreza_STI_with_modified_exhaust_-_engine_and_exhaust_sound_(YouTube_7c4BSSRq3bo).opus | ab 40.6, 219.5, 269.9, 332.2 s
-
-umbra: Mitsubishi Lancer Evolution VI | prone | https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_Evolution_VI_-_engine_and_exhaust_sound_(YouTube_p2UANOqploM).opus | ab 75.8, 79.7, 39.4 s
-
-sol tegra raska selene: Honda S2000 | Y Racing | https://commons.wikimedia.org/wiki/File:Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus | ab 116.6, 51.6, 101.8, 77.4 s
-
-spurt zett: Volkswagen Golf GTI | 9000 Giri • Elaborazioni Auto Sportive | https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_GTI_-_engine_and_exhaust_sound_(YouTube_NrA1GgbjFRg).opus | ab 86, 273.4, 270.3 s
-
-
+Die Motoren sind keine Aufnahmen. `tools/motor_sim.c` rechnet für jedes der 20 Autos Verbrennung, Ventile und die Druckwellen in Krümmer, Turbine, Schalldämpfer und Endrohr, einmal mit Serien- und einmal mit Rennanlage. Maße und Zündfolgen stehen in `tools/motor_bau.py`, das Ergebnis in `src/motorton.js`. Auch die Fehlzündungen sind so entstanden. Die Musik besteht aus 13 eigenen instrumentalen Arrangements mit Einzelklängen.
 
 Effekte und Instrumente: CC0 https://creativecommons.org/publicdomain/zero/1.0/
 

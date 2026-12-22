@@ -21898,6 +21898,14 @@ void main() {
     let h = Gc(s, t.gas, e, !r.manual),
       u = a.grip * Gr[a.drive];
     ((s.spin = 0), h > u && ((s.spin = lt(h / u - 1, 0.1, 1)), (h = u * 0.95)));
+    /* Burnout: Gas und Bremse im Stand, die Antriebsräder drehen durch */
+    s.burn = s.me && !s.air && t.gas > 0.5 && (t.hand || t.brake > 0.5) && s.sp > -0.5 && s.sp < (s.burn ? 6 : 3.5) ? 1 : 0;
+    if (s.burn) {
+      ((s.spin = 1), (s.rpm = de(s.rpm, 0.86 + 0.07 * Math.sin(s.s + performance.now() * 0.011), 60, e)), (s.sp = de(s.sp, 0, 5, e)));
+      a.drive !== "F" && ((s.h -= s.st * 1.35 * e), (s.psi = s.h));
+      ((s.om = 0), (s.beta = 0), (s.drift = 0), (s.acc = 0), qn(s, i), Wn(s, i, e, n, 1), df(s, i, e, n), (s.pitch = de(s.pitch, 0.02, 7, e)));
+      return;
+    }
     let f = t.nos && s.nos > 0 && s.sp > 3 && !r.noNos;
     s.nosOn = f;
     let m = (a.A * vs(a.top / xi(a, 6)) * gs[6]) / (a.top * a.top);
@@ -22403,6 +22411,8 @@ void main() {
           this.cd += t;
           let u = this.me;
           u.gas = e.gas;
+          u.burn = e.gas > 0.5 && (e.hand || e.brake > 0.5) ? 1 : 0;
+          u.spin = u.burn ? 1 : 0;
           let f = Math.floor(this.cd - 0.6);
           (f !== this._n && f >= 0 && f < 3 && ((this._n = f), this.ev.push({ t: "count", n: 3 - f })),
             this.mode === "drag"
@@ -22431,11 +22441,11 @@ void main() {
             noNos: this.mode === "drift" || i.fin,
           }),
           (this.topSpeed = Math.max(this.topSpeed, i.sp)));
-        let l = [0.05, 0.075, 0.06, 0.035][this.diff || 0] || 0.05;
+        let l = [0.08, 0.09, 0.055, 0.035][this.diff || 0] || 0.05;
         for (let u of this.cars) {
           if (u.me) continue;
           let f = (i.prog - u.prog) / 170,
-            m = [0.03, 0.07, 0.1, 0.13][this.diff || 0];
+            m = [0.012, 0.032, 0.08, 0.13][this.diff || 0];
           ((u.rb = u.fin ? 0.7 : 1 + (f > 0 ? Math.min(1, f) * m : Math.max(-1, f) * l * 1.9)), yf(u, t, this));
         }
         (this.spawnTraffic(), this.stepTraffic(t), this.collide(), this.styleStep(t, r));
@@ -23799,10 +23809,10 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       adapt(t) {
         ((this.acc = (this.acc || 0) * 0.94 + t * 0.06),
           (this.tk = (this.tk || 0) + 1),
-          !(this.tk < 90) &&
-            (this.acc > 24 && this.scale > 0.6
-              ? ((this.scale = Math.max(0.6, this.scale - 0.12)), this.size(), (this.tk = 0))
-              : this.acc < 17.4 && this.scale < 1 && this.tk > 900 && ((this.scale = Math.min(1, this.scale + 0.08)), this.size(), (this.tk = 0))));
+          !(this.tk < 50) &&
+            (this.acc > 20.5 && this.scale > 0.55
+              ? ((this.scale = Math.max(0.55, this.scale * lt(Math.sqrt(17 / this.acc), 0.75, 0.93))), this.size(), (this.tk = 0))
+              : this.acc < 17.4 && this.scale < 1 && this.tk > 700 && ((this.scale = Math.min(1, this.scale + 0.08)), this.size(), (this.tk = 0))));
       }
       pass(t, e) {
         ((this.qm.material = t), this.r.setRenderTarget(e), this.r.render(this.qs, this.qc));
@@ -23851,7 +23861,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           r = this.q;
         (n.info.reset(), e.layers.enable(1));
         let a = r.ref && this.ref && !i.noRef;
-        if (((Ri.uRefOn.value = a ? 1 : 0), a && this.mirror(t, e, i.P, i.N), !r.bloom)) {
+        if (((Ri.uRefOn.value = a ? 1 : 0), a && (i.jetzt || (this.takt = !this.takt)) && this.mirror(t, e, i.P, i.N), !r.bloom)) {
           (n.setRenderTarget(null), n.render(t, e));
           return;
         }
@@ -30413,11 +30423,17 @@ void main(){
   /*#include samples0.js*/
   /*#include samples1.js*/
   /*#include samples2.js*/
+  /*#include motorton.js*/
   /*#include motor.js*/
   /*#include musik.js*/
   /*#include quietsch.js*/
   /*#include reifen.js*/
   /*#include pad.js*/
+  /* Als App: Offline-Speicher und Installieren-Knopf */
+  var APP = { frage: null, web: (location.protocol === "https:" || location.hostname === "localhost") && window.top === window.self && !!document.querySelector('link[rel="manifest"]'), da: matchMedia("(display-mode: fullscreen),(display-mode: standalone)").matches || navigator.standalone === !0, ios: /iphone|ipad|ipod/i.test(navigator.userAgent) };
+  APP.web && "serviceWorker" in navigator && addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  addEventListener("beforeinstallprompt", (t) => { t.preventDefault(); APP.frage = t; window.app && window.app.state === "menu" && window.app.ui.scr === "settings" && window.app.ui.settings(); });
+  addEventListener("appinstalled", () => { APP.frage = null; APP.da = !0; });
   var fl = class {
       constructor() {
         ((this.on = !1), (this.vm = 0.55), (this.vs = 0.8));
@@ -30431,9 +30447,17 @@ void main(){
         if (!t) return;
         let e = (this.c = new t({ latencyHint: "interactive" })),
           i = e.createDynamicsCompressor();
-        ((i.threshold.value = -14),
-          (i.ratio.value = 5),
-          i.connect(e.destination),
+        /* Summe: langsamer Kompressor lässt Schläge durch, danach weiche Begrenzung */
+        let an = e.createGain(),
+          gr = e.createWaveShaper(),
+          ku = new Float32Array(1025);
+        for (let o = 0; o < 1025; o++) { let c = (o / 512 - 1) * 1.6, h = Math.abs(c); ku[o] = Math.sign(c) * (h < 0.7 ? h : 0.7 + 0.29 * Math.tanh((h - 0.7) / 0.29)); }
+        ((gr.curve = ku), (an.gain.value = 1.35 / 1.6), i.connect(an), an.connect(gr), gr.connect(e.destination));
+        ((i.threshold.value = -15),
+          (i.knee.value = 12),
+          (i.ratio.value = 3.5),
+          (i.attack.value = 0.018),
+          (i.release.value = 0.16),
           (this.sfx = e.createGain()),
           this.sfx.connect(i),
           (this.mus = e.createGain()),
@@ -30456,8 +30480,20 @@ void main(){
           (this.lp.type = "lowpass"),
           (this.lp.frequency.value = 1500),
           (this.lp.Q.value = 0.5));
-        i.connect(this.lp); this.lp.connect(this.eg); this.eg.connect(this.sfx);
-        this.kb=e(.65); this.kb.connect(this.sfx);
+        let bq = (o, c, h, u = 0) => { let f = t.createBiquadFilter(); return ((f.type = o), (f.frequency.value = c), (f.Q.value = h), (f.gain.value = u), f); },
+          kette = (...o) => o.reduce((c, h) => (c.connect(h), h)),
+          ws = t.createWaveShaper(),
+          kv = new Float32Array(2049);
+        for (let o = 0; o < 2049; o++) { let c = (o / 1024 - 1) * 2.4; kv[o] = (Math.tanh(c * 1.1 + 0.12) - Math.tanh(0.12)) * 0.95; }
+        ((ws.curve = kv), (ws.oversample = "2x"));
+        /* Auspuff: Last treibt die Sättigung, danach Wucht unten und Biss oben */
+        kette(i, (this.vor = e(1)), ws, bq("highpass", 30, 0.7), (this.wucht = bq("lowshelf", 125, 0.7, 6)), (this.koerper = bq("peaking", 330, 0.8, 2)), (this.biss = bq("peaking", 2100, 0.7, 0)), this.lp, this.eg, this.sfx);
+        /* Ansaugung, Knaller, Lader */
+        kette((this.lx = e(1)), (this.lf = bq("lowpass", 1600, 0.6)), (this.lg = e(0)), this.sfx);
+        kette((this.kb = e(0.8)), bq("lowshelf", 110, 0.7, 5), bq("peaking", 1500, 0.7, 4), this.sfx);
+        this.kp = knallPuffer(t);
+        let os = () => { let o = t.createOscillator(), c = e(0); return (o.connect(c), c.connect(this.sfx), o.start(), { f: o, g: c }); };
+        ((this.pf = os()), (this.pf2 = os()));
         const loop=(key,frequency,type="lowpass")=>{
           let u=t.createBufferSource(), f=t.createBiquadFilter(), g=e(0);
           u.buffer=aufnahme(t,key); u.loop=true;
@@ -30478,6 +30514,10 @@ void main(){
           (() => {
             let o = t.createConvolver();
             ((o.buffer = tunnelHall(t)), this.rb.connect(this.hall), this.eg.connect(this.hall), this.kb.connect(this.hall), this.hall.connect(o), o.connect(this.sfx));
+            /* Häuserschlucht: leiser, kurzer Nachhall macht den Motor groß */
+            let c = t.createConvolver(), h = t.createBuffer(2, Math.floor(t.sampleRate * 0.7), t.sampleRate), u = (this.gasse = e(0.16));
+            for (let k = 0; k < 2; k++) { let y = h.getChannelData(k), l = 0; for (let j = 0; j < y.length; j++) { let q = j / t.sampleRate; l += 0.34 * (Math.random() * 2 - 1 - l); y[j] = q < 0.017 ? 0 : l * Math.exp(-q * 7.5); } for (let q of [0.019, 0.031, 0.047, 0.066]) y[Math.floor((q + k * 0.005) * t.sampleRate)] += 0.9 - q * 8; }
+            ((c.buffer = h), this.eg.connect(u), this.kb.connect(u), this.rb.connect(u), u.connect(c), c.connect(this.sfx));
           })(),
           (this.volk = loop("crowd",4200)),
           (this.wind = loop("wind",1200)),
@@ -30500,12 +30540,13 @@ void main(){
         });
         this.mid = t + st;
         let e = (this.mo = motorBau(this.c, t, st)),
-          i = (n) => {
+          w = this.c.currentTime + 0.02,
+          i = (n, h) => {
             let r = this.c.createBufferSource(),
               a = this.c.createGain();
-            return ((r.buffer = n.b), (r.loop = !0), (a.gain.value = 0), r.connect(a), a.connect(this.mx), r.start(0, Math.random() * n.b.duration), { s: r, g: a, rpm: n.rpm });
+            return ((r.buffer = n.b), (r.loop = !0), (r.playbackRate.value = e.E.idle / n.rpm), (a.gain.value = 0), r.connect(a), a.connect(h), r.start(w), { s: r, g: a, rpm: n.rpm });
           };
-        this.quellen=this.qa=e.an.map(i);
+        ((this.qa = e.an.map((n) => i(n, this.mx))), (this.qs = e.aus.map((n) => i(n, this.mx))), (this.ql = e.luft.map((n) => i(n, this.lx))), (this.quellen = [...this.qa, ...this.qs, ...this.ql]));
         this.boost=0; this.lg0=0;
       }
       nachbar(t) {
@@ -30521,7 +30562,7 @@ void main(){
         let e = this.c.currentTime,
           i = (o, c, h = 0.045) => o.setTargetAtTime(c, e, h);
         if (!t) {
-          for (let o of [this.eg, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
+          for (let o of [this.eg, this.lg, this.pf.g, this.pf2.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
             (o.gain.cancelScheduledValues(e), o.gain.setTargetAtTime(0, e, 0.12));
           return;
         }
@@ -30532,33 +30573,47 @@ void main(){
           m = drehzahl(a, r),
           x = this.mo.st,
           begr = r > 0.985 && t.gas > 0.5 && !t.shift && (this.bz = (this.bz || 0) + 0.016) % 0.075 < 0.034 ? 0.12 : 1,
-          v = (this.lg0 = de(this.lg0 ?? 0, t.shift ? 0.1 : t.gas * begr, begr < 1 || t.shift ? 34 : 18, 0.016)),
-          d = stufenMix(this.qa, m);
-        this.qa.forEach((o,j)=>{
-          i(o.s.playbackRate,Math.max(.63,m/o.rpm),.028);
-          i(o.g.gain,d[j],.03);
-        });
-        const cam=a.cam ? be(a.cam-180,a.cam+180,m) : 0;
-        i(this.lp.frequency,900+1800*r+v*(2900+3500*r)+450*x+800*cam,.034);
-        this.boost=de(this.boost||0,t.gas*be(.2,.6,r),t.gas>.3?2.6:7,.016);
+          kl = t.kl || { au: 0, tu: 0, ge: 0 },
+          v = (this.lg0 = de(this.lg0 ?? 0, t.shift ? 0.05 : t.gas * begr, begr < 1 || t.shift ? 38 : 20, 0.016)),
+          mische = (S, k, n) => { let g = stufenMix(S, m); S.forEach((o, c) => { i(o.s.playbackRate, m / o.rpm, 0.02); i(o.g.gain, g[c] * k, n); }); };
+        /* Begrenzer: Zündung setzt aus, der Rest verbrennt im Auspuff */
+        begr < 1 && !this.bg && x > 0 && this.play("pop", 0.3 + 0.16 * x);
+        this.bg = begr < 1;
+        mische(this.qa, Math.sqrt(v), 0.02);
+        mische(this.qs, Math.sqrt(1 - v) * (0.34 + 0.09 * x), 0.03);
+        mische(this.ql, 1, 0.03);
+        let hoch = a.cam && m > a.cam ? 1 : 0,
+          lader = Math.max(a.tu || 0, kl.tu ? 0.45 + 0.2 * kl.tu : 0);
+        (i(this.vor.gain, 1.5 + v * (1.3 + 0.55 * x) + 0.5 * r, 0.03),
+          i(this.wucht.gain, 1.5 + 4.5 * be(0.15, 0.45, r) + 0.9 * x - 1.5 * r, 0.08),
+          i(this.koerper.gain, 11 - 9 * be(0.15, 0.5, r), 0.08),
+          i(this.biss.gain, 11 - 12 * be(0.14, 0.4, r) + v * (1.5 + 1.1 * x) * (0.5 + r) + 2 * hoch, 0.05),
+          i(this.lp.frequency, 1500 + 1500 * r + 500 * x + v * (3200 + 5200 * r + 1500 * x), 0.03),
+          i(this.lg.gain, n * v * (0.14 + 0.75 * r) * [0.5, 1.6, 1.8, 2][x] * (hoch ? 1.3 : 1) * (lader ? 0.7 : 1), 0.03),
+          i(this.lf.frequency, (x ? 1500 : 700) + 1800 * r, 0.05));
+        this.boost = de(this.boost || 0, t.gas * be(0.2, 0.6, r), t.gas > 0.3 ? 2.6 : 7, 0.016);
+        let pff = 1900 + this.boost * 5400 + r * 1300,
+          pl = n * lader * this.boost * this.boost * (x ? 1.5 : 1);
+        (i(this.pf.g.gain, pl * 0.016, 0.05), i(this.pf.f.frequency, pff, 0.06), i(this.pf2.g.gain, pl * 0.007, 0.05), i(this.pf2.f.frequency, pff * 1.51, 0.06));
         let q = t.reifen || { kurve: 0, bremse: 0, antrieb: 0, drift: 0 },
           B = this.reifen,
-          hell = Math.max(q.kurve * 0.55, q.bremse * 0.8, q.drift * 0.75, q.antrieb * 0.6) * n,
-          tief = Math.max(q.kurve * 0.4, q.drift, q.antrieb * 0.75, q.bremse * 0.3) * n,
+          hell = Math.max(q.kurve * 0.55, q.bremse * 0.8, q.drift * 0.78, q.antrieb * 0.72) * n,
+          tief = Math.max(q.kurve * 0.4, q.drift, q.antrieb * 1.05, q.bremse * 0.3) * n,
           stark = Math.max(hell, tief),
           tempo = lt(t.sp / 60, 0, 1);
         (i(B[0].g.gain, lt(hell * hell * 2.3, 0, 1.25), 0.05),
           i(B[0].s.playbackRate, 0.9 + 0.14 * tempo + 0.1 * q.bremse - 0.06 * q.drift + 0.025 * Math.sin(e * 1.7) + 0.015 * Math.sin(e * 5.3), 0.09),
           i(B[1].g.gain, tief * tief * 0.8, 0.06),
           i(B[1].s.playbackRate, 0.74 + 0.1 * q.drift + 0.1 * tempo + 0.03 * Math.sin(e * 1.1 + 2), 0.1),
-          i(B[2].g.gain, stark * 0.32, 0.05),
+          i(B[2].g.gain, stark * 0.32 + q.antrieb * 0.35 * n, 0.05),
           i(B[2].s.playbackRate, 0.7 + 0.6 * tempo, 0.1),
           i(B[3].g.gain, n * tempo * 0.42 * (t.air ? 0 : 1), 0.06),
           i(B[3].s.playbackRate, 0.6 + 0.9 * tempo, 0.1),
           i(B[4].g.gain, n * (t.nearS || 0) * t.near * t.near * 0.7, 0.07),
           i(B[4].s.playbackRate, 0.93, 0.1),
           this.rpan.pan && i(this.rpan.pan, lt(t.pan || 0, -1, 1), 0.08),
-          i(this.eg.gain,n*(.38+.48*v+.13*r+.05*x)*(1-.2*stark),.025),
+          i(this.eg.gain, n * (0.2 + 0.17 * v + 0.08 * r) * (1 + 0.07 * x) * (1 - 0.18 * lt(stark, 0, 1)), 0.022),
+          i(this.mus.gain, this.vm * 0.62 * (1 - 0.22 * v), 0.15),
           i(this.hall.gain, t.tunnel ? 0.5 : 0, 0.25),
           i(this.volk.g.gain, n * (t.volk || 0) * 0.3, 0.3),
           i(this.volk.f.frequency, 4200 + 300 * Math.sin(e * 2.3), 0.1),
@@ -30573,6 +30628,11 @@ void main(){
       }
       play(t, e = 1) {
         if(!this.on) return;
+        if (t === "pop") {
+          let i = this.c.createBufferSource(), n = this.c.createGain(), r = this.c.currentTime + Math.random() * 0.02;
+          ((i.buffer = this.kp[Math.floor(Math.random() * this.kp.length)]), (i.playbackRate.value = 0.85 + Math.random() * 0.5), (n.gain.value = e * (0.7 + Math.random() * 0.6)), i.connect(n), n.connect(this.kb), i.start(r));
+          return;
+        }
         const sound=EFFEKTE[t];
         if(!sound) return;
         const [key,gain,rate=1]=sound;
@@ -30782,7 +30842,7 @@ void main(){
         [A, B, X, Y, LT, RT, LB, RB, VW, ME] = PAD.ps ? ["\u2715", "\u25CB", "\u25A1", "\u25B3", "L2", "R2", "L1", "R1", "Create", "Options"] : ["A", "B", "X", "Y", "LT", "RT", "LB", "RB", "Ansicht", "Men\xFC"],
         z = [];
       m === "drag" ? (z = [["Spur wechseln", q("Stick links")], ["Gas", q(RT)], ["Schalten", q(RB) + " hoch " + q(LB) + " runter"], ["Nitro", q(X)]])
-        : (z.push(["Lenken", q("Stick links")]), e.auto || z.push(["Gas", q(RT)]), z.push(["Bremse", q(LT)], ["Drift", q(A)]), m !== "drift" && z.push(["Nitro", q(X)]),
+        : (z.push(["Lenken", q("Stick links")]), e.auto || z.push(["Gas", q(RT)]), z.push(["Bremse", q(LT)], ["Drift", q(A)]), kurz || z.push(["Burnout im Stand", q(RT, A)]), m !== "drift" && z.push(["Nitro", q(X)]),
           (e.gear !== "auto" || !kurz) && z.push(["Schalten", q(RB) + " hoch " + q(LB) + " runter"]), z.push(["Zur\xFCcksetzen", q(VW)]));
       z.push(["Kamera", q(Y)], ["Pause", q(ME)], ["Diese Tafel", q("Stick rechts dr\xFCcken")]);
       kurz || z.push(["Men\xFC", q("Stick links") + " " + q(A)], ["Men\xFC zur\xFCck", q(B)], ["Reiter wechseln", q(LB, RB)], ["Auto drehen", q("Stick rechts")]);
@@ -30791,7 +30851,7 @@ void main(){
     let k = (...t) => t.map((q) => `<kbd>${q}</kbd>`).join(""),
       Z = [["Lenken", k("\u2190", "\u2192") + " oder " + k("A", "D")]];
     m === "drag" ? (Z = [["Spur wechseln", k("\u2190", "\u2192")], ["Gas", k("\u2191") + " oder " + k("W")], ["Schalten", k("E") + " hoch " + k("Q") + " runter"], ["Nitro", k("Umschalt")]])
-      : (e.auto || Z.push(["Gas", k("\u2191") + " oder " + k("W")]), Z.push(["Bremse", k("\u2193") + " oder " + k("S")], ["Drift", k("Leertaste")]),
+      : (e.auto || Z.push(["Gas", k("\u2191") + " oder " + k("W")]), Z.push(["Bremse", k("\u2193") + " oder " + k("S")], ["Drift", k("Leertaste")]), kurz || Z.push(["Burnout im Stand", "Gas + Drift"]),
         m !== "drift" && Z.push(["Nitro", k("Umschalt")]), (e.gear !== "auto" || !kurz) && Z.push(["Schalten", k("E") + " hoch " + k("Q") + " runter"]), Z.push(["Zur\xFCcksetzen", k("R")]));
     Z.push(["Kamera", k("C")], ["Pause", k("Esc")], ["Diese Tafel", k("H")]);
     kurz || Z.push(["Men\xFC", k("\u2190", "\u2191", "\u2193", "\u2192") + " " + k("Enter")], ["Men\xFC zur\xFCck", k("Esc")]);
@@ -30964,7 +31024,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }
@@ -31754,6 +31814,9 @@ void main(){
           case "zurueck":
             this.state === "race" && this.R.state === "run" && !this.R.done && this.R.mode !== "drag" && !(this.R.t - (this.rz ?? -9) < 1.5 && this.R.t > (this.rz ?? 0)) && ((this.rz = this.R.t), this.R.reset());
             break;
+          case "appinst":
+            APP.frage && (APP.frage.prompt(), (APP.frage = null), i.settings());
+            break;
           case "resume":
             ((this.paused = !1),
               i.clear(),
@@ -31947,7 +32010,7 @@ void main(){
           c = this.meP,
           h = (f) => gt(o[f], c[f], 0.74),
           u = { ...o, A: h("A"), top: h("top"), grip: h("grip"), brake: h("brake"), nosA: h("nosA"), nosCap: h("nosCap"), shift: h("shift") };
-        return { name: t, car: a, look: Zc(t, e), P: u, skill: n + r };
+        return { name: t, car: a, look: Zc(t, e), P: u, skill: n + r * [2.6, 2.3, 1.2][this.stufe ?? 1] };
       }
       startEvent(t) {
         let e = Nt.d.set;
@@ -31955,9 +32018,9 @@ void main(){
       }
       evCfg(t, e) {
         let i = Nt.d.set,
-          n = i.diff,
+          n = (this.stufe = i.diff),
           r = t.p,
-          a = [0.74, 0.82, 0.91][n] + r * 0.05 + (t.boss ? 0.012 : 0),
+          a = [0.67, 0.75, 0.89][n] + r * [0.03, 0.045, 0.06][n] + (t.boss ? 0.012 : 0),
           l = t.names.slice(0, e.opps),
           o = Oi[e.track],
           c = Kn(e.track, e.rev),
@@ -31977,8 +32040,8 @@ void main(){
           car: Nt.d.car,
           look: this.lk(),
           P: this.meP,
-          target: e.mode === "trial" ? Wc(c, this.meP, e.laps) * [1.24, 1.15, 1.08][n] : 0,
-          driftGoal: u * gt(6e3, 15e3, r) * [0.65, 1, 1.3][n],
+          target: e.mode === "trial" ? Wc(c, this.meP, e.laps) * [1.34, 1.24, 1.1][n] : 0,
+          driftGoal: u * gt(6e3, 15e3, r) * [0.5, 0.75, 1.2][n],
         });
       }
       startQuick() {
@@ -31994,7 +32057,7 @@ void main(){
           (this.meP = r));
         let a = e ? sn() : 95,
           l = Kn(t.track, t.rev),
-          o = [0.77, 0.86, 0.95][t.diff],
+          o = ((this.stufe = t.diff), [0.7, 0.785, 0.94][t.diff]),
           c = ["Jola", "Moritz", "Dschinn", "Ruck", "Nadja", "Pavel", "Lux", "M\xFCcke", "Anouk", "Tilda", "Malu", "Bruno"].sort(
             () => Math.random() - 0.5,
           ),
@@ -32017,8 +32080,8 @@ void main(){
           car: i,
           look: n,
           P: r,
-          target: t.mode === "trial" ? Wc(l, r, u) * [1.24, 1.15, 1.08][t.diff] : 0,
-          driftGoal: m * (e ? gt(6e3, 15e3, a / 111) : 13e3) * [0.65, 1, 1.3][t.diff],
+          target: t.mode === "trial" ? Wc(l, r, u) * [1.34, 1.24, 1.1][t.diff] : 0,
+          driftGoal: m * (e ? gt(6e3, 15e3, a / 111) : 13e3) * [0.5, 0.75, 1.2][t.diff],
         });
       }
       async launch(t) {
@@ -32457,7 +32520,7 @@ void main(){
                 let f = o.pt(u * o.S.wx, 0, o.S.zR, this._v || (this._v = new Z()));
                 (i.mark(l * 2 + (u > 0 ? 0 : 1), f.x, f.z, a.h, 0.1, Math.min(0.62, h * 0.7), a.gy),
                   h > 0.3 &&
-                    Math.random() < t * (r ? 22 : 52) * h &&
+                    Math.random() < t * (r ? 22 : 52) * h * (a.burn ? 1.6 : 1) &&
                     i.smoke(f.x, f.z, Math.sin(a.psi || a.h) * a.sp, Math.cos(a.psi || a.h) * a.sp, 0.2 * h, 0.72, 0.75, 0.78, a.y));
               }
             else (i.mark(l * 2, 0, 0, 0, 0, 0), (i.last[l * 2] = i.last[l * 2 + 1] = null));
@@ -32616,7 +32679,7 @@ void main(){
           rpm: e.done ? i.rpm * (0.35 + 0.65 * l) : i.rpm,
           gas: i.out || e.done ? 0 : i.gas,
           sp: Math.abs(i.sp),
-          reifen: e.done || i.out ? null : e.state === "grid" ? { kurve: 0, bremse: 0, drift: 0, antrieb: e.mode === "drag" && i.rpm > 0.8 ? 0.5 : 0 } : reifenLast(i, e.tr.k[i.i || 0]),
+          reifen: e.done || i.out ? null : e.state === "grid" ? { kurve: 0, bremse: 0, drift: 0, antrieb: i.burn ? 1 : e.mode === "drag" && i.rpm > 0.8 ? 0.5 : 0 } : reifenLast(i, e.tr.k[i.i || 0]),
           air: i.air,
           nearS: n && r < 45 ? Math.max(...Object.values(reifenLast(n, e.tr.k[n.i || 0]))) : 0,
           tunnel: e.tr.tunnels.some((o) => i.s > o[0] && i.s < o[1]),
