@@ -1,0 +1,121 @@
+  /* ------------------------------------------------------------------
+     Tokio: Themen, Höhenprofil und eigene Bauten für die OSM-Strecken
+     ------------------------------------------------------------------ */
+  var tokioListe = (ce) =>
+    TOKIO.map((d) => ce(d.id, d.name, d.type, d.theme, d.type === "drag" ? 2600 : 60, d.pts, { W: d.W || 9, len: d.len, echt: d }));
+  var TOKIO_THEMEN = {
+    shuto: { // Stadtautobahn zwischen Hochhäusern
+      edges: ["jersey", "schall", "jersey", "schall", "rail2", "schall"], fog: "#141a2b", fd: .0027, lamp: "#ffc88a", amb: "#1c2438", sky: [44, 128], acc: "#ff4a6a", acc2: "#36c5ff",
+      wall: "#6a7278", wall2: "#8a9298", walk: "#3a4046", edge: "jersey", both: 1, bw: [13, 26], bh: [22, 52], mix: ["bld"], styles: [0, 0, 1, 4, 1, 0], tints: ["#4a5560", "#5b5a60", "#3b4656", "#6a6660"],
+      sign: 2.3, cross: 0, bridge: 0, gantry: 1, neonEdge: .3, tokio: 1,
+    },
+    bucht: { // Hafenautobahn und Regenbogenbrücke
+      edges: ["jersey", "rail2", "schall", "jersey", "rail2"], fog: "#121c2e", fd: .0021, lamp: "#ffd9a8", amb: "#1a2640", sky: [36, 110], acc: "#5ae0ff", acc2: "#ff5ab0",
+      wall: "#747c84", wall2: "#949ca4", walk: "#343b44", edge: "jersey", both: 1, bw: [18, 32], bh: [18, 44], mix: ["bld", "bld", "hall", "tree"], styles: [0, 4, 1, 2], tints: ["#4a5868", "#56606a", "#5e5c5a"],
+      sign: 1.1, cross: 0, bridge: 0, gantry: 1, neonEdge: .16, tokio: 1,
+    },
+  };
+  /* Höhenprofil: aus den OSM-Ebenen (Tunnel, Boden, Hochstraße) wird eine fahrbare Linie */
+  function tokioProfil(t) {
+    let d = t.def.echt, n = t.N, f = t.L / d.len0, h = new Float32Array(n), dr = (s) => (t.rev ? t.L - s * f : s * f), paar = (a) => [dr(a[0]), dr(a[1])].sort((x, y) => x - y);
+    t.wasser = (d.wasser || []).map(paar);
+    t.bruecke = d.bruecke ? paar(d.bruecke) : null;
+    t.tunnels = [];
+    for (let a of d.hoch) {
+      let [x, y] = paar(a);
+      for (let i = Math.max(0, Math.floor(x / t.ds)); i <= Math.min(n - 1, y / t.ds); i++) h[i] = a[2];
+      a[2] < 0 && y - x > 44 && t.tunnels.push([Math.max(x + 6, t.closed ? 6 : 200), Math.min(y - 6, t.L - (t.closed ? 6 : 230))]);
+    }
+    t.tunnels = t.tunnels.filter((a) => a[1] - a[0] > 32).sort((a, b) => a[0] - b[0]);
+    let z = Me(Bn(d.id) + 3), wl = z() * 6, w = 24;
+    for (let g = 0; g < 3; g++) {
+      let k = new Float32Array(n), sum = 0, c = 0;
+      for (let i = 0; i < n; i++) {
+        sum = 0; c = 0;
+        for (let j = -w; j <= w; j += 2) { let q = t.closed ? (i + j + n) % n : lt(i + j, 0, n - 1); sum += h[q]; c++; }
+        k[i] = sum / c;
+      }
+      h = k;
+    }
+    for (let i = 0; i < n; i++) h[i] += .55 * Math.sin((i * t.ds) / 71 + wl) * (t.closed ? 1 : 1);
+    t.prof = h; t.viads = [];
+    for (let i = 0, a = -1; i <= n; i++) {
+      let o = i < n && h[i] > 2.6;
+      if (o && a < 0) a = i;
+      if (!o && a >= 0) { (i - a) * t.ds > 50 && t.viads.push([a * t.ds, Math.min(t.L, i * t.ds), "hoch"]); a = -1; }
+    }
+  }
+  /* Schallschutzwand: Betonsockel, Rahmen, getönte Scheiben */
+  function schallwand(H, y, pos, h, r, a, v, x) {
+    H([0, 0], [.05, .2], r.map((c) => c * .8));
+    H([.05, .2], [.17, .86], r);
+    H([.17, .86], [.34, .86], r.map((c) => c * 1.1));
+    let p = (v >> 3) % 3 === 0;
+    H([.25, .86], [.25, 2.05], p ? [.16, .19, .2] : [.05, .085, .1], p ? 0 : .12);
+    H([.25, 2.05], [.05, 2.6], p ? [.16, .19, .2] : [.06, .1, .12], p ? 0 : .12);
+    y.box(pos[0], pos[1] + .8, pos[2], .07, 1.8, .06, h, [.3, .32, .33], 0, x);
+  }
+  /* Hängebrücke mit zwei weißen Pylonen, Tragseilen und Lichterkette */
+  function haengebruecke(W) {
+    let t = W.tr, [a, b] = t.bruecke, L = b - a, s1 = a + L * .143, s2 = b - L * .143, H = 46, weiss = [.62, .65, .68];
+    for (let s of [s1, s2]) {
+      let q = t.at(s, {}), c = W.C(s), S = c.s, y = W.yy(s), u = q.w + 2.4;
+      S.by = -99;
+      for (let k of [-1, 1]) {
+        let p = W.at(s, k * u);
+        S.box(p[0], -6, p[2], 1.5, y + 6, 2.2, q.h, weiss, .05);
+        S.box(p[0], y, p[2], 1.05, H, 1.7, q.h, weiss, .16);
+        for (let j = 0; j < 9; j++) S.box(p[0], y + 3 + j * 5, p[2], 1.08, .5, 1.73, q.h, [.5, .85, 1], .9);
+        c.g.bill(p[0], y + H + 1, p[2], 3, [1, .1, .06], .5);
+        c.g.bill(p[0], y + 12, p[2], 16, [.12, .17, .22]);
+      }
+      for (let z of [9.5, 27, H - 1.5]) S.beam(W.at(s, -u, z), W.at(s, u, z), .85, weiss, .14);
+      S.box(q.x, -7, q.z, u + 5, 5.5, 8, q.h, [.2, .21, .22], .02);
+    }
+    let seil = (s) => s < s1 ? gt(1.2, H, (s - a) / (s1 - a)) - 3 * Math.sin((Math.PI * (s - a)) / (s1 - a)) : s > s2 ? gt(H, 1.2, (s - s2) / (b - s2)) - 3 * Math.sin((Math.PI * (s - s2)) / (b - s2)) : 3.2 + (H - 3.2) * Math.pow(((s - (s1 + s2) / 2) * 2) / (s2 - s1), 2),
+      st = 9;
+    for (let k of [-1, 1])
+      for (let s = a; s < b - 1; s += st) {
+        let e = Math.min(b, s + st), c = W.C(s), u = k * (t.W + 2.4), p = W.at(s, u, seil(s)), q = W.at(e, u, seil(e));
+        c.s.by = -99;
+        c.s.beam(p, q, .19, weiss, .12);
+        seil(s) > 1.6 && c.s.beam(p, W.at(s, u, 0), .045, [.4, .43, .46], .08);
+        let F = [[1, .55, .75], [.6, .8, 1], [.7, 1, .7], [1, .85, .5]][Math.floor((s - a) / 60) % 4];
+        c.s.box(p[0], p[1] + .2, p[2], .16, .3, .16, 0, F, 1.7);
+        c.g.bill(p[0], p[1] + .35, p[2], 2.2, F.map((v) => v * .7));
+      }
+  }
+  /* Rot-weißer Funkturm aus Fachwerk */
+  function funkturm(W, x, z) {
+    let t = W.tr, H = 178, o = [.95, .26, .08], w = [.9, .86, .8];
+    W.occupy(x, z, 30, 30, 0);
+    W.park = [x, z];
+    W.dyn.push({
+      k: "turm", x, y: 0, z, h: .5,
+      make(m, p) {
+        m.by = -99;
+        let br = (h) => 25 * Math.pow(1 - h / H, 1.75) + 1.1, n = 15, yy = (i) => H * .86 * (1 - Math.pow(1 - i / n, 1.25)), E = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+        for (let i = 0; i < n; i++) {
+          let a = yy(i), b = yy(i + 1), r = br(a), q = br(b), F = Math.floor(i / 2) % 3 === 1 ? w : o, g = .55;
+          for (let e = 0; e < 4; e++) {
+            let [c, d] = E[e], [f, h] = E[(e + 1) % 4];
+            m.beam([c * r, a - 2, d * r], [c * q, b, d * q], Math.max(.3, r * .055), F, g);
+            m.beam([c * r, a, d * r], [f * q, b, h * q], .22, F, g);
+            m.beam([f * r, a, h * r], [c * q, b, d * q], .22, F, g);
+            m.beam([c * q, b, d * q], [f * q, b, h * q], .24, F, g);
+          }
+        }
+        m.box(0, 68, 0, 9.5, 5, 9.5, 0, w, .3); m.box(0, 69.4, 0, 9.7, 1.6, 9.7, 0, [1, .85, .55], 1.3); m.box(0, 73, 0, 8, 2, 8, 0, o, .4);
+        m.cyl(0, 122, 0, 3.6, 3.4, 10, w, .4); m.cyl(0, 123, 0, 3.7, 1.2, 10, [1, .85, .55], 1.3);
+        m.cyl(0, H * .86, 0, .9, H * .14 + 12, 6, w, .5, -1, .15);
+        p.bill(0, 40, 0, 95, [.3, .11, .035]); p.bill(0, 71, 0, 34, [.42, .26, .12]); p.bill(0, 124, 0, 16, [.4, .24, .1]); p.bill(0, H + 12, 0, 5, [1, .12, .08], .5);
+        m.box(0, -3, 0, 17, 13, 13, 0, [.2, .2, .22], .05); m.box(0, 3, 0, 17.1, 1.6, 13.1, 0, [1, .86, .6], .9);
+      },
+    });
+  }
+  /* Schilder auf Japanisch (erfundene Läden) und grüne Autobahntafeln */
+  var TOKIO_SCHILDER = {
+    quer: ["ラーメン 夜番", "ホテル 星", "深夜市場", "ビリヤード", "タイヤ館", "カラオケ", "映画館", "質屋", "かき氷", "ダンス", "くすり", "整備工場", "魚と酒", "酒場 天頂", "コインランドリー", "ゲームセンター"],
+    hoch: ["居酒屋", "ホテル", "クラブ", "スープ", "お茶", "映画", "喫茶", "ディスコ", "焼肉", "二四時間", "駐車場", "寿司", "ラーメン", "銭湯", "電気街", "カレー"],
+    tafel: [["銀座", "Ginza"], ["江戸橋", "Edobashi"], ["芝公園", "Shibakoen"], ["湾岸線", "Wangan"]],
+  };
