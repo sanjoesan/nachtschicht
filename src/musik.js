@@ -5,7 +5,7 @@
     shift:["shift",.61], blow:["turbo",.54], pop:["pop",.88], bump:["bump",.48],
     quietsch:["tyre",.6], fuge:["shift",.24,.75], hupe:["horn",.68], land:["bump",.6,.68],
     klack:["click",.65,.54], crash:["crash",.94], style:["bell",.22,1.64], near:["pass",.62],
-    lost:["bell",.3,.55], win:["crowd",.68], lose:["whistle",.39,.7],
+    lost:["bell",.3,.55], win:["crowd",.68], lose:["bell",.42,.5],
     level:["coin",.44,1.22], blown:["crash",.74,.72]
   };
   function spieleClip(c,out,b,start,gain,rate,dauer) {

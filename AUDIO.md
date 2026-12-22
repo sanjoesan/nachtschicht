@@ -34,8 +34,6 @@ pop: Car Antilag (No cleanup, 32float) by modusmogulus | https://freesound.org/p
 
 coin: Coin_Drop_01 by Valenspire | https://freesound.org/people/Valenspire/sounds/699496/
 
-whistle: Referee whistle sound.wav by Rosa-Orenes256 | https://freesound.org/people/Rosa-Orenes256/sounds/538422/
-
 bell: Bell ding by jmayoff | https://freesound.org/people/jmayoff/sounds/255156/
 
 chord: Guitar E2 Chord by deleted_user_5959249 | https://freesound.org/people/deleted_user_5959249/sounds/336258/
