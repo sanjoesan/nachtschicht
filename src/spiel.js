@@ -20492,6 +20492,7 @@ void main() {
         .toString()
         .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   /*#include tokio_strecken.js*/
+  /*#include stadt_strecken.js*/
   /*#include tokio.js*/
   var Ng = 4,
     ce = (s, t, e, i, n, r, a = {}) => ({ id: s, name: t, type: e, theme: i, r: n, pts: r, closed: e === "circuit" || e === "drift", W: 9, ...a }),
@@ -21058,10 +21059,16 @@ void main() {
       park: "Villenviertel",
       shuto: "Tokio, Stadtautobahn",
       bucht: "Tokio, Hafenbucht",
+      neon: "Tokio, Neonviertel",
+      gasse: "Tokio, Gassenviertel",
+      palast: "Tokio, Alleen",
     },
     af = {
       shuto: { amp: 0, f: ["works", "ramp", "median", "ramp"] },
       bucht: { amp: 0, f: ["ramp", "works", "median", "ramp"] },
+      neon: { amp: 0, f: ["kuppe", "works", "ramp", "eng", "kuppe"] },
+      gasse: { amp: 0, f: ["eng", "kuppe", "ramp", "works", "kuppe"] },
+      palast: { amp: 0, f: ["kuppe", "ramp", "median", "kuppe", "works"] },
       city: { amp: 7, f: ["kuppe", "works", "tunnel", "kuppe", "ramp", "eng", "kuppe", "senke"] },
       port: { amp: 2.2, f: ["gap", "ramp", "works", "kuppe", "median", "ramp", "eng", "gap"] },
       lantern: { amp: 9, f: ["kuppe", "eng", "kuppe", "ramp", "eng", "kuppe", "works"] },
@@ -21293,7 +21300,7 @@ void main() {
           c = 0;
         }
       if (this.def.echt)
-        for (let v of [...this.tunnels.map((d) => [d[0] - 60, d[1] + 60]), ...this.wasser, [-1, 90]]) i.push(v);
+        for (let v of [...this.tunnels.map((d) => [d[0] - 60, d[1] + 60]), ...(this.wasser || []), [-1, 90]]) i.push(v);
       let h = af[this.theme].f,
         mehr = this.def.echt ? Math.ceil(this.L / 5e3) : 1,
         u = {},
@@ -21462,7 +21469,7 @@ void main() {
           let _ = x * e,
             M = Math.min(be(v[0], v[0] + 16, _), 1 - be(v[1] - 16, v[1], _));
           if (v[2] === "hoch") {
-            let nass = this.wasser.some((y) => _ > y[0] && _ < y[1]);
+            let nass = (this.wasser || []).some((y) => _ > y[0] && _ < y[1]);
             this.g[this.ix(x)] = gt(u[this.ix(x)] - 0.3, nass ? -4.5 : -0.3, M);
             continue;
           }
@@ -25214,6 +25221,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
     Wg = {
       shuto: ["automat", "schild", "kasten", "automat", "rad", "poller", "kübel", "automat"],
       bucht: ["kasten", "schild", "automat", "baum", "poller", "schild"],
+      neon: ["automat", "automat", "rad", "schild", "stand", "roller", "eimer", "halte", "automat", "poller", "zelle", "dampf"],
+      gasse: ["automat", "rad", "k\xFCbel", "stand", "roller", "eimer", "bank", "automat", "kasten", "dampf", "rad"],
+      palast: ["baum", "bank", "schild", "baum", "automat", "k\xFCbel", "poller", "baum", "hydrant"],
       city: [
         "bank",
         "eimer",
@@ -28001,6 +28011,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             park: ["eimer", "kiste"],
             shuto: ["kegel", "karton"],
             bucht: ["kegel", "tonne"],
+            neon: ["karton", "eimer", "kegel"],
+            gasse: ["kiste", "karton", "eimer"],
+            palast: ["eimer", "kegel"],
           }[t.theme];
         if (t.def.type === "drag") return;
         let n = t.start + 60;
@@ -31180,6 +31193,9 @@ void main(){
       park: ["#ffd08a", "#ffe8c0", "#9fd0ff"],
       shuto: ["#ff5a7a", "#5ad0ff", "#ffd08a", "#ffffff", "#b48aff", "#ffb04a"],
       bucht: ["#ffd9a8", "#8fd8ff", "#ff8ac0", "#ffffff"],
+      neon: ["#ff3fa4", "#38d8ff", "#ffe04a", "#ffffff", "#8a6aff"],
+      gasse: ["#ff6a3a", "#ffc05a", "#ff3d5c", "#ffe8c0"],
+      palast: ["#ffd9a8", "#b8d8ff", "#ffffff"],
     }[s];
     return (nh[s] = Vf(512, 256, (e, i, n) => {
       let r = Me(s.length * 99 + 3),
@@ -32278,7 +32294,7 @@ void main(){
           (this.el = je("#ui")),
           (this.hud = je("#hud")),
           (this.g = { tab: "perf", cat: "engine", sel: 0 }),
-          (this.q = { mode: "sprint", track: "t2", rev: 0, laps: 2, opps: 3, diff: 1, traffic: 3, car: "own" }),
+          (this.q = { mode: "sprint", ort: 1, track: "t2", rev: 0, laps: 2, opps: 3, diff: 1, traffic: 3, car: "own" }),
           document.addEventListener("click", (e) => {
             let i = e.target.closest("[data-act]");
             if (!i || i.disabled) return;
@@ -32386,7 +32402,7 @@ void main(){
           a = t.car === "own" ? `${ze[Nt.d.car].name} (deiner)` : ze[t.car].name;
         this.html(
           Zn("Schnelles Rennen") +
-            `<div class="main wide"><div class="scr" data-sc="q"><div class="set">${Be("Rennart", "mode", xs[t.mode])}${Be("Strecke", "track", e.name)}${e.type === "circuit" || e.type === "sprint" ? Be("Richtung", "rev", t.rev ? "R\xFCckw\xE4rts" : "Normal") : ""}${r && t.mode !== "free" && t.mode !== "knockout" ? Be("Runden", "laps", t.laps) : ""}${["circuit", "knockout", "sprint", "drag"].includes(t.mode) ? Be("Gegner", "opps", t.opps) : ""}${t.mode !== "free" ? Be("St\xE4rke", "diff", n[t.diff]) : ""}${e.type === "circuit" || e.type === "sprint" ? Be("Verkehr", "traffic", ["Keiner", "Wenig", "Normal", "Viel"][t.traffic]) : ""}${Be("Auto", "car", a)}</div></div><div style="display:flex;flex-direction:column;min-height:0">${Zf(t.track, t.rev)}<p style="color:var(--mut);text-align:center">${lf[e.theme]}, ${((e.type === "sprint" || e.type === "drag" ? Kn(t.track, t.rev).raceLen : Kn(t.track, t.rev).L) / 1e3).toFixed(1).replace(".", ",")} km${e.echt ? '<br><small>Streckenverlauf \xA9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap-Mitwirkende</a>, ODbL</small>' : ""}</p></div><div class="foot"><span class="sp">${t.car === "own" ? "Siege bringen etwas Geld und Stilpunkte." : "Leihwagen sind voll getunt."}</span><button class="btn" data-act="qgo">Rennen starten</button></div></div>`,
+            `<div class="main wide"><div class="scr" data-sc="q"><div class="set">${Be("Rennart", "mode", xs[t.mode])}${Be("Ort", "ort", t.ort ? "Tokio" : "Nachtstadt")}${Be("Strecke", "track", e.name)}${e.type === "circuit" || e.type === "sprint" ? Be("Richtung", "rev", t.rev ? "R\xFCckw\xE4rts" : "Normal") : ""}${r && t.mode !== "free" && t.mode !== "knockout" ? Be("Runden", "laps", t.laps) : ""}${["circuit", "knockout", "sprint", "drag"].includes(t.mode) ? Be("Gegner", "opps", t.opps) : ""}${t.mode !== "free" ? Be("St\xE4rke", "diff", n[t.diff]) : ""}${e.type === "circuit" || e.type === "sprint" ? Be("Verkehr", "traffic", ["Keiner", "Wenig", "Normal", "Viel"][t.traffic]) : ""}${Be("Auto", "car", a)}</div></div><div style="display:flex;flex-direction:column;min-height:0">${Zf(t.track, t.rev)}<p style="color:var(--mut);text-align:center">${lf[e.theme]}, ${((e.type === "sprint" || e.type === "drag" ? Kn(t.track, t.rev).raceLen : Kn(t.track, t.rev).L) / 1e3).toFixed(1).replace(".", ",")} km${e.echt ? '<br><small>Streckenverlauf \xA9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap-Mitwirkende</a>, ODbL' + (e.echt.y ? "; H\xF6hen: \u56FD\u571F\u5730\u7406\u9662, bearbeitet" : "") + "</small>" : ""}</p></div><div class="foot"><span class="sp">${t.car === "own" ? "Siege bringen etwas Geld und Stilpunkte." : "Leihwagen sind voll getunt."}</span><button class="btn" data-act="qgo">Rennen starten</button></div></div>`,
           "quick",
         );
       }
@@ -33233,10 +33249,12 @@ void main(){
               drag: ["drag"],
               free: ["circuit", "sprint", "drift"],
             },
-            o = () => Hn.filter((h) => l[n.mode].includes(h.type)).map((h) => h.id);
+            o = () => Hn.filter((h) => l[n.mode].includes(h.type) && !!h.echt === !!n.ort).map((h) => h.id);
           t === "mode"
             ? ((n.mode = r(["circuit", "knockout", "sprint", "drift", "drag", "trial", "free"], n.mode)), o().includes(n.track) || (n.track = o()[0]))
-            : t === "track"
+            : t === "ort"
+              ? ((n.ort = n.ort ? 0 : 1), (n.track = o()[0]), (n.laps = n.ort ? 1 : 2))
+              : t === "track"
               ? ((n.track = r(o(), n.track)), Oi[n.track].echt && Oi[n.track].type === "circuit" && (n.laps = 1))
               : t === "rev"
                 ? (n.rev = n.rev ? 0 : 1)

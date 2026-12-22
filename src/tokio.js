@@ -2,7 +2,7 @@
      Tokio: Themen, Höhenprofil und eigene Bauten für die OSM-Strecken
      ------------------------------------------------------------------ */
   var tokioListe = (ce) =>
-    TOKIO.map((d) => ce(d.id, d.name, d.type, d.theme, d.type === "drag" ? 2600 : 60, d.pts, { W: d.W || 9, len: d.len, echt: d }));
+    [...TOKIO, ...STADT].map((d) => ce(d.id, d.name, d.type, d.theme, d.type === "drag" ? 2600 : d.r || 60, d.pts, { W: d.W || 9, len: d.len, echt: d }));
   var TOKIO_THEMEN = {
     shuto: { // Stadtautobahn zwischen Hochhäusern
       edges: ["jersey", "schall", "jersey", "schall", "rail2", "schall"], fog: "#141a2b", fd: .0027, lamp: "#ffc88a", amb: "#1c2438", sky: [44, 128], acc: "#ff4a6a", acc2: "#36c5ff",
@@ -14,10 +14,36 @@
       wall: "#747c84", wall2: "#949ca4", walk: "#343b44", edge: "jersey", both: 1, bw: [18, 32], bh: [18, 44], mix: ["bld", "bld", "hall", "tree"], styles: [0, 4, 1, 2], tints: ["#4a5868", "#56606a", "#5e5c5a"],
       sign: 1.1, cross: 0, bridge: 0, gantry: 1, neonEdge: .16, tokio: 1,
     },
+    neon: { // Einkaufs- und Ausgehviertel
+      edges: ["low", "fence", "glass", "jersey", "low", "rail2"], wires: 1, fog: "#1c1830", fd: .0036, lamp: "#ffe0b8", amb: "#262440", sky: [38, 110], acc: "#ff3fa4", acc2: "#38d8ff",
+      wall: "#5a6068", wall2: "#7a828a", walk: "#474c54", edge: "low", bw: [9, 20], bh: [17, 44], mix: ["bld"], styles: [0, 1, 4, 0, 3], tints: ["#4c5564", "#5e5a66", "#3e4658", "#6e6668"],
+      sign: 3.4, cross: 1, bridge: 1, neonEdge: .42, tokio: 1,
+    },
+    gasse: { // enge Wohn- und Kneipengassen mit Laternen und Leitungsgewirr
+      edges: ["low", "fence", "low", "rail2", "low"], lampT: "alt", wires: 1, fog: "#241a1e", fd: .0048, lamp: "#ffb070", amb: "#2c2228", sky: [22, 52], acc: "#ff5a3c", acc2: "#ffc85a",
+      wall: "#5a4c46", wall2: "#6c4a3c", walk: "#443c38", edge: "low", bw: [7, 13], bh: [7, 17], mix: ["bld", "bld", "villa", "bld", "tree"], styles: [3, 1, 3, 4], tints: ["#6a5040", "#5a463c", "#4c4448", "#7a6450"],
+      sign: 2, cross: 1, bridge: 0, strings: ["#ff4a2a", "#ff6a2e", "#ffd23a", "#ffffff"], neonEdge: .12, tokio: 1,
+    },
+    palast: { // Alleen an Graben, Park und Regierungsviertel
+      edges: ["low", "rail2", "low", "jersey", "low"], fog: "#141e2a", fd: .0034, lamp: "#ffdcae", amb: "#1c2834", sky: [40, 120], acc: "#7ad0ff", acc2: "#ffd070",
+      wall: "#6a6a62", wall2: "#56584e", walk: "#42463e", edge: "low", bw: [16, 28], bh: [18, 46], mix: ["tree", "tree", "bld", "tree", "bld"], styles: [0, 1, 4], tints: ["#5a6470", "#68665e", "#4c5866"],
+      sign: .7, cross: 1, bridge: 0, neonEdge: .06, tokio: 1,
+    },
   };
   /* Höhenprofil: aus den OSM-Ebenen (Tunnel, Boden, Hochstraße) wird eine fahrbare Linie */
   function tokioProfil(t) {
     let d = t.def.echt, n = t.N, f = t.L / d.len0, h = new Float32Array(n), dr = (s) => (t.rev ? t.L - s * f : s * f), paar = (a) => [dr(a[0]), dr(a[1])].sort((x, y) => x - y);
+    if (d.y) { // Stadtstraße: Geländehöhe, geglättet
+      let m = d.y.length - 1;
+      for (let i = 0; i < n; i++) { let q = lt((t.rev ? 1 - i / n : i / n) * (d.len0 / 60), 0, m), a = Math.floor(q), b = t.closed ? (a + 1) % (m + 1) : Math.min(m, a + 1); h[i] = gt(d.y[a], d.y[b], q - a); }
+      let k = new Float32Array(n), w = 16;
+      for (let g = 0; g < 3; g++) {
+        for (let i = 0; i < n; i++) { let u = 0; for (let j = -w; j <= w; j++) u += h[t.closed ? (i + j + n) % n : lt(i + j, 0, n - 1)]; k[i] = u / (2 * w + 1); }
+        h.set(k);
+      }
+      t.prof = h;
+      return;
+    }
     t.wasser = (d.wasser || []).map(paar);
     t.bruecke = d.bruecke ? paar(d.bruecke) : null;
     t.tunnels = [];
