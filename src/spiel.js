@@ -23098,7 +23098,7 @@ void main() {
       times: {},
       stats: { races: 0, wins: 0, km: 0, near: 0, top: 0, drift: 0, perfect: 0 },
       first: 1,
-      set: { steer: "tasten", auto: 0, assist: 1, diff: 1, gear: "auto", cam: 0, q: "mittel", music: 55, sfx: 80, vib: 1, fps: 0 },
+      set: { steer: "lenkrad", auto: 0, assist: 1, diff: 1, gear: "auto", cam: 0, q: "mittel", music: 55, sfx: 80, vib: 1, fps: 0 },
     }),
     Nt = { d: null };
   function Tf() {
@@ -23107,6 +23107,8 @@ void main() {
       s = JSON.parse(localStorage.getItem(wf));
     } catch {}
     let t = Xc();
+    // Bestehende Standardbelegung auf Joystick umstellen. Die Pfeile bleiben wählbar.
+    if (s?.set?.steer === "tasten") s.set.steer = "lenkrad";
     return ((Nt.d = s && s.v === 1 ? { ...t, ...s, set: { ...t.set, ...s.set }, stats: { ...t.stats, ...s.stats } } : t), Nt.d);
   }
   function Ai() {
@@ -30714,7 +30716,7 @@ void main(){
         (this.slide = 0),
         (this.tilt = 0),
         (this.tiltOk = !1),
-        (this.mode = "tasten"),
+        (this.mode = "lenkrad"),
         (this.btn = []),
         (this.pulse = []),
         (this.active = !1));
@@ -30738,7 +30740,7 @@ void main(){
         this.active && ((i = !0), this.t.set("m", [r.clientX, r.clientY, r.target]), this.eval());
       }),
         addEventListener("mousemove", (r) => {
-          i && (this.t.set("m", [r.clientX, r.clientY, r.target]), this.eval());
+          i && this.t.has("m") && (this.t.set("m", [r.clientX, r.clientY, this.t.get("m")[2]]), this.eval());
         }),
         addEventListener("mouseup", () => {
           ((i = !1), this.t.delete("m"), this.eval());
@@ -30781,6 +30783,9 @@ void main(){
     }
     reset() {
       (this.t.clear(), (this.keys = {}), (this.k = {}), (this.slide = 0));
+      this.slideOn = false;
+      this.slideRaw = this.slideY = this.lane = 0;
+      this.pulse = [];
       for (let t of this.btn) t.el.classList.remove("on");
     }
     /* Tastatur in Benutzung: Touch-Flächen ausblenden */
@@ -30799,23 +30804,46 @@ void main(){
     eval() {
       let t = {},
         e = null;
-      for (let [i, n] of this.t.values()) {
+      const stick = this.btn.find(b => b.k === "slide" && b.r);
+      this.slideY = 0;
+      for (let [i, n, target] of this.t.values()) {
+        // Der Finger bleibt bis zum Loslassen am Stick, auch außerhalb des Rings.
+        if (stick && stick.el.contains(target)) {
+          if (e !== null) continue;
+          const b = stick.r, radius = b.width * .29;
+          const x = (i - b.left - b.width / 2) / radius;
+          const y = (n - b.top - b.height / 2) / radius;
+          e = lt(x, -1, 1);
+          this.slideY = lt(y, -Math.sqrt(1-e*e), Math.sqrt(1-e*e));
+          t.slide = 1;
+          continue;
+        }
         let r = null,
           a = 22;
         for (let l of this.btn) {
-          if (!l.r) continue;
+          if (!l.r || l.k === "slide") continue;
           let o = Math.max(l.r.left - i, 0, i - l.r.right),
             c = Math.max(l.r.top - n, 0, n - l.r.bottom),
             h = Math.hypot(o, c);
           (h < a || (h === 0 && r && a > 0)) && ((a = h), (r = l));
         }
-        r && (r.k === "slide" && (e = lt((i - (r.r.left + r.r.width / 2)) / (r.r.width * 0.42), -1, 1)), (t[r.k] = 1));
+        if (r) t[r.k] = 1;
       }
       for (let i of this.btn) {
         let n = !!t[i.k];
         (n && !this.k[i.k] && this.pulse.push(i.k), n !== !!this.k[i.k] && i.el.classList.toggle("on", n));
       }
-      ((this.k = t), (this.slide = e == null ? 0 : Math.sign(e) * Math.pow(Math.abs(e), 1.35)), (this.slideOn = e != null), (this.slideRaw = e || 0));
+      this.k = t;
+      this.slideOn = e != null;
+      this.slideRaw = e || 0;
+      const amount = Math.abs(this.slideRaw);
+      this.slide = Math.sign(this.slideRaw) * Math.pow(Math.max(0, amount - .08) / .92, 1.35);
+      // Drag: nur ein Spurwechsel je Ausschlag, mit Hysterese um die Mitte.
+      if (amount < .25) this.lane = 0;
+      if (amount >= .58 && this.lane !== Math.sign(e)) {
+        this.lane = Math.sign(e);
+        this.pulse.push(e < 0 ? "l" : "r");
+      }
     }
     read(t) {
       let e = (r) => (this.k[r] || this.keys[r] ? 1 : 0),
@@ -31063,7 +31091,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange", "Cockpit"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { pfeile: "Pfeiltasten", lenkrad: "Joystick", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange", "Cockpit"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }
@@ -31238,14 +31266,14 @@ void main(){
           n = t.mode === "drift",
           r = e.gear !== "auto" && !i,
           a =
-            e.steer === "lenkrad" && !i
-              ? '<div class="k pad" data-k="slide"><i></i></div>'
+            e.steer === "lenkrad" || (i && e.steer === "neigen")
+              ? '<div class="k pad" data-k="slide" aria-label="Joystick"><i></i></div>'
               : e.steer === "neigen" && !i
                 ? ""
                 : `<div class="k l" data-k="l" role="button" aria-label="Links">${on.l}</div><div class="k r" data-k="r" role="button" aria-label="Rechts">${on.r}</div>`;
         if (
-          ((this.hud.className = r ? "man" : ""),
-          (this.hud.innerHTML = `<canvas id="map"></canvas><div class="pos"><b id="hp">1</b><span id="hn"></span></div><div class="tm n"><div id="h1"></div><div id="h2"></div></div><div id="feed"></div><div id="dr"></div><div id="st"></div><div id="mid"></div><canvas id="tach"></canvas>${i ? '<div id="heat"><span>Motor</span><i></i></div>' : ""}<button class="hb p" data-act="pause" aria-label="Pause">${on.pause}</button><button class="hb c" data-act="cam" aria-label="Kamera wechseln">${on.cam}</button>${i ? "" : `<button class="hb z" data-act="zurueck" aria-label="Zur\xFCck auf die Strecke">${on.neu}</button>`}${n ? "" : '<div id="nosb"><i></i><b>100</b><span>Nitro</span></div>'}${tastenTafel(t.mode, e, 1)}${a}${i ? `<div class="k up" data-k="up"><span>Hoch-<br>schalten</span></div><div class="k dn" data-k="down">${on.d}</div>` : '<div class="k brake" data-k="brake">Bremse</div><div class="k hand" data-k="hand">Drift</div>'}${r ? `<div class="k up" data-k="up">${on.u}</div><div class="k dn" data-k="down">${on.d}</div>` : ""}${e.auto && !i ? "" : '<div class="k gas" data-k="gas">Gas</div>'}${n ? "" : '<div class="k nos" data-k="nos">Nitro</div>'}`),
+          ((this.hud.className = r || i ? "man" : ""),
+          (this.hud.innerHTML = `<canvas id="map"></canvas><div class="pos"><b id="hp">1</b><span id="hn"></span></div><div class="tm n"><div id="h1"></div><div id="h2"></div></div><div id="feed"></div><div id="dr"></div><div id="st"></div><div id="mid"></div><canvas id="tach"></canvas>${i ? '<div id="heat"><span>Motor</span><i></i></div>' : ""}<button class="hb p" data-act="pause" aria-label="Pause">${on.pause}</button><button class="hb c" data-act="cam" aria-label="Kamera wechseln">${on.cam}</button>${i ? "" : `<button class="hb z" data-act="zurueck" aria-label="Zur\xFCck auf die Strecke">${on.neu}</button>`}${n ? "" : '<div id="nosb"><i></i><b>100</b><span>Nitro</span></div>'}${tastenTafel(t.mode, e, 1)}${a}${i ? "" : '<div class="k brake" data-k="brake">Bremse</div><div class="k hand" data-k="hand">Drift</div>'}${r || i ? `<div class="k up" data-k="up" aria-label="Hochschalten">${on.u}</div><div class="k dn" data-k="down" aria-label="Runterschalten">${on.d}</div>` : ""}${e.auto && !i ? "" : '<div class="k gas" data-k="gas">Gas</div>'}${n ? "" : '<div class="k nos" data-k="nos">Nitro</div>'}`),
           (this.hud.style.display = "block"),
           e.auto && !i)
         ) {
@@ -31290,7 +31318,7 @@ void main(){
         ((this.acc = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()),
           (this.nosEl = this.hud.querySelector(".nos")),
           (this.nosB = this.hud.querySelector("#nosb")),
-          (this.padEl = this.hud.querySelector(".pad i")),
+          (this.padEl = this.hud.querySelector(".pad")),
           (this.fr = 0));
       }
       hudOff() {
@@ -31382,7 +31410,7 @@ void main(){
         if (
           (this.fr % 3 === 0 && this.nosB && (this.nosB.style.setProperty("--v", i.nos.toFixed(3)), (this.nosB.children[1].textContent = Math.round(i.nos * 100)), this.nosB.classList.toggle("an", !!i.nosOn), this.nosB.classList.toggle("leer", i.nos < 0.08)),
           this.nosEl && this.fr % 3 === 0 && this.nosEl.style.setProperty("--v", i.nos.toFixed(3)),
-          this.padEl && (this.padEl.style.transform = `translateX(${(e.slideRaw || 0) * 5}rem)`),
+          this.padEl && (this.padEl.style.setProperty("--jx", (e.slideRaw || 0) * 29 + "%"), this.padEl.style.setProperty("--jy", (e.slideY || 0) * 29 + "%")),
           t.mode === "drag" && this.fr % 3 === 0)
         ) {
           let r = je("#heat i");
@@ -32017,14 +32045,14 @@ void main(){
           return;
         }
         if (t === "steer")
-          ((i.steer = r(["tasten", "lenkrad", "neigen"], i.steer)),
+          ((i.steer = r(["pfeile", "lenkrad", "neigen"], i.steer)),
             i.steer === "neigen" &&
               setTimeout(() => {
                 !this.input.tiltOk &&
                   i.steer === "neigen" &&
-                  ((i.steer = "tasten"),
+                  ((i.steer = "lenkrad"),
                   Ai(),
-                  this.ui.toast("Dein Ger\xE4t liefert keine Neigungsdaten. Pfeiltasten sind wieder aktiv."),
+                  this.ui.toast("Dein Ger\xE4t liefert keine Neigungsdaten. Joystick ist aktiv."),
                   this.ui.scr === "settings" && this.ui.settings());
               }, 1200));
         else if (t === "auto") i.auto = i.auto ? 0 : 1;
