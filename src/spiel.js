@@ -21762,6 +21762,11 @@ void main() {
       ["hood", "Motorhaube"],
       ["band", "Sponsorenreihe"],
     ];
+  function serienLack(id) {
+    return Ei(({kuro:"#164db5",aeon:"#d04023",kreisel:"#f3af16",boxer:"#2150b3",
+      motte:"#af1522",sol:"#e6e9e9",zephyr:"#cf682b",cibo:"#c81e2c",tegra:"#eceadb",
+      kite:"#743349",umbra:"#237a64",selene:"#e4b21a",lionet:"#2954a6"})[id] || "#abb5bc");
+  }
   var Ei = (s = "#8d979e") => ({
     paint: {
       body: { c: s, f: 1 },
@@ -23146,7 +23151,7 @@ void main() {
       ((l > 0 && e.ch(0.75)) || a) && (r.vinyl = [{ i: e.i(0, 23), c: e.pick(Gn) }]),
       l > 1 && e.ch(0.5) && r.vinyl.push({ i: e.i(0, 23), c: e.pick(Gn) }),
       (r.paint.rim = { c: e.pick(["#b9c1c6", "#1a1e23", "#ffa21a", "#d9dee2", e.pick(Gn)]), f: 1 }),
-      l > 0 && ((r.decals = { doorL: e.i(0, 27), doorR: e.i(0, 27) }), e.ch(0.55) && (r.decals.band = e.i(0, 27)), e.ch(0.35) && (r.decals.hood = e.i(0, 27)), e.ch(0.4) && (r.decals.wind = e.i(0, 27)), (r.low = l)),
+      l > 0 && ((r.decals = { doorL: e.i(0, MARKEN.length - 1), doorR: null }), (r.decals.doorR=r.decals.doorL), e.ch(0.55) && (r.decals.band = e.i(0, MARKEN.length - 1)), e.ch(0.35) && (r.decals.hood = e.i(0, MARKEN.length - 1)), e.ch(0.4) && (r.decals.wind = e.i(0, MARKEN.length - 1)), (r.low = l)),
       s === "Null" &&
         ((r.paint.body = { c: "#0a0b0d", f: 1 }),
         (r.neon = 9),
@@ -23363,16 +23368,30 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
  vec2 mc=vec2(floor(s/31.),0.);vec2 mp=vec2(d-(h2(mc)-.5)*W*1.2,(fract(s/31.)-.5)*31.);float mr=length(mp);float man=smoothstep(.46,.43,mr);float rib=step(.5,fract(mp.x*7.))*step(.5,fract(mp.y*7.));alb=mix(alb,vec3(.09,.092,.095)*(.6+.7*rib),man*.95);alb*=1.-.6*smoothstep(.05,.0,abs(mr-.48));
  // Gullys am Rand
  vec2 gp=vec2(abs(d)-W+.38,(fract(s/19.)-.5)*19.);float gu=step(abs(gp.x),.22)*step(abs(gp.y),.42);alb=mix(alb,vec3(.03)+.10*step(.5,fract(gp.y*9.)),gu);
+ // Verdichtete Rollspuren und körniger Asphalt im Nahbereich
+ float laneWidth=W*.5;
+ float laneX=abs(mod(d,laneWidth)-.5*laneWidth);
+ float wear=1.-smoothstep(.08,.38,abs(laneX-.79+.09*(n3.b-.5)));
+ float grit=texture2D(uN,vP.xz*1.41).b-.5;
+ float fine=1.-smoothstep(8.,40.,dist);
+ wet=clamp(wet*(1.-.33*wear)+fine*.13*grit,0.,1.);
+ alb*=(1.+fine*.34*grit)*(1.-.105*wear);
  float track=.5+.5*cos((abs(abs(d)-W*.27))*2.4);alb*=1.-.18*smoothstep(.55,1.,track);
  float aa=fwidth(d)*.8+.01;float dash=smoothstep(.0,.03,fract(s/12.))*smoothstep(.0,.03,.42-fract(s/12.));
  float m=max(ln(d,-.14,.055,aa),ln(d,.14,.055,aa));m=max(m,max(ln(d,W*.5,.06,aa),ln(d,-W*.5,.06,aa))*dash);m=max(m,max(ln(d,W-.75,.08,aa),ln(d,-W+.75,.08,aa)));
  // Richtungspfeile
  float as=mod(s,96.)-20.;vec2 ap=vec2(abs(d-W*.25),as);float ar=step(ap.x,.09)*step(0.,as)*step(as,3.)+step(3.,as)*step(as,4.6)*step(ap.x,(4.6-as)*.42);m=max(m,ar*.9);
+ // Reflektoren und ausgebleichte Markierungen am Fahrbahnrand
+ float stud=max(ln(abs(d),W-.92,.066,aa),ln(d,0.,.053,aa))*(1.-smoothstep(.075,.14+fwidth(s),abs(mod(s,12.)-6.)));
+ float strip=1.-smoothstep(.01,.08+aa,abs(abs(d)-W+.25));
+ alb=mix(alb,vec3(.62,.39,.09),strip*.64);
  m*=.30+.70*smoothstep(.22,.5,n1.r+.2*n5.g+.05);alb=mix(alb,vec3(.50,.50,.46),m*.80*(1.-.35*wet));
  // Stra\xDFenbahnschienen
  float rail=0.;if(uTram>.5){for(int k=0;k<2;k++){float c=(k==0?-1.:1.)*2.3;rail=max(rail,max(ln(d,c-.72,.045,aa),ln(d,c+.72,.045,aa)));}alb=mix(alb,vec3(.20,.21,.22),rail*.9);}
  vec3 N=normalize(vN);vec3 L=lit(vP,N,s,vP.y);bool tun=false;for(int k=0;k<${Math.max(2, i.tunnels.length)};k++)if(s>uTun[k].x&&s<uTun[k].y)tun=true;if(tun)L=vec3(.62,.50,.33)+head(vP,N);
  vec3 c=alb*L*1.18;
+ c+=stud*vec3(1.,.66,.25)*(.08+1.5*nr)*clamp(1.4-fwidth(s),0.,1.);
+ c+=m*head(vP,N)*.23;
  vec3 g=vP-uGp;c+=uGc*alb*3.*exp(-dot(g,g)*.18);
  vec3 V=normalize(cameraPosition-vP);float f=pow(1.-max(dot(V,N),0.),4.);
  vec3 r=vec3(0.);
@@ -27710,18 +27729,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       }
       E.restore();
       let vt = r.trim ? 0.512 : Math.min(0.47, T - 0.135);
-      (x(E, 0, vt, 0.34, 0.07, 0.008, "#d8dcdc"),
-        E.save(),
-        E.translate(0, vt),
-        E.scale(0.01, -0.01),
-        (E.font = '700 7px "Saira Condensed",sans-serif'),
-        (E.textAlign = "center"),
-        (E.textBaseline = "middle"),
-        (E.fillStyle = "#14181b"),
-        E.fillText("N8 " + e.id.slice(0, 4).toUpperCase(), 0, 0.4),
-        E.restore());
       if (r.mk) for (let Ct of [1, -1]) (x(E, Ct * r.mk[0], r.mk[1], r.mk[2] + 0.014, r.mk[3] + 0.014, 0.014, "#0b0d0f"), x(E, Ct * r.mk[0], r.mk[1], r.mk[2], r.mk[3], 0.012, "#d2dade"), x(E, Ct * (r.mk[0] + r.mk[2] * 0.3), r.mk[1], r.mk[2] * 0.4, r.mk[3], 0.012, "#c8741e"));
       if (r.trim) x(E, 0, 0.44, 1.7, 0.05, 0.012, "#15181b");
+      tokioSchild(E,e.id,vt);
     }),
       p.front((E) => {
         for (let P of [1, -1])
@@ -27888,22 +27898,18 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             0.008,
             w,
           )));
-      let G = O === "bar" ? 0.5 : Math.max(0.64, I - 0.13);
-      ((E.fillStyle = "rgba(0,0,0,.45)"),
-        E.fillRect(-0.27, G - 0.055, 0.54, 0.11),
-        x(E, 0, G, 0.46, 0.085, 0.008, "#d8dcdc"),
-        E.save(),
-        E.translate(0, G),
-        E.scale(0.01, -0.01),
-        (E.font = '700 7.6px "Saira Condensed",sans-serif'),
-        (E.textAlign = "center"),
-        (E.textBaseline = "middle"),
-        (E.fillStyle = "#14181b"),
-        E.fillText("N8 " + e.id.slice(0, 4).toUpperCase(), 0, 0.4),
-        (E.font = '700 5px "Saira Condensed",sans-serif'),
-        (E.fillStyle = "rgba(225,232,236,.85)"),
-        E.fillText(e.name, 0, -8.6),
-        E.restore());
+      const plateY=Math.min(.56,I-.155);
+      x(E,0,plateY,.475,.226,.041,"rgba(0,0,0,.32)");
+      x(E,0,plateY+.109,.421,.015,.006,"rgba(0,0,0,.65)");
+      tokioSchild(E,e.id,plateY);
+      for(let side of [-1,1]){
+        x(E,side*.645,.394,.154,.034,.012,"#34060a");
+        x(E,side*.645,.396,.14,.018,.006,"#ba2221");
+      }
+      if(!U){
+        x(E,0,.216,1.39,.117,.05,"#13171b");
+        g(E,[[-.62,.27],[.62,.27]],.008,"#414549");
+      }
       let X = "#07090a";
       switch (U) {
         case 0:
@@ -28039,8 +28045,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       }
     }),
       p.rear((E) => {
-        let P = O === "bar" ? 0.5 : Math.max(0.64, I - 0.13);
-        ((E.globalAlpha = 0.22), (E.fillStyle = "#fff6e0"), E.fillRect(-0.23, P - 0.04, 0.46, 0.08), (E.globalAlpha = 1));
+        let P = Math.min(.56,I-.155);
+        ((E.globalAlpha = 0.09), (E.fillStyle = "#fff6e0"), E.fillRect(-.16,P-.078,.32,.156), (E.globalAlpha = 1));
       }));
     return lampenBild(n.lampe, r, a, l, T, I, W);
   }
@@ -28839,10 +28845,10 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       f = i.wr,
       m = [],
       p = (y) => m.push(lt(y, -a, a)),
-      v = e ? 0.085 : 0.16;
+      v = e ? 0.062 : 0.16;
     for (let y = -a; y <= a + 0.001; y += i.L / Math.round(i.L / v)) p(y);
     for (let y of [l, o]) {
-      let S = e ? 11 : 6;
+      let S = e ? 18 : 6;
       for (let b = 0; b <= S; b++) p(y + c * Math.cos((Math.PI * b) / S) * 0.999);
       (p(y - c - 0.004), p(y + c + 0.004));
     }
@@ -28933,7 +28939,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           at = gt(0.022, 0.018, B);
         for (let ct of [0.965, 0.86, 0.62, 0.32, 0]) {
           let ht = X * ct;
-          F(ht, gt(G, T, Math.min(1, (1 - ct) * 3.2)) + at * (1 - ct * ct) - at * 0.3, pt(ht));
+          const hood=be(i.zw,i.zw+.23,y)*(1-be(a-.39,a-.08,y));
+          const ridge=hood*Math.exp(-(((ct-.62)/.19)**2))*(.012+.014*q);
+          F(ht, ridge + gt(G, T, Math.min(1, (1 - ct) * 3.2)) + at * (1 - ct * ct) - at * 0.3, pt(ht));
         }
         if (N > 0) {
           let ct = Math.sign(y),
@@ -28954,7 +28962,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
     for (let y of [1, -1]) {
       let S = _[y > 0 ? m.length - 1 : 0],
         b = S[3][0],
-        w = [1, 0.86, 0.64, 0.4, 0.18, 0];
+        w = e ? [1,.94,.87,.79,.69,.57,.45,.34,.27,.21,.11,0] : [1,.86,.64,.4,.18,0];
       u.grid(
         w.length,
         M,
@@ -28963,7 +28971,10 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             z = w[A];
           let pf = Math.min(1, L[0] / b),
               ny = (i.ny ?? 0.08) * (y > 0 ? 1 : 0.45);
-            return [L[0] * z, L[1], L[2] + y * ((0.03 + 0.03 * (1 - (i.sq ?? 0.3))) * (1 - z * z) * (T < 10 ? 1 : 0.5) + ny * pf * pf * pf * (1 - z * z * z)), -1, L[4]];
+            // Vertiefung für Kennzeichen und Grill. Rand der Haube bleibt bündig.
+            const recess = y<0 ? .045*(1-be(.19,.31,L[0]*z))*(1-be(.09,.18,Math.abs(L[1]-.54))) :
+              .029*(1-be(.47,.65,L[0]*z))*(1-be(.075,.17,Math.abs(L[1]-.31)));
+            return [L[0] * z, L[1], L[2] - y*recess + y * ((0.03 + 0.03 * (1 - (i.sq ?? 0.3))) * (1 - z * z) * (T < 10 ? 1 : 0.5) + ny * pf * pf * pf * (1 - z * z * z)), -1, L[4]];
         },
         0,
         y > 0,
@@ -29258,7 +29269,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
     Qg(s, t, e, a.spoiler || r.sp || 0, n);
     let H = a.ex || 0,
       $ = (F, D, I, N, O = 1, U = 0) => {
-        let W = n ? 14 : 8,
+        let W = n ? 24 : 8,
           E = -l - 0.045 - (m ? 0.03 : 0);
         for (let P = 0; P < W; P++) {
           let G = (P / W) * 6.2832,
@@ -29494,7 +29505,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       o = a,
       c = n / 2,
       h = l.dish || 0.035,
-      u = r ? 28 : 14,
+      u = r ? 40 : 14,
       f = c - 0.012,
       m = (y) => y.map((S) => [S[0] * o, S[1]]),
       p = (y, S, b) => {
@@ -29550,6 +29561,22 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       1,
     );
     let _ = (y, S, b, w) => [w * o, Math.cos(y) * S - Math.sin(y) * b, Math.sin(y) * S + Math.cos(y) * b];
+    if (r && !l.disc) {
+      // Poliertes Felgenbett, Zentrierung und versenkte Radmuttern.
+      p([[f+.004,d-.003],[f+.007,d-.008],[f+.003,d-.013]],3,1);
+      p([[g+.017,0],[g+.018,.016],[g+.014,.021]],2,1);
+      for(let j=0;j<5;j++) {
+        const angle=j*Math.PI*2/5;
+        for(let [radius,depth,mat] of [[.009,.014,9],[.005,.017,3]]) {
+          const point=k=>_(angle,.034+radius*Math.cos(k),radius*Math.sin(k),g+depth);
+          for(let k=0;k<6;k+=2) {
+            const v=[k,k+1,k+2].map(a=>point(a*Math.PI/3));
+            v.push(_(angle,.034,0,g+depth));
+            s.quad(...(o>0?v:v.reverse()),mat,1,t);
+          }
+        }
+      }
+    }
     if (l.disc) {
       p(
         [
@@ -29680,6 +29707,15 @@ void main(){
  vec3 R=reflect(-V,N);float nv=clamp(dot(N,V),0.,1.),f5=pow(1.-nv,5.);
  // Umgebung und vorbeiziehende Laternen
  vec3 er=env(R,glass?0.:clear>.5?(uFin>2.5&&k<2?5.:1.):metal>.5?2.5:4.5);
+ // Schmale Leuchtbänder auf Scheiben und Klarlack
+ if(glass || clear>.5 || lampe){
+   float side=abs(R.x);
+   float band=abs(R.y-.16-.19*side);
+   float width=max(.004,fwidth(band));
+   float line=1.-smoothstep(.007,.012+width,band);
+   vec3 tint=mix(vec3(.44,.8,1.),vec3(1.,.51,.34),smoothstep(-.4,.4,R.x));
+   er+=mix(tint,vec3(1.),uGar)*line*min(1.,.024/width)*.75;
+ }
  float lamp=0.;
  if(uGar<.5){float h=(7.5+uGy-vP.y)/max(R.y,.08);vec3 q=vP+R*h;float al=dot(q.xz-uLamp.xy,uFw.xz)+uLamp.z;float la=dot(q.xz-uLamp.xy,vec2(-uFw.z,uFw.x))+uLamp.w;float a=abs(fract(al/32.)-.5)*32.;lamp=step(.08,R.y)*(smoothstep(3.4,0.,a)*(smoothstep(4.5,1.,abs(la-5.))+smoothstep(4.5,1.,abs(la+5.))));}
  float al0=dot(vP.xz-uLamp.xy,uFw.xz)+uLamp.z;float pool=.45+.75*exp(-pow((fract(al0/32.)-.5)*32./9.,2.));if(uGar>.5)pool=1.;
@@ -30374,7 +30410,11 @@ void main(){
             (t.pt(x, 0.255, -n.Lh - 0.12, a), l.put(a.x - h * 0.12, a.y, a.z - u * 0.12, 0.13, 1, 0.6, 0.2, 1.6 * e.pop, 2, -h * 0.4, 0, -u * 0.4));
       }
     };
+  /*#include samples0.js*/
+  /*#include samples1.js*/
+  /*#include samples2.js*/
   /*#include motor.js*/
+  /*#include musik.js*/
   /*#include quietsch.js*/
   /*#include reifen.js*/
   /*#include pad.js*/
@@ -30399,22 +30439,10 @@ void main(){
           (this.mus = e.createGain()),
           this.mus.connect(i),
           this.vol());
-        let n = e.sampleRate * 2,
-          r = (this.nb = e.createBuffer(1, n, e.sampleRate)),
-          a = r.getChannelData(0),
-          l = 0;
-        for (let o = 0; o < n; o++) {
-          let c = Math.random() * 2 - 1;
-          ((l = l * 0.02 + c * 0.98), (a[o] = l));
-        }
         (this.engine(), (this.on = !0), (this.track = 0), (this.step = 0), (this.next = 0));
       }
       vol() {
         this.c && ((this.sfx.gain.value = this.vs), (this.mus.gain.value = this.vm * 0.62));
-      }
-      noise(t = !0) {
-        let e = this.c.createBufferSource();
-        return ((e.buffer = this.nb), (e.loop = t), e);
       }
       engine() {
         let t = this.c,
@@ -30428,38 +30456,16 @@ void main(){
           (this.lp.type = "lowpass"),
           (this.lp.frequency.value = 1500),
           (this.lp.Q.value = 0.5));
-        /* Endstufe des Auspuffs: Sättigung je nach Last, dann feste Resonanzen von Rohr und Karosserie */
-        let bq = (o, c, h, u = 0) => {
-            let f = t.createBiquadFilter();
-            return ((f.type = o), (f.frequency.value = c), (f.Q.value = h), (f.gain.value = u), f);
-          },
-          ws = t.createWaveShaper(),
-          kurve = new Float32Array(2049);
-        for (let o = 0; o < 2049; o++) {
-          let c = (o / 1024 - 1) * 3;
-          kurve[o] = (Math.tanh(c * 1.15 + 0.18) - Math.tanh(0.18)) * 0.92;
-        }
-        ((ws.curve = kurve), (ws.oversample = "2x"));
-        ((this.vor = e(1)), (this.sockel = bq("lowshelf", 130, 0.7, 5)), (this.droehn = bq("peaking", 215, 1.3, 3)), (this.kehle = bq("peaking", 620, 0.9, 2)), (this.rasp = bq("peaking", 2300, 0.8, 0)), (this.biss = bq("highshelf", 520, 0.7, 6)));
-        [i, this.vor, ws, bq("highpass", 32, 0.7), this.sockel, this.droehn, this.kehle, this.rasp, this.biss, this.lp, this.eg, this.sfx].reduce((o, c) => (o.connect(c), c));
-        /* Ansaugung, Knaller, Laderpfeifen und gerade verzahntes Getriebe */
-        ((this.lx = e(1)), (this.lf = bq("peaking", 480, 0.8, 4)), (this.lg = e(0)), this.lx.connect(this.lf), this.lf.connect(this.lg), this.lg.connect(this.sfx));
-        ((this.kb = e(0.42)), this.kb.connect(this.sfx), (this.kp = knallPuffer(t)));
-        let os = (o) => {
-          let c = t.createOscillator(),
-            h = e(0);
-          return ((c.type = o), c.connect(h), h.connect(this.sfx), c.start(), { f: c, g: h });
+        i.connect(this.lp); this.lp.connect(this.eg); this.eg.connect(this.sfx);
+        this.kb=e(.65); this.kb.connect(this.sfx);
+        const loop=(key,frequency,type="lowpass")=>{
+          let u=t.createBufferSource(), f=t.createBiquadFilter(), g=e(0);
+          u.buffer=aufnahme(t,key); u.loop=true;
+          f.type=type; f.frequency.value=frequency;
+          u.connect(f); f.connect(g); g.connect(this.sfx); u.start();
+          return {f,g};
         };
-        ((this.pf = os("sine")), (this.pf2 = os("sine")), (this.gt = os("triangle")));
-        let a = (o, c, h = "bandpass") => {
-          let u = this.noise(),
-            f = t.createBiquadFilter();
-          ((f.type = h), (f.frequency.value = o), (f.Q.value = c));
-          let m = e(0);
-          return (u.connect(f), f.connect(m), m.connect(this.sfx), u.start(), { f, g: m });
-        };
-        ((this.int = a(420, 0.8)),
-          (this.tur = a(3200, 7)),
+        (
           (this.rb = e(1)),
           this.rb.connect(this.sfx),
           (this.hall = e(0)),
@@ -30473,10 +30479,10 @@ void main(){
             let o = t.createConvolver();
             ((o.buffer = tunnelHall(t)), this.rb.connect(this.hall), this.eg.connect(this.hall), this.kb.connect(this.hall), this.hall.connect(o), o.connect(this.sfx));
           })(),
-          (this.volk = a(900, 0.6)),
-          (this.wind = a(520, 0.5, "lowpass")),
-          (this.nit = a(1500, 0.9)),
-          (this.scr = a(2500, 1.4)),
+          (this.volk = loop("crowd",4200)),
+          (this.wind = loop("wind",1200)),
+          (this.nit = loop("air",2400)),
+          (this.scr = loop("scrape",4200)),
           (this.og = e(0)));
         let l = t.createBiquadFilter();
         ((l.type = "lowpass"),
@@ -30494,12 +30500,13 @@ void main(){
         });
         this.mid = t + st;
         let e = (this.mo = motorBau(this.c, t, st)),
-          i = (n, h) => {
+          i = (n) => {
             let r = this.c.createBufferSource(),
               a = this.c.createGain();
-            return ((r.buffer = n.b), (r.loop = !0), (a.gain.value = 0), r.connect(a), a.connect(h === 1 ? this.lx : this.mx), r.start(0, Math.random() * n.b.duration), { s: r, g: a, rpm: n.rpm });
+            return ((r.buffer = n.b), (r.loop = !0), (a.gain.value = 0), r.connect(a), a.connect(this.mx), r.start(0, Math.random() * n.b.duration), { s: r, g: a, rpm: n.rpm });
           };
-        ((this.qa = e.an.map((n) => i(n, 0))), (this.qs = e.aus.map((n) => i(n, 0))), (this.ql = e.luft.map((n) => i(n, 1))), (this.quellen = [...this.qa, ...this.qs, ...this.ql]));
+        this.quellen=this.qa=e.an.map(i);
+        this.boost=0; this.lg0=0;
       }
       nachbar(t) {
         if (this.nid === t) return;
@@ -30514,7 +30521,7 @@ void main(){
         let e = this.c.currentTime,
           i = (o, c, h = 0.045) => o.setTargetAtTime(c, e, h);
         if (!t) {
-          for (let o of [this.eg, this.lg, this.pf.g, this.pf2.g, this.gt.g, this.int.g, this.tur.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
+          for (let o of [this.eg, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
             (o.gain.cancelScheduledValues(e), o.gain.setTargetAtTime(0, e, 0.12));
           return;
         }
@@ -30523,41 +30530,17 @@ void main(){
         if (!this.mo) this.motor("vektor");
         let a = this.mo.E,
           m = drehzahl(a, r),
-          kl = t.kl || { au: 0, tu: 0, ge: 0 },
           x = this.mo.st,
           begr = r > 0.985 && t.gas > 0.5 && !t.shift && (this.bz = (this.bz || 0) + 0.016) % 0.075 < 0.034 ? 0.12 : 1,
           v = (this.lg0 = de(this.lg0 ?? 0, t.shift ? 0.1 : t.gas * begr, begr < 1 || t.shift ? 34 : 18, 0.016)),
-          d = stufenMix(this.qa, m),
-          g = stufenMix(this.qs, m),
-          w = stufenMix(this.ql, m);
-        (this.qa.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, d[c] * Math.sqrt(v), 0.018))),
-          this.qs.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, g[c] * Math.sqrt(1 - v) * (0.7 + 0.1 * x), 0.02))),
-          this.ql.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, w[c], 0.02))));
-        let hoch = a.cam && m > a.cam ? 1 : 0;
-        (i(this.vor.gain, 1.5 + v * (1.6 + 0.9 * x) * (0.5 + 0.7 * r), 0.03),
-          i(this.sockel.gain, 6 + 1.4 * x - 2 * r, 0.06),
-          i(this.droehn.gain, 0.5 + 0.6 * x),
-          i(this.biss.gain, 5 + 4 * v + x * 0.8),
-          i(this.kehle.gain, 1 + 3 * v + x * 0.7),
-          i(this.rasp.gain, -2 + v * (2 + 1.5 * x) * (0.4 + r) + hoch * 2),
-          i(this.lp.frequency, 1700 + 2200 * r + 700 * x + v * (3800 + 6500 * r + 1800 * x), 0.03),
-          i(this.lg.gain, (t.k ?? 1) * v * (0.12 + 0.9 * r) * (0.22 + 0.7 * a.an) * STUFE[x].ansaug * (hoch ? 1.35 : 1) * 0.42, 0.03),
-          i(this.lf.frequency, 330 + a.af * 0.4 + 420 * r),
-          i(this.int.g.gain, t.gas * r * 0.03 * (1 + x)),
-          i(this.int.f.frequency, 260 + r * 520));
-        let lader = Math.max(a.tu || 0, kl.tu ? 0.45 + 0.2 * kl.tu : 0),
-          b0 = this.boost || 0;
-        this.boost = de(b0, t.gas * be(0.2, 0.6, r), t.gas > 0.3 ? 2.6 : 7, 0.016);
-        let bo = this.boost,
-          pff = 2100 + bo * 5200 + r * 1500;
-        (i(this.tur.g.gain, lader * bo * bo * 0.05 * (x ? 1.6 : 1)),
-          i(this.tur.f.frequency, pff, 0.06),
-          i(this.pf.g.gain, lader * bo * bo * 0.022 * (x ? 1.7 : 1) * (t.k ?? 1), 0.05),
-          i(this.pf.f.frequency, pff, 0.06),
-          i(this.pf2.g.gain, lader * bo * bo * 0.009 * (t.k ?? 1), 0.05),
-          i(this.pf2.f.frequency, pff * 1.503, 0.06),
-          i(this.gt.g.gain, kl.ge >= 3 ? (t.k ?? 1) * lt(t.sp / 30, 0, 1) * (0.012 + 0.022 * v) : 0, 0.05),
-          i(this.gt.f.frequency, 120 + t.sp * 31, 0.03));
+          d = stufenMix(this.qa, m);
+        this.qa.forEach((o,j)=>{
+          i(o.s.playbackRate,Math.max(.63,m/o.rpm),.028);
+          i(o.g.gain,d[j],.03);
+        });
+        const cam=a.cam ? be(a.cam-180,a.cam+180,m) : 0;
+        i(this.lp.frequency,900+1800*r+v*(2900+3500*r)+450*x+800*cam,.034);
+        this.boost=de(this.boost||0,t.gas*be(.2,.6,r),t.gas>.3?2.6:7,.016);
         let q = t.reifen || { kurve: 0, bremse: 0, antrieb: 0, drift: 0 },
           B = this.reifen,
           hell = Math.max(q.kurve * 0.55, q.bremse * 0.8, q.drift * 0.75, q.antrieb * 0.6) * n,
@@ -30575,10 +30558,10 @@ void main(){
           i(B[4].g.gain, n * (t.nearS || 0) * t.near * t.near * 0.7, 0.07),
           i(B[4].s.playbackRate, 0.93, 0.1),
           this.rpan.pan && i(this.rpan.pan, lt(t.pan || 0, -1, 1), 0.08),
-          i(this.eg.gain, (n * 0.25 * (0.4 + 0.2 * v + 0.12 * r) * (1 + 0.1 * x)) / (1 + 0.36 * x * (0.3 + 0.7 * v)) * (1 - 0.3 * lt(stark * 1.3, 0, 1)), 0.03),
+          i(this.eg.gain,n*(.38+.48*v+.13*r+.05*x)*(1-.2*stark),.025),
           i(this.hall.gain, t.tunnel ? 0.5 : 0, 0.25),
           i(this.volk.g.gain, n * (t.volk || 0) * 0.3, 0.3),
-          i(this.volk.f.frequency, 880 + 160 * Math.sin(e * 2.3) + 90 * Math.sin(e * 7.1), 0.1),
+          i(this.volk.f.frequency, 4200 + 300 * Math.sin(e * 2.3), 0.1),
           i(this.wind.g.gain, n * lt(t.sp / 80, 0, 1) ** 2 * 0.3),
           i(this.wind.f.frequency, 300 + t.sp * 9),
           i(this.nit.g.gain, t.nos ? 0.26 : 0, 0.05),
@@ -30588,137 +30571,16 @@ void main(){
           this.ns && i(this.ns.playbackRate, lt(drehzahl(this.nm.E, t.nearR || 0.3) / this.nm.rpm, 0.3, 2.6), 0.06),
           this.pan.pan && i(this.pan.pan, lt(t.pan || 0, -1, 1), 0.08));
       }
-      tone(t, e, i = "sine", n = 0.2, r, a = 0, l) {
-        if (!this.on) return;
-        let o = this.c,
-          c = o.currentTime + a,
-          h = o.createOscillator(),
-          u = o.createGain();
-        ((h.type = i),
-          h.frequency.setValueAtTime(t, c),
-          r && h.frequency.exponentialRampToValueAtTime(r, c + e),
-          u.gain.setValueAtTime(1e-4, c),
-          u.gain.exponentialRampToValueAtTime(n, c + 0.008),
-          u.gain.exponentialRampToValueAtTime(1e-4, c + e),
-          h.connect(u),
-          u.connect(l || this.sfx),
-          h.start(c),
-          h.stop(c + e + 0.02));
-      }
-      burst(t, e, i = 0.3, n = 1, r = "bandpass", a, l = 0, o) {
-        if (!this.on) return;
-        let c = this.c,
-          h = c.currentTime + l,
-          u = this.noise(!1),
-          f = c.createBiquadFilter(),
-          m = c.createGain();
-        ((f.type = r),
-          f.frequency.setValueAtTime(t, h),
-          a && f.frequency.exponentialRampToValueAtTime(a, h + e),
-          (f.Q.value = n),
-          m.gain.setValueAtTime(i, h),
-          m.gain.exponentialRampToValueAtTime(1e-4, h + e),
-          u.connect(f),
-          f.connect(m),
-          m.connect(o || this.sfx),
-          u.start(h, Math.random()),
-          u.stop(h + e + 0.02));
-      }
       play(t, e = 1) {
-        if (this.on)
-          switch (t) {
-            case "tap":
-              this.tone(620, 0.05, "square", 0.05, 480);
-              break;
-            case "ok":
-              (this.tone(420, 0.07, "square", 0.07), this.tone(840, 0.12, "square", 0.06, null, 0.06));
-              break;
-            case "no":
-              this.tone(180, 0.16, "square", 0.08, 120);
-              break;
-            case "buy":
-              (this.burst(3e3, 0.12, 0.2, 2), [523, 659, 784, 1046].forEach((i, n) => this.tone(i, 0.14, "triangle", 0.12, null, n * 0.06)));
-              break;
-            case "wrench":
-              for (let i = 0; i < 5; i++) this.burst(2600 + i * 120, 0.045, 0.22, 5, "bandpass", null, i * 0.055);
-              break;
-            case "count":
-              this.tone(440, 0.16, "square", 0.14);
-              break;
-            case "go":
-              (this.tone(880, 0.5, "square", 0.16), this.tone(1320, 0.5, "triangle", 0.1));
-              break;
-            case "shift":
-              (this.burst(1800, 0.09, 0.16, 2), this.burst(5200, 0.16, 0.1 * e, 3, "bandpass", 2200, 0.02));
-              break;
-            case "blow":
-              /* e: Größe des Laders; große Lader flattern beim Gaswegnehmen */
-              if (e < 1.5) this.burst(4800, 0.3, 0.2 + 0.1 * e, 1.6, "bandpass", 1300);
-              else {
-                this.burst(5200, 0.12, 0.3, 1.4, "bandpass", 2600);
-                for (let i = 0, n = 0.05; i < 4 + e * 2; i++, n += 0.042 + i * 0.0045) this.burst(3400 - i * 190, 0.05, 0.34 * Math.pow(0.86, i), 1.8, "bandpass", 1500 - i * 60, n);
-              }
-              break;
-            case "pop":
-if (this.kp) {
-                let i = this.c.createBufferSource(),
-                  n = this.c.createGain();
-                ((i.buffer = this.kp[Math.floor(Math.random() * 6)]), (i.playbackRate.value = 0.8 + Math.random() * 0.55), (n.gain.value = e * (0.55 + Math.random() * 0.6)), i.connect(n), n.connect(this.kb), i.start());
-              }
-              break;
-            case "bump":
-              (this.burst(260, 0.16, lt(0.2 + e * 0.03, 0.2, 0.6), 0.8, "lowpass"), this.burst(1500, 0.1, 0.12, 1.5));
-              break;
-            case "quietsch":
-              if (this.reifen) {
-                let i = this.c.createBufferSource(),
-                  n = this.c.createGain(),
-                  r = this.c.currentTime;
-                ((i.buffer = this.rs0), (i.playbackRate.value = 1.05 + Math.random() * 0.2), n.gain.setValueAtTime(1e-3, r), n.gain.exponentialRampToValueAtTime(lt(e, 0.1, 1) * 0.8, r + 0.012), n.gain.exponentialRampToValueAtTime(1e-3, r + 0.2), i.connect(n), n.connect(this.rb), i.start(r, Math.random() * 2, 0.24));
-              }
-              break;
-            case "fuge":
-              (this.burst(95, 0.07, 0.34 * e, 0.8, "lowpass"), this.burst(95, 0.07, 0.3 * e, 0.8, "lowpass", null, 0.055));
-              break;
-            case "hupe":
-              for (let i of [415, 523]) (this.tone(i, 0.34, "sawtooth", 0.07 * e, null), this.tone(i * 1.004, 0.34, "square", 0.04 * e, null));
-              break;
-            case "land":
-              (this.play("quietsch", 0.25 + e * 0.07), this.burst(120, 0.22, lt(0.25 + e * 0.05, 0.25, 0.8), 0.7, "lowpass"),
-                this.burst(900, 0.12, 0.1 + e * 0.012, 1.2),
-                e > 6 && this.burst(3200, 0.25, 0.14, 2, "bandpass", 1600));
-              break;
-            case "klack":
-              (this.burst(700 + Math.random() * 500, 0.09, 0.22 * e, 1.6), this.tone(240 + Math.random() * 160, 0.08, "triangle", 0.1 * e, 120));
-              break;
-            case "crash":
-              (this.burst(200, 0.45, 0.8, 0.7, "lowpass"), this.burst(2400, 0.5, 0.32, 0.8));
-              for (let i = 0; i < 6; i++) this.tone(1800 + Math.random() * 3e3, 0.12, "triangle", 0.05, null, 0.06 + Math.random() * 0.3);
-              break;
-            case "style":
-              (this.tone(980, 0.08, "triangle", 0.09), this.tone(1470, 0.14, "triangle", 0.08, null, 0.06));
-              break;
-            case "near":
-              this.burst(900, 0.3, 0.3, 1.4, "bandpass", 300);
-              break;
-            case "lost":
-              this.tone(330, 0.3, "sawtooth", 0.09, 110);
-              break;
-            case "win":
-              [392, 523, 659, 784, 1046].forEach((i, n) => {
-                (this.tone(i, 0.4, "sawtooth", 0.06, null, n * 0.1), this.tone(i * 2, 0.4, "triangle", 0.06, null, n * 0.1));
-              });
-              break;
-            case "lose":
-              [392, 330, 262].forEach((i, n) => this.tone(i, 0.4, "triangle", 0.12, null, n * 0.16));
-              break;
-            case "level":
-              [659, 880, 1318].forEach((i, n) => this.tone(i, 0.22, "square", 0.06, null, n * 0.08));
-              break;
-            case "blown":
-              (this.burst(140, 0.9, 0.9, 0.6, "lowpass"), this.burst(3200, 1.4, 0.3, 0.6, "bandpass", 600));
-              break;
-          }
+        if(!this.on) return;
+        const sound=EFFEKTE[t];
+        if(!sound) return;
+        const [key,gain,rate=1]=sound;
+        const impact=t==="bump" || t==="land" || t==="crash";
+        const level=impact ? lt(.5+e*.07,.45,1.3) : lt(e,.32,1.15);
+        const b=key==="tyre"?this.rs0:aufnahme(this.c,key);
+        spieleClip(this.c,t==="pop"?this.kb:this.sfx,b,this.c.currentTime,
+          gain*level,rate*(impact||t==="pop"?.93+Math.random()*.14:1),t==="quietsch"?.22:2);
       }
       music(t, e) {
         ((this.mon = t),
@@ -30736,147 +30598,7 @@ if (this.kp) {
           (this.note(e, this.step, this.next - t.currentTime, i), (this.next += i * (this.step % 2 ? 1 - e.sw : 1 + e.sw)), this.step++);
       }
       note(t, e, i, n) {
-        let r = e % 16,
-          a = Math.floor(e / 16),
-          l = Math.floor(a / 8) % 4,
-          o = this.mus,
-          c = this.c,
-          h = (d) => 55 * Math.pow(2, d / 12),
-          u = l !== 0 || a < 1,
-          f = l === 2 && a % 8 >= 4;
-        (!f && t.k[r] === "x" && this.kick(i, o, t.kg || 0.9),
-          !f && t.s[r] === "x" && (this.burst(1900, 0.17, 0.34, 0.7, "bandpass", 900, i, o), this.tone(210, 0.11, "triangle", 0.28, 120, i, o)),
-          t.s[r] === "o" && this.burst(2400, 0.05, 0.1, 0.8, "highpass", null, i, o));
-        let m = t.h[r];
-        (m === "x" && this.burst(8200, 0.035, 0.12, 0.8, "highpass", null, i, o),
-          m === "O" && this.burst(7400, 0.16, 0.12, 0.7, "highpass", null, i, o));
-        let p = t.ch[Math.floor(a / t.cb) % t.ch.length],
-          v = t.b[(a % 2) * 16 + r] || t.b[r];
-        if (v !== "." && v !== void 0 && !(l === 0 && a % 8 < 2 && a > 8)) {
-          let d = parseInt(v, 36);
-          this.bass(h(p + Xf[t.sc][d % 7] + 12 * Math.floor(d / 7)), n * t.bl, i, o, t);
-        }
-        if (
-          (u &&
-            t.g &&
-            t.g[r] === "x" &&
-            this.stab(
-              [0, 7, 12].map((d) => h(p + d + 12)),
-              n * 1.6,
-              i,
-              o,
-              0.085,
-              !0,
-            ),
-          u &&
-            t.g &&
-            t.g[r] === "X" &&
-            this.stab(
-              [0, 7, 12].map((d) => h(p + d + 12)),
-              n * 3.6,
-              i,
-              o,
-              0.085,
-              !0,
-            ),
-          t.p &&
-            r === 0 &&
-            a % t.cb === 0 &&
-            this.pad(
-              [0, (t.sc === "min", 3), 7, 10].map((d) => h(p + d + 24)),
-              n * 16 * t.cb,
-              i,
-              o,
-              t.p,
-            ),
-          t.l && (l === 1 || l === 3))
-        ) {
-          let d = t.l[(a % 4) * 16 + r];
-          if (d && d !== ".") {
-            let g = parseInt(d, 36),
-              x = h(p * 0 + t.lr + Xf[t.sc][g % 7] + 12 * Math.floor(g / 7) + 24);
-            (this.tone(x, n * 1.7, "square", 0.055, null, i, o),
-              this.tone(x * 1.006, n * 1.7, "sawtooth", 0.035, null, i, o),
-              this.tone(x, n * 1.2, "square", 0.018, null, i + n * 3, o));
-          }
-        }
-      }
-      kick(t, e, i) {
-        (this.tone(150, 0.24, "sine", i, 42, t, e), this.burst(3e3, 0.012, 0.25, 0.5, "highpass", null, t, e));
-      }
-      bass(t, e, i, n, r) {
-        let a = this.c,
-          l = a.currentTime + i,
-          o = a.createOscillator(),
-          c = a.createOscillator(),
-          h = a.createBiquadFilter(),
-          u = a.createGain();
-        ((o.type = "sawtooth"),
-          (c.type = "square"),
-          (o.frequency.value = t),
-          (c.frequency.value = t * 0.5),
-          (h.type = "lowpass"),
-          (h.Q.value = r.q || 7),
-          h.frequency.setValueAtTime(r.co || 900, l),
-          h.frequency.exponentialRampToValueAtTime(130, l + e * 0.9),
-          u.gain.setValueAtTime(1e-4, l),
-          u.gain.exponentialRampToValueAtTime(0.3, l + 0.006),
-          u.gain.setValueAtTime(0.3, l + e * 0.7),
-          u.gain.exponentialRampToValueAtTime(1e-4, l + e),
-          o.connect(h),
-          c.connect(h),
-          h.connect(u),
-          u.connect(n),
-          o.start(l),
-          c.start(l),
-          o.stop(l + e + 0.02),
-          c.stop(l + e + 0.02));
-      }
-      stab(t, e, i, n, r, a) {
-        let l = this.c,
-          o = l.currentTime + i;
-        if (!this.ds) {
-          let u = (this.ds = l.createWaveShaper()),
-            f = new Float32Array(512);
-          for (let v = 0; v < 512; v++) {
-            let d = v / 256 - 1;
-            f[v] = Math.tanh(d * 9) * 0.6;
-          }
-          u.curve = f;
-          let m = l.createBiquadFilter();
-          ((m.type = "lowpass"), (m.frequency.value = 2600));
-          let p = l.createBiquadFilter();
-          ((p.type = "highpass"), (p.frequency.value = 110), u.connect(m), m.connect(p), p.connect(n));
-        }
-        let c = l.createGain();
-        (c.gain.setValueAtTime(1e-4, o), c.gain.exponentialRampToValueAtTime(0.35, o + 0.005), c.gain.exponentialRampToValueAtTime(1e-4, o + e));
-        let h = l.createGain();
-        ((h.gain.value = 1), c.connect(this.ds));
-        for (let u of t) {
-          let f = l.createOscillator();
-          ((f.type = "sawtooth"), (f.frequency.value = u * (1 + (Math.random() - 0.5) * 0.004)), f.connect(c), f.start(o), f.stop(o + e + 0.02));
-        }
-      }
-      pad(t, e, i, n, r) {
-        let a = this.c,
-          l = a.currentTime + i,
-          o = a.createBiquadFilter(),
-          c = a.createGain();
-        ((o.type = "lowpass"),
-          o.frequency.setValueAtTime(500, l),
-          o.frequency.linearRampToValueAtTime(1500, l + e * 0.5),
-          o.frequency.linearRampToValueAtTime(500, l + e),
-          c.gain.setValueAtTime(1e-4, l),
-          c.gain.linearRampToValueAtTime(0.022 * r, l + e * 0.2),
-          c.gain.setValueAtTime(0.022 * r, l + e * 0.8),
-          c.gain.linearRampToValueAtTime(1e-4, l + e),
-          o.connect(c),
-          c.connect(n));
-        for (let h of t)
-          for (let u of [0.996, 1.005]) {
-            let f = a.createOscillator();
-            ((f.type = "sawtooth"), (f.frequency.value = h * u), f.connect(o), f.start(l), f.stop(l + e + 0.05));
-          }
+        partitur(this.c,this.mus,t,e,this.c.currentTime+i,n);
       }
       suspend() {
         this.c && this.c.suspend && this.c.suspend();
@@ -30884,83 +30606,7 @@ if (this.kp) {
       resume() {
         this.c && this.c.resume && this.c.resume();
       }
-    },
-    Xf = { min: [0, 2, 3, 5, 7, 8, 10], phr: [0, 1, 3, 5, 7, 8, 10] },
-    dl = [
-      {
-        name: "Ladedruck",
-        bpm: 134,
-        sw: 0,
-        sc: "min",
-        cb: 2,
-        ch: [0, 0, -4, -2],
-        k: "x.....x...x.....",
-        s: "....x..o.o..x..o",
-        h: "x.x.x.x.x.x.x.xO",
-        b: "0.00..0.3.0.42..0.00..0.7.6.420.",
-        bl: 1.4,
-        co: 1300,
-        q: 9,
-        g: "x.xx..x...x.x...",
-        lr: 0,
-        l: "7...6...4...2...7.7.6...4.......9...7...6...4...6.4.2...4.......",
-      },
-      {
-        name: "Bordstein",
-        bpm: 94,
-        sw: 0.12,
-        sc: "min",
-        cb: 2,
-        ch: [-3, -3, 2, 0],
-        k: "x..x......x..x..",
-        s: "....x.......x..o",
-        h: "xoxxxoxOxoxxxoxO".replace(/o/g, "."),
-        b: "0..0..0...3.2...0..0..4...3.....",
-        bl: 2.2,
-        co: 700,
-        q: 4,
-        p: 1.3,
-        lr: -3,
-        l: "4.....3...2.....0...........2...4.....6...7.....4...............",
-      },
-      {
-        name: "Schichtwechsel",
-        bpm: 172,
-        sw: 0,
-        sc: "min",
-        cb: 4,
-        ch: [-2, -5, -7, -2],
-        k: "x.........x.....",
-        s: "....x..o.o..x.o.",
-        h: "x.x.x.x.x.x.x.x.",
-        b: "0.....0...0.....0.....0...4.2...",
-        bl: 2.6,
-        co: 620,
-        q: 5,
-        p: 1.6,
-        kg: 0.8,
-        lr: -2,
-        l: "7.......9.......6.......4.......7.......b.......9...............",
-      },
-      {
-        name: "Rote Zone",
-        bpm: 142,
-        sw: 0,
-        sc: "phr",
-        cb: 2,
-        ch: [-5, -5, -4, -5],
-        k: "x...x...x...x...",
-        s: "....x.......x...",
-        h: "..x...x...x...xO",
-        b: "0.0.0.00.0.0.010",
-        bl: 0.95,
-        co: 1700,
-        q: 12,
-        g: "....X.......x.x.",
-        lr: -5,
-        l: "7.7...8.7...4...7.7...8.b...9...7.7...8.7...4...5...4...1.......",
-      },
-    ];
+    };
   var pl = class {
     constructor() {
       ((this.k = {}),
@@ -31805,16 +31451,8 @@ if (this.kp) {
         let t = Nt.d.car || "kreisel";
         ((this.gcar = new $r(
           t,
-          Nt.d.car
-            ? this.lk()
-            : {
-                ...Ei("#ff6a1a"),
-                neon: 2,
-                low: 2,
-                parts: { front: 4, rear: 3, skirt: 4, spoiler: 9, hood: 6, rims: 4, size: 3, tl: 3, ex: 2, wide: 1 },
-                vinyl: [{ i: 4, c: "#101418" }],
-              },
-          { tex: 1024 },
+          Nt.d.car ? this.lk() : serienLack(t),
+          { tex: Nt.d.set.q==="hoch" ? 2048 : 1024 },
         )),
           this.gs.add(this.gcar.group),
           this.accent(),
@@ -31965,7 +31603,7 @@ if (this.kp) {
           case "start":
             (this.audio.init(),
               (this.orb.ty = -0.62),
-              this.audio.music(!0, 1),
+              this.audio.music(!0, Nt.d.set.song ?? 1),
               n.car ? i.main() : ((i.fc = "spurt"), this.show(i.fc, Ei("#d9dee2")), i.pickFirst()));
             break;
           case "motor":
@@ -32187,7 +31825,7 @@ if (this.kp) {
       }
       /* Einzelrennen: gewähltes Auto in der Garage zeigen */
       wagenZeigen(t) {
-        if (t !== "own" && !this.loan) this.loan = { ...Zc("Leih" + t + Math.random(), 95), low: 3 };
+        if (t !== "own" && !this.loan) this.loan = serienLack(t);
         if (this.zeigt === t && this.loanZ === this.loan) return;
         (this.show(t === "own" ? Nt.d.car : t, t === "own" ? null : this.loan), (this.zeigt = t), (this.loanZ = this.loan), (this.orb.ty = -0.7), (this.orb.hold = 0));
       }
@@ -32297,7 +31935,7 @@ if (this.kp) {
         else if (t === "music") i.music = lt(Math.round((i.music + e * 15) / 5) * 5, 0, 100);
         else if (t === "sfx") i.sfx = lt(i.sfx + e * 20, 0, 100);
         else if (t === "song") {
-          let l = [null, 0, 1, 2, 3];
+          let l = [null, ...dl.keys()];
           ((i.song = r(l, i.song ?? null)), i.song != null && this.audio.music(!0, i.song));
         }
         (this.applySound(), Ai(), (this.hudDirty = !0), this.ui.settings());
@@ -32352,7 +31990,7 @@ if (this.kp) {
           n = this.lk(),
           r = Wr();
         (e ||
-          ((i = t.car), (this.loan = this.loan || { ...Zc("Leih" + t.car + Math.random(), 95), low: 3 }), (n = this.loan), (r = Vn(ze[i], Yc(1)))),
+          ((i = t.car), (this.loan = this.loan || serienLack(t.car)), (n = this.loan), (r = Vn(ze[i], Yc(1)))),
           (this.meP = r));
         let a = e ? sn() : 95,
           l = Kn(t.track, t.rev),
@@ -32438,7 +32076,7 @@ if (this.kp) {
           let _ = new $r(d, g, x);
           return ((_.mat.uniforms.uGar = { value: 0 }), h.add(_.group), _);
         };
-        (this.cars.push(u(t.car, t.look, { tex: 1024 })), await ys(0));
+        (this.cars.push(u(t.car, t.look, { tex: l==="hoch"?2048:1024 })), await ys(0));
         for (let d = 1; d < this.R.cars.length; d++)
           (this.cars.push(u(t.opps[d - 1].car, t.opps[d - 1].look, { tex: 512, detail: o ? 0 : 1 })), await ys(0));
         if (this.audio.on) {
@@ -32500,7 +32138,7 @@ if (this.kp) {
           (this.last = performance.now()),
           Nt.d.stats.races++);
         let v = Nt.d.set.song;
-        this.audio.music(!0, v ?? { drift: 1, drag: 3, free: 1 }[t.mode] ?? [0, 2, 3, 0, 2][Math.floor(Math.random() * 5)]);
+        this.audio.music(!0, v ?? Math.floor(Math.random() * dl.length));
       }
       endRace() {
         (this.world &&

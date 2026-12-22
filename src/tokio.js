@@ -7,27 +7,27 @@
     shuto: { // Stadtautobahn zwischen Hochhäusern
       edges: ["jersey", "schall", "jersey", "schall", "rail2", "schall"], fog: "#141a2b", fd: .0027, lamp: "#ffc88a", amb: "#1c2438", sky: [44, 128], acc: "#ff4a6a", acc2: "#36c5ff",
       wall: "#6a7278", wall2: "#8a9298", walk: "#3a4046", edge: "jersey", both: 1, bw: [13, 26], bh: [22, 52], mix: ["bld"], styles: [0, 0, 1, 4, 1, 0], tints: ["#4a5560", "#5b5a60", "#3b4656", "#6a6660"],
-      sign: 2.3, cross: 0, bridge: 0, gantry: 1, neonEdge: .3, sb: { turm: 4, rund: 3, leinwand: 4, danchi: 3, parkhaus: 2, baustelle: 2, kapsel: 2, saeule: 2 }, sbr: .4, tokio: 1,
+      sign: 2.3, cross: 0, bridge: 0, gantry: 1, neonEdge: .3, sb: { bahnhof: 3, turm: 4, rund: 3, leinwand: 4, danchi: 3, parkhaus: 2, baustelle: 2, kapsel: 2, saeule: 2 }, sbr: .4, tokio: 1,
     },
     bucht: { // Hafenautobahn und Regenbogenbrücke
       edges: ["jersey", "rail2", "schall", "jersey", "rail2"], fog: "#121c2e", fd: .0021, lamp: "#ffd9a8", amb: "#1a2640", sky: [36, 110], acc: "#5ae0ff", acc2: "#ff5ab0",
       wall: "#747c84", wall2: "#949ca4", walk: "#343b44", edge: "jersey", both: 1, bw: [18, 32], bh: [18, 44], mix: ["bld", "bld", "hall", "tree"], styles: [0, 4, 1, 2], tints: ["#4a5868", "#56606a", "#5e5c5a"],
-      sign: 1.1, cross: 0, bridge: 0, gantry: 1, neonEdge: .16, sb: { turm: 4, danchi: 3, rund: 3, baustelle: 3, parkhaus: 2, tanke: 1, leinwand: 1 }, sbr: .34, tokio: 1,
+      sign: 1.1, cross: 0, bridge: 0, gantry: 1, neonEdge: .16, sb: { bahnhof: 3, turm: 4, danchi: 3, rund: 3, baustelle: 3, parkhaus: 2, tanke: 1, leinwand: 1 }, sbr: .34, tokio: 1,
     },
     neon: { // Einkaufs- und Ausgehviertel
       edges: ["low", "fence", "glass", "jersey", "low", "rail2"], wires: 1, fog: "#1c1830", fd: .0036, lamp: "#ffe0b8", amb: "#262440", sky: [38, 110], acc: "#ff3fa4", acc2: "#38d8ff",
       wall: "#5a6068", wall2: "#7a828a", walk: "#474c54", edge: "low", bw: [9, 20], bh: [17, 44], mix: ["bld"], styles: [0, 1, 4, 0, 3], tints: ["#4c5564", "#5e5a66", "#3e4658", "#6e6668"],
-      sign: 3.4, cross: 1, bridge: 1, neonEdge: .42, sb: { saeule: 6, leinwand: 4, pachinko: 3, konbini: 3, parkhaus: 1, schrein: 1, kapsel: 1, baustelle: 1, turm: 2, rund: 2, tanke: 1 }, sbr: .46, tokio: 1,
+      sign: 3.4, cross: 1, bridge: 1, neonEdge: .42, sb: { yokocho: 6, bahnhof: 2, saeule: 6, leinwand: 4, pachinko: 3, konbini: 3, parkhaus: 1, schrein: 1, kapsel: 1, baustelle: 1, turm: 2, rund: 2, tanke: 1 }, sbr: .46, tokio: 1,
     },
     gasse: { // enge Wohn- und Kneipengassen mit Laternen und Leitungsgewirr
       edges: ["low", "fence", "low", "rail2", "low"], lampT: "alt", wires: 1, fog: "#241a1e", fd: .0048, lamp: "#ffb070", amb: "#2c2228", sky: [22, 52], acc: "#ff5a3c", acc2: "#ffc85a",
       wall: "#5a4c46", wall2: "#6c4a3c", walk: "#443c38", edge: "low", bw: [7, 13], bh: [7, 17], mix: ["bld", "bld", "villa", "bld", "tree"], styles: [3, 1, 3, 4], tints: ["#6a5040", "#5a463c", "#4c4448", "#7a6450"],
-      sign: 2, cross: 1, bridge: 0, strings: ["#ff4a2a", "#ff6a2e", "#ffd23a", "#ffffff"], neonEdge: .12, sb: { saeule: 3, konbini: 4, schrein: 4, tanke: 1, parkhaus: 1, baustelle: 1, kapsel: 1, danchi: 1, pachinko: 1 }, sbr: .3, tokio: 1,
+      sign: 2, cross: 1, bridge: 0, strings: ["#ff4a2a", "#ff6a2e", "#ffd23a", "#ffffff"], neonEdge: .12, sb: { yokocho: 6, bahnhof: 2, saeule: 3, konbini: 4, schrein: 4, tanke: 1, parkhaus: 1, baustelle: 1, kapsel: 1, danchi: 1, pachinko: 1 }, sbr: .3, tokio: 1,
     },
     palast: { // Alleen an Graben, Park und Regierungsviertel
       edges: ["low", "rail2", "low", "jersey", "low"], fog: "#141e2a", fd: .0034, lamp: "#ffdcae", amb: "#1c2834", sky: [40, 120], acc: "#7ad0ff", acc2: "#ffd070",
       wall: "#6a6a62", wall2: "#56584e", walk: "#42463e", edge: "low", bw: [16, 28], bh: [18, 46], mix: ["tree", "tree", "bld", "tree", "bld"], styles: [0, 1, 4], tints: ["#5a6470", "#68665e", "#4c5866"],
-      sign: .7, cross: 1, bridge: 0, neonEdge: .06, sb: { turm: 4, rund: 2, schrein: 3, konbini: 2, danchi: 1, baustelle: 1, leinwand: 1 }, sbr: .3, kirsche: 1, tokio: 1,
+      sign: .7, cross: 1, bridge: 0, neonEdge: .06, sb: { bahnhof: 3, turm: 4, rund: 2, schrein: 3, konbini: 2, danchi: 1, baustelle: 1, leinwand: 1 }, sbr: .3, kirsche: 1, tokio: 1,
     },
   };
   /* Höhenprofil: aus den OSM-Ebenen (Tunnel, Boden, Hochstraße) wird eine fahrbare Linie */
@@ -141,7 +141,7 @@
   }
   /* Schilder auf Japanisch (erfundene Läden) und grüne Autobahntafeln */
   var TOKIO_SCHILDER = {
-    quer: ["ラーメン 夜番", "ホテル 星", "深夜市場", "ビリヤード", "タイヤ館", "カラオケ", "映画館", "質屋", "かき氷", "ダンス", "くすり", "整備工場", "魚と酒", "酒場 天頂", "コインランドリー", "ゲームセンター"],
+    quer: ["ラーメン 夜番", "ホテル 星", "深夜市場", "東京駅　八重洲口", "タイヤ館", "カラオケ", "映画館", "質屋", "かき氷", "ダンス", "くすり", "整備工場", "魚と酒", "酒場 天頂", "コインランドリー", "ゲームセンター"],
     hoch: ["居酒屋", "ホテル", "クラブ", "スープ", "お茶", "映画", "喫茶", "ディスコ", "焼肉", "二四時間", "駐車場", "寿司", "ラーメン", "銭湯", "電気街", "カレー"],
     tafel: [["銀座", "Ginza"], ["江戸橋", "Edobashi"], ["芝公園", "Shibakoen"], ["湾岸線", "Wangan"]],
   };

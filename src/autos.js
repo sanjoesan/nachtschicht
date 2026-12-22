@@ -87,8 +87,8 @@
       th: .82, tp: [[.36,-.055],[.38,.055],[.92,.07],[.92,-.05]], tk: "band", rim: "sp5", sp: 3, px: [[.49,.042]] },
     boxer: { // Allradlimousine, runde Augen, Hutze, breite Radläufe
       fo: .9, hn: .8, nd: .12, nl: .22, hc: .98, zw: .94, zf: .2, zr: -.92, zd: -1.46, dk: 1.05, bt: .98, rd: .05,
-      ft: .8, fl: .52, rt: .88, rl: .34, ny: .16, sq: .5, hip: .008, fb: [.045,.04], rw: .56, cp: -1.16, cs: .15, bp: -.12,
-      lh: .67, hp: "o", ho: [.62,.005,.16,.1], li: [[.6,.005,.076]], hs: 0,
+      ft: .8, fl: .52, rt: .88, rl: .34, ny: .16, sq: .5, hip: .008, fb: [.051,.046], rw: .59, cp: -1.23, cs: .15, bp: -.12,
+      lh: .67, hp: "o", ho: [.63,.005,.135,.112], li: [[.6,.005,.076]], hs: 0,
       gr: { t: "wing", w: .29, h: .09 }, mo: [[[-.42,.2],[-.38,.37],[.38,.37],[.42,.2]]], fg: [.62,.29,.078], cool: [.34,.22,.1],
       th: .86, tp: [[.5,-.08],[.52,.09],[.9,.1],[.9,-.07]], tk: "stack", rim: "sp10", sp: 4, px: [[.48,.05]] },
     umbra: { // weiches Coupé mit durchgehendem Leuchtband
@@ -104,8 +104,8 @@
       gr: null, mo: [[[-.54,.21],[-.42,.4],[.42,.4],[.54,.21]],[[.62,.23],[.62,.3],[.76,.32],[.76,.25]]],
       th: .77, tp: [[.5,-.065],[.5,.06],[.9,.08],[.9,-.05]], tk: "round", rim: "sp5", px: [[.47,.042],[-.47,.042]] },
     kreisel: { // niedriger Wankelsportler, fließende Backen, Klappaugen
-      fo: .88, hn: .65, nd: .15, nl: .26, hc: .84, zw: .55, zf: -.12, zr: -.62, zd: -1.6, dk: .9, bt: .84, rd: .05, sm: .11,
-      ft: .74, fl: .72, rt: .8, rl: .52, ny: .24, sq: 0, hip: .05, fb: [.03,.05], rw: .48, cp: -.78, cs: .35, bp: -.44, vent: 2,
+      fo: .88, hn: .65, nd: .15, nl: .26, hc: .84, zw: .59, zf: -.1, zr: -.59, zd: -1.78, dk: .9, bt: .84, rd: .05, sm: .11,
+      ft: .74, fl: .72, rt: .8, rl: .52, ny: .24, sq: 0, hip: .05, fb: [.041,.057], rw: .49, cp: -.88, cs: .35, bp: -.44, vent: 2,
       lh: .52, mo: [[[-.4,.21],[-.42,.34],[-.3,.39],[.3,.39],[.42,.34],[.4,.21]],[[.52,.24],[.52,.35],[.72,.33],[.74,.26]]], mk: [.63,.43,.13,.034],
       th: .74, tp: [[0,-.05],[0,.05],[.5,.055],[.92,.05],[.92,-.04],[.5,-.05]], tk: "dark3", rim: "sp5", sp: 3, px: [[.46,.05]] },
     zephyr: { // kurze Überhänge, Kuppeldach, stehende Augen
@@ -115,17 +115,17 @@
       gr: null, mo: [[[-.46,.19],[-.42,.45],[.42,.45],[.46,.19]]], fg: [.66,.27,.03],
       th: .82, tp: [[.6,-.12],[.54,.02],[.6,.1],[.9,.12],[.9,-.04]], tk: "tri", rim: "sp5w", px: [[.5,.05],[-.5,.05]] },
     aeon: { // langer runder Gran Turismo, drei Linsen, vier runde Heckleuchten
-      fo: .94, hn: .71, nd: .15, nl: .26, hc: .9, zw: .74, zf: -.06, zr: -.66, zd: -1.78, dk: .99, bt: .91, rd: .04, sm: .11,
-      ft: .77, fl: .68, rt: .84, rl: .46, ny: .2, sq: .05, hip: .038, fb: [.03,.046], rw: .51, cp: -.92, cs: .5, bp: -.44, vent: 2,
+      fo: .94, hn: .71, nd: .15, nl: .26, hc: .9, zw: .8, zf: -.04, zr: -.63, zd: -1.88, dk: .99, bt: .91, rd: .04, sm: .11,
+      ft: .77, fl: .68, rt: .84, rl: .46, ny: .2, sq: .05, hip: .038, fb: [.036,.061], rw: .535, cp: -.92, cs: .5, bp: -.44, vent: 2,
       lh: .58, hp: [[.4,-.06],[.44,.045],[.64,.085],[.92,.1],[.92,-.01],[.7,-.07]], li: [[.51,-.004,.044],[.63,.006,.042],[.75,.018,.036]], hs: .34,
       gr: null, mo: [[[-.42,.2],[-.4,.42],[.4,.42],[.42,.2]],[[.5,.21],[.5,.38],[.72,.35],[.74,.23]]], cool: [.36,.22,.12],
-      th: .81, tp: "none", tk: "quad", tq: [[.46,.066],[.61,.06],[.735,.05]], rim: "sp5w", sp: 4, px: [[.46,.058]] },
+      th: .81, tp: "none", tk: "quad", tq: [[.321,.041],[.433,.051],[.56,.055],[.687,.05]], rim: "sp5w", sp: 4, px: [[.46,.058]] },
     kuro: { // kantiges Allradcoupé, vier Ringe am Heck
-      fo: .87, hn: .77, nd: .05, nl: .08, hc: .95, zw: .86, zf: .06, zr: -.84, zd: -1.42, dk: 1.05, bt: .96, rd: .05, sm: .07,
-      ft: .92, fl: .32, rt: .94, rl: .2, ny: .1, sq: 1, hip: .01, fb: [.042,.042], rw: .55, cp: -1.06, cs: .3, bp: -.4,
+      fo: .93, hn: .79, nd: .05, nl: .08, hc: .95, zw: .86, zf: .06, zr: -.89, zd: -1.55, dk: 1.05, bt: .96, rd: .05, sm: .07,
+      ft: .92, fl: .32, rt: .94, rl: .2, ny: .1, sq: 1, hip: .01, fb: [.036,.056], rw: .575, cp: -1.17, cs: .3, bp: -.4,
       lh: .68, hp: [[.36,-.045],[.38,.045],[.92,.07],[.92,-.02],[.68,-.06]], li: [[.49,0,.044],[.64,.006,.046]], hs: .28,
       gr: { t: "slot", w: .32, h: .07, n: 2 }, mo: [[[-.6,.19],[-.54,.43],[.54,.43],[.6,.19]]], cool: [.5,.22,.13], fg: [.7,.3,.03],
-      th: .85, tp: "none", tk: "quad", tq: [[.5,.076],[.7,.07]], rim: "sp6", sp: 5, px: [[.5,.06]] },
+      th: .85, tp: "none", tk: "quad", tq: [[.446,.066],[.647,.095]], rim: "sp6", sp: 5, px: [[.5,.06]] },
   };
   /* Fahrzeuge nur für den Verkehr in Tokio */
   var TRAFFIC = [
@@ -133,14 +133,34 @@
     ["kei", "Kastenwagen", { L: 3.39, W: 1.47, H: 1.88, wb: 2.43, wr: .28, dr: 4, t: "hatch", fo: .48, hn: 1.02, nd: .12, nl: .1, hc: 1.12, zw: 1.42, zf: 1.02, zr: -1.52, zd: -1.62, dk: 1.05, bt: 1.08, rd: .05, sm: .04, ft: .94, fl: .2, rt: .96, rl: .1, ny: .05, sq: 1, hip: 0, rw: .62, cp: -1.35, cs: 0, bp: .2, lh: .8, hp: [[.42,-.08],[.42,.07],[.8,.07],[.8,-.08]], li: [[.56,0,.055]], hs: .08, gr: { t: "slim", w: .3, h: .04 }, mo: [[[-.42,.26],[-.4,.36],[.4,.36],[.42,.26]]], th: .82, tp: [[.6,-.16],[.6,.16],[.78,.16],[.78,-.16]], tk: "stack", rim: "st7", px: [[.4,.02]] }],
     ["minivan", "Familienbus", { L: 4.69, W: 1.7, H: 1.83, wb: 2.85, wr: .33, dr: 4, t: "hatch", fo: .92, hn: .98, nd: .1, nl: .16, hc: 1.1, zw: 1.52, zf: .86, zr: -2.08, zd: -2.26, dk: 1.08, bt: 1.08, rd: .06, sm: .05, ft: .88, fl: .36, rt: .94, rl: .18, ny: .1, sq: .8, hip: 0, rw: .66, cp: -1.98, cs: 0, bp: .1, lh: .8, hp: [[.4,-.07],[.4,.06],[.92,.09],[.92,-.05]], li: [[.52,0,.05],[.67,0,.045]], hs: .26, gr: { t: "slot", w: .36, h: .12, n: 3 }, mo: [[[-.52,.24],[-.48,.36],[.48,.36],[.52,.24]]], th: .98, tp: [[.66,-.2],[.66,.2],[.88,.2],[.88,-.18]], tk: "stack", rim: "sp9", px: [[.5,.026]] }],
   ];
+  // Modellabhängige Dachbögen, Glasflächen und Schulterlinien (Meter).
+  const konturen = {
+    spurt:  {zr:-1.45,zd:-1.91,cp:-1.19,cs:.27,rw:.624,fb:[.016,.021]},
+    cibo:   {zr:-1.18,zd:-1.94,cp:-1.34,cs:.52,bt:.86,fb:[.014,.019]},
+    lionet: {zf:.26,zr:-1.19,cp:-1.15,cs:.08,ft:.79,fb:[.021,.03]},
+    nion:   {zw:1.19,zf:.41,zr:-.79,cp:-1.08,fb:[.012,.018]},
+    motte:  {zf:.015,zr:-.53,zd:-.89,cp:-.56,rw:.514,fb:[.022,.03]},
+    selene: {zw:1.06,zd:-1.99,cp:-1.18,cs:.72,fb:[.02,.034]},
+    levant: {zf:.23,zr:-.93,zd:-1.49,cp:-1.18,sq:.86,fb:[.018,.027]},
+    zett:   {zr:-1.36,zd:-1.95,cp:-1.24,cs:.19,fb:[.017,.026]},
+    tyrann: {zw:.88,zf:-.04,zr:-.65,zd:-1.91,rw:.51,fb:[.024,.043]},
+    vektor: {zf:.27,zr:-.95,cp:-1.21,zd:-1.49,fb:[.014,.018]},
+    raska:  {zf:.14,zr:-.93,zd:-2.02,cp:-1.24,cs:.63,fb:[.019,.025]},
+    kite:   {zw:.66,zf:-.06,zr:-.71,zd:-1.94,cp:-1.15,cs:.72,fb:[.02,.03]},
+    tegra:  {zf:.14,zr:-.86,zd:-1.94,cp:-1.18,cs:.58,fb:[.014,.024]},
+    umbra:  {zf:-.03,zr:-.64,cp:-.9,cs:.62,fb:[.027,.049]},
+    sol:    {fo:.79,zw:.385,zr:-.64,zd:-1.09,rw:.535,fb:[.022,.032]},
+    zephyr: {fo:.81,zw:.71,zf:-.08,zr:-.59,zd:-1.96,cp:-.92,cs:.78,fb:[.033,.056]},
+  };
+  for (const [id,form] of Object.entries(konturen)) Object.assign(FORM[id],form);
   for (let s of vi) Object.assign(s.b, FORM[s.id] || {});
   for (let [s, t, e] of TRAFFIC) ze[s] = { ...Ne(s, "", t, "R", 2, 2, 2, 0, 999, e), nur: 1 };
   /* Serienfelgen */
   var STOCKRIM = {
     st7: { n: 7, w: .07, t: .05 },
-    sp5: { n: 5, w: .1, t: .075 },
-    sp5w: { n: 5, w: .13, t: .1, dish: .07 },
-    sp6: { n: 6, w: .085, t: .065, dish: .05 },
+    sp5: { n: 5, w: .062, t: .045 },
+    sp5w: { n: 5, w: .069, t: .054, dish: .042 },
+    sp6: { n: 6, w: .055, t: .04, dish: .035 },
     sp9: { n: 9, w: .045, t: .04 },
     sp10: { n: 10, w: .034, t: .03, dish: .05 },
     bl5: { n: 5, w: .13, t: .05, tw: .22 },
@@ -213,6 +233,11 @@
         let G = E.createRadialGradient(s * x, y, 0, s * x, y, R);
         G.addColorStop(0, an ? "#ff8a6a" : "#d8323a"); G.addColorStop(.6, rot); G.addColorStop(1, tief);
         kreis(x, y, R, G);
+        for (let j=1; j<=4; j++) ring(x,y,R*j/5,.002,an ? "#ff402880" : "#40050b80");
+        if (!an) {
+          E.strokeStyle="#fff6"; E.lineWidth=.004; E.beginPath();
+          E.arc(s*x,y,R*.89,.64,2.52); E.stroke();
+        }
       };
     if (r.tk === "quad") {
       for (let [x, R] of r.tq) { kreis(x, I, R * 1.12, an ? "#000" : "#0a0b0c"); linse(x, I, R * .96); ring(x, I, R * .62, .006, an ? "#ff7a60" : "#5c060a"); kreis(x, I, R * .3, an ? "#ffb09a" : "#a8242a"); an || ring(x, I, R * 1.08, .005, "rgba(255,255,255,.28)"); }
@@ -223,7 +248,14 @@
     if (r.tk === "round" || r.tk === "dark3") {
       box(a - .1, 1.1, c, d, an ? "#0a0000" : "#120809");
       if (r.tk === "round") { linse(a + B * .27, I, h * .42); linse(a + B * .74, I, h * .38); an || kreis(a + B * .74, I, h * .15, gelb); }
-      else { for (let q of [.3, .52, .74]) { let x = a + (b - a) * q; box(x - .075, x + .075, I - h * .3, I + h * .3, rot); box(x - .065, x + .065, I + h * .02, I + h * .22, an ? "#ff6a50" : "#b5222a"); } }
+      else {
+        for (let x of [.415,.553,.691]) {
+          linse(x,I,.047);
+          ring(x,I,.038,.006,an ? "#ff5944" : "#df2631");
+          kreis(x,I,.018,an ? "#4c0804" : "#210911");
+        }
+        box(.77,.85,I-.022,I+.022,gelb);
+      }
     } else {
       box(a - .1, 1.1, c - .1, d + .1, rot);
       if (r.tk === "block") { box(a - .1, a + B * .42, c - .1, c + h * .42, klar); box(a + B * .42, 1.1, c - .1, c + h * .42, gelb); }
@@ -245,3 +277,16 @@
     if (r.vent === 2) { let P = glatt([[a + .06, .42], [a + .02, .6], [a + .1, .63], [a + .17, .52]], .02); E.beginPath(); P.forEach((q, i) => (i ? E.lineTo(...q) : E.moveTo(...q))); E.closePath(); E.fillStyle = "#08090a"; E.fill(); }
     if (r.soft) { E.fillStyle = "#131518"; let z0 = r.zd - .1, z1 = r.zf - .05; E.beginPath(); E.moveTo(z0, n.belt(r.zd) + .015); E.lineTo(z0, 1.5); E.lineTo(z1, 1.5); E.lineTo(z1, n.belt(0) + .03); E.lineTo(r.zd + .1, n.belt(r.zd + .1) + .02); E.closePath(); E.fill(); }
   };
+
+  function tokioSchild(E,id,y) {
+    const zahl=String(1000+Math.abs(Bn(id))%9000);
+    E.save(); E.translate(0,y); E.scale(.001,-.001);
+    E.fillStyle="#101519"; E.fillRect(-177,-91,354,182);
+    E.fillStyle=id==="kei" ? "#ffca22" : "#eef1dc"; E.fillRect(-165,-82,330,164);
+    E.fillStyle="#123c30"; E.textAlign="center"; E.textBaseline="middle";
+    E.font="bold 44px "+SCHRIFT; E.fillText("品川  3"+zahl.slice(0,2),0,-46,215);
+    E.fillText("さ",-133,27);
+    E.font="bold 98px sans-serif"; E.fillText(zahl.slice(0,2)+"-"+zahl.slice(2),18,29,239);
+    for(let x of [-124,124]) { E.beginPath(); E.arc(x,-50,8,0,7); E.fill(); }
+    E.restore();
+  }

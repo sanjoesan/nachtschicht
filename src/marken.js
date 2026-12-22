@@ -7,6 +7,12 @@
     ["夜番", "sonne", "#ffffff", "#c8142a", "YABAN RACING"], ["峠", "kreis", "#15181c", "#ffffff", "TOGE CLUB"], ["湾岸最速", "schraeg", "#c8142a", "#ffffff", "WANGAN"], ["雷神", "blitz", "#ffd21f", "#15181c", "IGNITION"],
     ["Hebel & Sohn", "raute", "#8a1c22", "#ffe0a0", "GEARBOX"], ["Nordlicht", "blitz", "#101a3a", "#7affc8", "XENON"], ["Gripfabrik", "reifen", "#ff3a2f", "#ffffff", "SEMI SLICKS"], ["Eisvogel", "tropfen", "#38d8ff", "#0a2a3a", "NITROUS"],
     ["Schwarzarbeit", "zahnrad", "#101214", "#d9dee2", "CARBON"], ["Klemmbrett", "schild", "#e8e8e4", "#15181c", "SUSPENSION"], ["Rauchzeichen", "herz", "#6a6f74", "#ffffff", "BURNOUT"], ["Hundert Oktan", "tacho", "#1f8f3f", "#ffffff", "FUEL CO."],
+    ["東雲", "track", "#121925", "#58e5ff", "SHINONOME  •  CIRCUIT"],
+    ["環状", "track", "#f2ebd5", "#c52a28", "C1  /  TOKYO LOOP"],
+    ["湾岸線", "track", "#13224c", "#faf1ce", "BAYSHORE  ROUTE"],
+    ["横浜", "track", "#5a1555", "#ffc947", "YOKOHAMA  GARAGE"],
+    ["辰巳", "track", "#111822", "#ff603e", "TATSUMI  •  PA"],
+    ["首都高", "track", "#056752", "#ffffff", "METROPOLITAN"],
   ];
   var SCHRIFT = '"Saira Condensed","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif';
   /* zeichnet eine Marke mittig in ein Feld der Breite b (Einheit Pixel des Kontexts) */
@@ -14,6 +20,19 @@
     let [n, form, A, B, z] = MARKEN[i % MARKEN.length], h = b * .3, s = h * .84, x = -b / 2 + h * .56, k = (P) => { E.beginPath(); P.forEach((q, j) => (j ? E.lineTo(q[0], q[1]) : E.moveTo(q[0], q[1]))); E.closePath(); E.fill(); }, o = (X, Y, R) => { E.beginPath(); E.arc(X, Y, R, 0, 7); E.fill(); };
     if (f && f !== "#ffffff") B = f;
     E.save(); E.lineJoin = "round";
+    if (form==="track") {
+      E.scale(b/400,b/400);
+      E.transform(1,0,-.12,1,0,0);
+      E.fillStyle=A; E.fillRect(-191,-54,382,108);
+      E.strokeStyle=B; E.lineWidth=3; E.strokeRect(-186,-49,372,98);
+      E.fillStyle=B; E.textAlign="center"; E.textBaseline="middle";
+      E.font="italic 900 78px "+SCHRIFT;
+      E.fillText(["06","C1","B","K1","09","01"][i-28],-121,4,102);
+      E.fillRect(-59,-39,3,78);
+      E.font="900 59px "+SCHRIFT; E.fillText(n,61,-12,206);
+      E.font="800 17px "+SCHRIFT; E.fillText(z,61,31,208);
+      E.restore(); return;
+    }
     E.fillStyle = "rgba(255,255,255,.92)"; k([[-b / 2 - h * .06, h / 2 + h * .07], [-b / 2 + h * .14, -h / 2 - h * .07], [b / 2 + h * .06, -h / 2 - h * .07], [b / 2 - h * .14, h / 2 + h * .07]]);
     E.fillStyle = A; k([[-b / 2, h / 2], [-b / 2 + h * .18, -h / 2], [b / 2, -h / 2], [b / 2 - h * .18, h / 2]]);
     E.fillStyle = B; let R = s * .42;
@@ -40,7 +59,7 @@
   var markenBilder = {};
   function markenBild(i) {
     if (markenBilder[i]) return markenBilder[i];
-    let c = document.createElement("canvas"); c.width = 220; c.height = 76;
-    let E = c.getContext("2d"); E.translate(110, 38); marke(E, i, 200);
+    let c = document.createElement("canvas"); c.width = 440; c.height = 152;
+    let E = c.getContext("2d"); E.scale(2,2); E.translate(110, 38); marke(E, i, 200);
     return (markenBilder[i] = c.toDataURL());
   }

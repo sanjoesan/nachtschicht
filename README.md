@@ -9,7 +9,9 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 - `src/lampen.js` Scheinwerfer und Rückleuchten
 - `src/marken.js` Aufkleber mit erfundenen Marken
 - `src/stadt.js` Menschen, Gebäude und Straßenobjekte
-- `src/motor.js` Motorklang: berechnet aus Zündfolge, Krümmer und Drehzahlband
+- `src/motor.js` Wiedergabe und Überblendung der Motoraufnahmen
+- `src/musik.js` sechs Rock- und sieben Hip-Hop-Instrumentals sowie Spielgeräusche
+- `src/samples0.js` bis `src/samples2.js` eingebettete Mono-Aufnahmen (22,05 kHz, logarithmisch komprimiert). Zuordnung, Bearbeitung und Quellen in [AUDIO.md](AUDIO.md)
 - `src/pad.js` Controller
 - `src/reifen.js` Reifenquietschen, Abrollen, Tunnelhall
 - `src/tokio.js` Themen, Höhenprofil, Hängebrücke, Funkturm, Schilder
@@ -21,7 +23,8 @@ Bauen: `python3 build.py` (braucht Python und Node, holt esbuild über npx).
 
 ## Streckendaten
 
-Alle 56 Strecken (`src/tokio_strecken.js`, `src/stadt_strecken.js`) stammen aus
+Alle 56 Strecken (`src/tokio_strecken.js`, `src/stadt_strecken.js`) basieren auf OpenStreetMap.
+
 Reifenquietschen: „Car tire squeal skid loop“ von Tom Haigh (audible-edge), CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), https://opengameart.org/content/car-tire-squeal-skid-loop,
 gekürzt und auf 24 kHz umgerechnet (`src/quietsch.js`).

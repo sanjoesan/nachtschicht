@@ -1,27 +1,10 @@
-  /* ------------------------------------------------------------------
-     Reifen, Fahrbahn und Umgebung. Das Quietschen ist eine echte Aufnahme (quietsch.js),
-     Radieren, Abrollen und Tunnelhall sind berechnet.
-     ------------------------------------------------------------------ */
   function reifenSchleife(c, art) {
-    let sr = 32000, N = sr * 3, b = c.createBuffer(1, N, sr), y = b.getChannelData(0), z = Me(art * 91 + 7),
-      wander = (n, g) => { let p = Array.from({ length: n }, () => z() * 2 - 1); return (i) => { let q = (i / N) * n, a = Math.floor(q), t = q - a; t = t * t * (3 - 2 * t); return g * (p[a % n] * (1 - t) + p[(a + 1) % n] * t); }; },
-      sum = 0, l1 = 0, l2 = 0;
-    if (art < 2) {
-      /* Aufnahme entpacken und nahtlos auf Länge bringen */
-      let q = atob(QUIETSCH), n = q.length; N = 0; sum = 0;
-      b = c.createBuffer(1, n, 24000); y = b.getChannelData(0);
+    if (art >= 2) return aufnahme(c,"road");
+    const q=atob(QUIETSCH), n=q.length, b=c.createBuffer(1,n,24000), y=b.getChannelData(0);
+    let sum=0;
       for (let i = 0; i < n; i++) { let v = q.charCodeAt(i); v > 127 && (v -= 256); y[i] = (Math.sign(v) * (Math.pow(256, Math.abs(v) / 127) - 1)) / 255; sum += y[i] * y[i]; }
       let k = .22 / Math.sqrt(sum / n); for (let i = 0; i < n; i++) y[i] *= k;
       return b;
-    } else {
-      /* 2 Radieren auf Asphalt, 3 Abrollen */
-      let R = new Float32Array(N), m = wander(art === 2 ? 260 : 60, 1), a = art === 2 ? .34 : .11, d = art === 2 ? .05 : .012;
-      for (let i = 0; i < N; i++) R[i] = z() * 2 - 1;
-      for (let g = 0; g < 2; g++) for (let i = 0; i < N; i++) { l1 += a * (R[i] - l1); l2 += d * (l1 - l2); if (g) y[i] = (l1 - l2) * (.7 + .45 * m(i)); }
-    }
-    for (let i = 0; i < N; i++) sum += y[i] * y[i];
-    let k = .22 / Math.sqrt(sum / N); for (let i = 0; i < N; i++) y[i] *= k;
-    return b;
   }
   /* Nachhall einer Tunnelröhre */
   function tunnelHall(c) {
