@@ -30375,6 +30375,7 @@ void main(){
       }
     };
   /*#include motor.js*/
+  /*#include quietsch.js*/
   /*#include reifen.js*/
   /*#include pad.js*/
   var fl = class {
@@ -30564,10 +30565,10 @@ void main(){
           stark = Math.max(hell, tief),
           tempo = lt(t.sp / 60, 0, 1);
         (i(B[0].g.gain, lt(hell * hell * 2.3, 0, 1.25), 0.05),
-          i(B[0].s.playbackRate, 0.86 + 0.16 * tempo + 0.12 * q.bremse - 0.08 * q.drift, 0.09),
+          i(B[0].s.playbackRate, 0.9 + 0.14 * tempo + 0.1 * q.bremse - 0.06 * q.drift + 0.025 * Math.sin(e * 1.7) + 0.015 * Math.sin(e * 5.3), 0.09),
           i(B[1].g.gain, tief * tief * 0.8, 0.06),
-          i(B[1].s.playbackRate, 0.84 + 0.22 * q.drift + 0.14 * tempo, 0.1),
-          i(B[2].g.gain, stark * 0.5, 0.05),
+          i(B[1].s.playbackRate, 0.74 + 0.1 * q.drift + 0.1 * tempo + 0.03 * Math.sin(e * 1.1 + 2), 0.1),
+          i(B[2].g.gain, stark * 0.32, 0.05),
           i(B[2].s.playbackRate, 0.7 + 0.6 * tempo, 0.1),
           i(B[3].g.gain, n * tempo * 0.42 * (t.air ? 0 : 1), 0.06),
           i(B[3].s.playbackRate, 0.6 + 0.9 * tempo, 0.1),
@@ -31317,7 +31318,7 @@ if (this.kp) {
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }

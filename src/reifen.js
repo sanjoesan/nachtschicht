@@ -1,23 +1,18 @@
   /* ------------------------------------------------------------------
-     Reifen, Fahrbahn und Umgebung. Gummi quietscht, weil es ruckweise haftet und
-     gleitet: ein Ton mit Obertönen, dessen Höhe schwankt, rau moduliert.
+     Reifen, Fahrbahn und Umgebung. Das Quietschen ist eine echte Aufnahme (quietsch.js),
+     Radieren, Abrollen und Tunnelhall sind berechnet.
      ------------------------------------------------------------------ */
   function reifenSchleife(c, art) {
     let sr = 32000, N = sr * 3, b = c.createBuffer(1, N, sr), y = b.getChannelData(0), z = Me(art * 91 + 7),
       wander = (n, g) => { let p = Array.from({ length: n }, () => z() * 2 - 1); return (i) => { let q = (i / N) * n, a = Math.floor(q), t = q - a; t = t * t * (3 - 2 * t); return g * (p[a % n] * (1 - t) + p[(a + 1) % n] * t); }; },
       sum = 0, l1 = 0, l2 = 0;
     if (art < 2) {
-      /* 0 helles Quietschen, 1 tieferes Heulen: je drei Reifen, leicht verstimmt */
-      for (let k = 0; k < 3; k++) {
-        let f = (art ? [505, 548, 611] : [865, 938, 1046])[k], w = wander(17 + k * 4, .055), w2 = wander(90 + k * 13, .018), v = wander(23 + k * 5, 1), r = wander(420, 1), ph = 0, zyk = 0;
-        for (let i = 0; i < N; i++) zyk += (f * (1 + w(i) + w2(i))) / sr;
-        let ko = Math.round(zyk) / zyk;                                   // ganze Schwingungen: nahtlos
-        for (let i = 0; i < N; i++) {
-          ph += (ko * f * (1 + w(i) + w2(i))) / sr; let p = ph * 6.2832, a = Math.max(0, .62 + .5 * v(i)) * (.74 + .26 * r(i));
-          y[i] += a * (Math.sin(p) + .62 * Math.sin(2 * p + .4) + .44 * Math.sin(3 * p + 1.1) + .24 * Math.sin(4 * p) + .16 * Math.sin(5 * p + .7) + .09 * Math.sin(7 * p)) * [1, .8, .55][k];
-        }
-      }
-      let n = 0; for (let i = 0; i < N; i++) { n += .4 * (z() * 2 - 1 - n); y[i] = Math.tanh(y[i] * .8) + n * .3; }
+      /* Aufnahme entpacken und nahtlos auf Länge bringen */
+      let q = atob(QUIETSCH), n = q.length; N = 0; sum = 0;
+      b = c.createBuffer(1, n, 24000); y = b.getChannelData(0);
+      for (let i = 0; i < n; i++) { let v = q.charCodeAt(i); v > 127 && (v -= 256); y[i] = (Math.sign(v) * (Math.pow(256, Math.abs(v) / 127) - 1)) / 255; sum += y[i] * y[i]; }
+      let k = .22 / Math.sqrt(sum / n); for (let i = 0; i < n; i++) y[i] *= k;
+      return b;
     } else {
       /* 2 Radieren auf Asphalt, 3 Abrollen */
       let R = new Float32Array(N), m = wander(art === 2 ? 260 : 60, 1), a = art === 2 ? .34 : .11, d = art === 2 ? .05 : .012;

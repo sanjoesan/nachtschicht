@@ -22,6 +22,10 @@ Bauen: `python3 build.py` (braucht Python und Node, holt esbuild über npx).
 ## Streckendaten
 
 Alle 56 Strecken (`src/tokio_strecken.js`, `src/stadt_strecken.js`) stammen aus
+Reifenquietschen: „Car tire squeal skid loop“ von Tom Haigh (audible-edge), CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/), https://opengameart.org/content/car-tire-squeal-skid-loop,
+gekürzt und auf 24 kHz umgerechnet (`src/quietsch.js`).
+
 OpenStreetMap: © OpenStreetMap-Mitwirkende, Open Database License (ODbL) 1.0,
 https://www.openstreetmap.org/copyright
 
