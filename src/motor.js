@@ -31,10 +31,18 @@
     aeon: { bau: "3,0-Liter-Reihensechser mit zwei Turboladern", ang: V6, dl: [0, .1, .05, .1, .05, .12], am: [1, .96, .99, .95, .98, .96], l1: .46, l2: 3.8, cut: 1900, dr: 1.8, ns: .2, an: .28, af: 270, red: 7000, idle: 700, tu: .85, sh: .9, ji: .03 },
     kuro: { bau: "2,6-Liter-Reihensechser mit zwei Turboladern", ang: V6, dl: [0, .06, .03, .06, .03, .07], am: [1, .97, .99, .96, .99, .97], l1: .4, l2: 3.5, cut: 2700, dr: 2.2, ns: .26, an: .5, af: 370, red: 8200, idle: 950, tu: .8, sh: 1.1, ji: .035 },
   };
-  /* Rechnet eine nahtlose Schleife. last: 1 = Vollgas, 0 = Schub */
-  function motorSchleife(E, rpm, last, sr) {
-    let per = 120 / rpm,
-      zyk = Math.max(6, Math.round(.75 / per)),
+  /* Ausbaustufe 0..3: Endrohr und Filter, Nocken und Fächerkrümmer, Titananlage.
+     off Öffnung des Topfs, biss Verzerrung, echo Rohrresonanz, hub Leerlaufschütteln, ansaug offener Filter */
+  var STUFE = [
+    { off: 1.25, biss: 1.15, sh: 1.05, ns: 1, echo: .46, hub: 1, ansaug: 1 },
+    { off: 1.8, biss: 1.4, sh: 1.15, ns: 1.2, echo: .54, hub: 1.15, ansaug: 2.1 },
+    { off: 2.5, biss: 1.75, sh: 1.3, ns: 1.45, echo: .6, hub: 2, ansaug: 2.6 },
+    { off: 3.6, biss: 2.2, sh: 1.5, ns: 1.7, echo: .66, hub: 2.8, ansaug: 3.1 },
+  ];
+  /* Rechnet nahtlose Schleifen: y Auspuff, a Ansaugung. last: 1 = Vollgas, 0 = Schub */
+  function motorSchleife(E, rpm, last, sr, st = 0, sek = 1.3) {
+    let U = STUFE[st], per = 120 / rpm,
+      zyk = Math.max(8, Math.round(sek / per)),
       N = Math.round(zyk * per * sr),
       cyc = N / zyk,
       x = new Float32Array(N), in1 = new Float32Array(N), en = new Float32Array(N),
@@ -42,45 +50,57 @@
       hoch = E.cam && rpm > E.cam ? 1 : 0,
       q = rpm / E.red,
       grad = 1 / (6 * rpm),
-      ta = (.00012 + 2.5 * grad) / E.sh,
-      td = (.0004 + 17 * grad) / Math.sqrt(E.sh) * (E.rot ? 1.35 : 1),
-      ruhe = E.ji * (1 + 2.6 * Math.exp(-(rpm - E.idle) / 700) * (E.rot ? 2.2 : 1));
-    for (let k = 0; k < zyk; k++)
+      sh = E.sh * U.sh,
+      ta = (.0001 + 2.2 * grad) / sh,
+      td = (.0004 + 15 * grad) / Math.sqrt(sh) * (E.rot ? 1.35 : 1),
+      leer = Math.exp(-(rpm - E.idle) / 700),
+      ruhe = Math.min(.34, E.ji * (1.2 + 2.6 * leer * U.hub * (E.rot ? 1.8 : 1)));
+    for (let k = 0; k < zyk; k++) {
+      let hub = 1 - (st > 1 ? .3 * leer * (k % 3 === 0 ? 1 : 0) : 0);     // scharfe Nocken: der Leerlauf galoppiert
       for (let c = 0; c < E.ang.length; c++) {
-        let A = E.am[c] * (1 + (z() - .5) * 2 * ruhe) * (last ? 1 : .34),
+        let A = hub * E.am[c] * (1 + (z() - .5) * 2 * ruhe) * (last ? 1 : .34),
           t0 = k * cyc + (E.ang[c] / 720) * cyc + (E.dl[c] / 1000) * sr + (z() - .5) * ruhe * .02 * cyc,
           n = Math.min(N - 1, Math.ceil((td * 7 + ta) * sr)), i0 = Math.ceil(t0);
         if (E.rot && !last && z() < .3) A *= .25;                       // Schubaussetzer des Wankels
+        if (!last && st > 0 && q > .3 && z() < .05 * st) A *= 2.6;       // unverbrannter Rest zündet im Rohr
         for (let i = 0; i < n; i++) {
           let t = (i0 + i - t0) / sr, p = (1 - Math.exp(-t / ta)) * Math.exp(-t / td), j = (((i0 + i) % N) + N) % N;
-          x[j] += A * p; en[j] += A * p;
+          /* Hauptstoß und kurzer Unterdruck danach */
+          p -= .32 * Math.exp(-(((t - td * 3.2) / (td * 1.1)) ** 2));
+          x[j] += A * p; en[j] += A * Math.max(0, p);
         }
         let t1 = t0 + cyc * .52, m = Math.min(N - 1, Math.ceil(.24 * cyc));   // Ansaugtakt
-        for (let i = 0; i < m; i++) in1[(((Math.ceil(t1) + i) % N) + N) % N] += Math.sin((Math.PI * i) / m) ** 2 * E.am[c];
+        for (let i = 0; i < m; i++) in1[(((Math.ceil(t1) + i) % N) + N) % N] += Math.sin((Math.PI * i) / m) ** 2 * (.6 + .4 * E.am[c]);
       }
-    let y = new Float32Array(N), D1 = Math.max(2, Math.round(((2 * E.l1) / 560) * sr)), D2 = Math.max(4, Math.round(((2 * E.l2) / 470) * sr)),
-      b1 = new Float32Array(D1), b2 = new Float32Array(D2), i1 = 0, i2 = 0, f1 = 0, f2 = 0, lp1 = 0, lp2 = 0, hp = 0, hx = 0, nl = 0,
-      cut = 1.7 * E.cut * (last ? 1 + 1.1 * q : .55 + .4 * q) * (hoch ? 1.45 : 1), a1 = 1 - Math.exp((-6.283 * cut) / sr), a2 = 1 - Math.exp((-6.283 * cut * 3) / sr),
-      w = (6.283 * E.af * (.8 + .5 * q)) / sr, r = .985, c1 = 2 * r * Math.cos(w), s1 = 0, s2 = 0, rausch = new Float32Array(N), sum = 0;
+    }
+    let y = new Float32Array(N), a = new Float32Array(N), D1 = Math.max(2, Math.round(((2 * E.l1) / 560) * sr)), D2 = Math.max(4, Math.round(((2 * E.l2) / 470) * sr)),
+      b1 = new Float32Array(D1), b2 = new Float32Array(D2), i1 = 0, i2 = 0, f1 = 0, f2 = 0, lp1 = 0, lp2 = 0, hp = 0, hx = 0, nl = 0, tf = 0,
+      cut = Math.min(9000, 1.7 * E.cut * U.off * (last ? .8 + 1.1 * q : .5 + .4 * q) * (hoch ? 1.45 : 1)), a1 = 1 - Math.exp((-6.283 * cut) / sr), a2 = 1 - Math.exp((-6.283 * Math.min(15000, cut * 3)) / sr),
+      res = (f, r) => ({ c: 2 * r * Math.cos((6.283 * f) / sr), r: r * r, k: 1 - r, a: 0, b: 0 }),
+      R1 = res(E.af * (.8 + .5 * q), .985), R2 = res(E.af * 2.6 * (.9 + .25 * q), .975), R3 = res(1650 + E.af, .94),
+      go = (R, v) => { let u = v + R.c * R.a - R.r * R.b; R.b = R.a; R.a = u; return u * R.k; },
+      rausch = new Float32Array(N), atl = 1 - Math.exp((-6.283 * 170) / sr);
     for (let i = 0; i < N; i++) rausch[i] = z() * 2 - 1;
-    let an = E.an * (last ? .35 + .9 * q : .08) * (hoch ? 1.7 : 1), dr = E.dr * (last ? .7 + .6 * q : .5) * (hoch ? 1.3 : 1);
+    let dr = E.dr * U.biss * (last ? .7 + .6 * q : .5) * (hoch ? 1.3 : 1);
     for (let g = 0; g < 3; g++)
       for (let i = 0; i < N; i++) {
-        nl += .55 * (rausch[i] - nl);
-        let s = x[i] + nl * en[i] * E.ns * (1 + q);
-        f1 += .72 * (b1[i1] - f1); s -= .58 * f1; b1[i1] = s; i1 = (i1 + 1) % D1;       // Krümmer
-        f2 += .28 * (b2[i2] - f2); let o = s - .42 * f2; b2[i2] = o; i2 = (i2 + 1) % D2; // Abgasrohr
-        hp = .982 * (hp + o - hx); hx = o;                                             // Abstrahlung am Endrohr
-        let v = Math.tanh(hp * dr * 1.5) + .12 * Math.abs(Math.tanh(hp * dr * 1.5));
-        lp1 += a1 * (v - lp1); lp2 += a2 * (lp1 - lp2);
-        let u = (in1[i] * (.55 + .45 * rausch[i]) + c1 * s1 - r * r * s2); s2 = s1; s1 = u; // Ansaugtrakt
-        if (g === 2) y[i] = lp2 + u * (1 - r) * 2.2 * an + (v - lp1) * .13 * (last ? 1 : .3);
+        nl += .6 * (rausch[i] - nl);
+        let s = x[i] + nl * en[i] * E.ns * U.ns * (.8 + q);
+        f1 += .75 * (b1[i1] - f1); s -= .6 * f1; b1[i1] = s; i1 = (i1 + 1) % D1;       // Krümmer
+        f2 += (.24 + .08 * st) * (b2[i2] - f2); let o = s - U.echo * f2; b2[i2] = o; i2 = (i2 + 1) % D2; // Abgasrohr
+        hp = .988 * (hp + o - hx); hx = o;                                             // Abstrahlung am Endrohr
+        let v = Math.tanh(hp * dr * 1.5) + .16 * Math.abs(Math.tanh(hp * dr * 1.5));
+        lp1 += a1 * (v - lp1); lp2 += a2 * (lp1 - lp2); tf += atl * (v - tf);
+        let e = in1[i] * (.5 + .5 * rausch[i]), u = go(R1, e) + .7 * go(R2, e) + .35 * go(R3, e * rausch[(i * 7) % N]);
+        if (g === 2) { y[i] = lp2 + .55 * tf + (v - lp1) * (.1 + .05 * st) * (last ? 1 : .4); a[i] = u; }
       }
-    let m = 0; for (let i = 0; i < N; i++) m += y[i]; m /= N;
-    for (let i = 0; i < N; i++) { y[i] -= m; sum += y[i] * y[i]; }
-    let k = .2 / Math.sqrt(sum / N + 1e-9);
-    for (let i = 0; i < N; i++) y[i] = Math.tanh(y[i] * k * 1.1);
-    return { y, rpm: (zyk * 120 * sr) / N };
+    let norm = (w, k0) => {
+      let m = 0, sum = 0; for (let i = 0; i < N; i++) m += w[i]; m /= N;
+      for (let i = 0; i < N; i++) { w[i] -= m; sum += w[i] * w[i]; }
+      let k = .2 / Math.sqrt(sum / N + 1e-9); for (let i = 0; i < N; i++) w[i] = Math.tanh(w[i] * k * k0);
+    };
+    norm(y, 1.1); norm(a, 1.1);
+    return { y, a, rpm: (zyk * 120 * sr) / N };
   }
   var motorStufen = (E) => {
     let s = [E.idle, E.idle * 1.75, E.red * .33, E.red * .47, E.red * .62, E.red * .79, E.red];
@@ -88,11 +108,34 @@
     return s.sort((a, b) => a - b);
   };
   var motorPuffer = {};
-  function motorBau(c, id) {
-    if (motorPuffer[id]) return motorPuffer[id];
-    let E = MOTOR[id] || MOTOR.vektor, sr = 32000,
-      mk = (rpm, l) => { let o = motorSchleife(E, rpm, l, sr), b = c.createBuffer(1, o.y.length, sr); b.getChannelData(0).set(o.y); return { b, rpm: o.rpm }; };
-    return (motorPuffer[id] = { E, an: motorStufen(E).map((v) => mk(v, 1)), aus: [E.idle, E.red * .35, E.red * .62, E.red].map((v) => mk(v, 0)) });
+  var motorTon = (c, y) => { let b = c.createBuffer(1, y.length, 32000); b.getChannelData(0).set(y); return b; };
+  function motorBau(c, id, st = 0) {
+    let key = id + st;
+    if (motorPuffer[key]) return motorPuffer[key];
+    let E = MOTOR[id] || MOTOR.vektor, an = [], luft = [];
+    motorStufen(E).forEach((v, i, A) => { let o = motorSchleife(E, v, 1, 32000, st); an.push({ b: motorTon(c, o.y), rpm: o.rpm }); (i % 2 === 0 || i === A.length - 1 || (E.cam && v > E.cam)) && luft.push({ b: motorTon(c, o.a), rpm: o.rpm }); });
+    let aus = [E.idle, E.red * .35, E.red * .62, E.red].map((v) => { let o = motorSchleife(E, v, 0, 32000, st); return { b: motorTon(c, o.y), rpm: o.rpm }; });
+    return (motorPuffer[key] = { E, st, an, aus, luft });
+  }
+  /* Gegner: eine Schleife genügt */
+  function motorNachbar(c, id, st = 1) {
+    let key = "n" + id + st;
+    if (motorPuffer[key]) return motorPuffer[key];
+    let E = MOTOR[id] || MOTOR.vektor, o = motorSchleife(E, E.red * .62, 1, 32000, st, 1);
+    return (motorPuffer[key] = { E, b: motorTon(c, o.y), rpm: o.rpm });
+  }
+  /* Knall im heißen Auspuff: Druckstoß, Nachhall im Rohr */
+  function knallPuffer(c) {
+    return Array.from({ length: 6 }, (_, k) => {
+      let sr = 32000, N = Math.floor(sr * .22), y = new Float32Array(N), z = Me(k * 31 + 5), D = Math.floor(sr * (.0105 + k * .0016)), l = 0, f = 78 + k * 13, mx = 0;
+      for (let i = 0; i < N; i++) {
+        let t = i / sr; l += .55 * ((z() * 2 - 1) - l);
+        y[i] = Math.tanh(2.6 * (l * 1.6 * Math.exp(-t / .0075) + .95 * Math.sin(6.283 * f * t * (1 + .6 * Math.exp(-t / .02))) * Math.exp(-t / .032)) * Math.min(1, t / .0006)) - (i > D ? .5 * y[i - D] : 0);
+        mx = Math.max(mx, Math.abs(y[i]));
+      }
+      for (let i = 0; i < N; i++) y[i] *= (.9 / mx) * Math.min(1, (N - i) / 900);
+      return motorTon(c, y);
+    });
   }
   var drehzahl = (E, r) => Math.max(E.idle * .85, E.idle + ((E.red - E.idle) * (r - .12)) / .88);
   /* Lautstärke der Stufen: Überblendung mit gleicher Leistung */

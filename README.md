@@ -10,6 +10,7 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 - `src/marken.js` Aufkleber mit erfundenen Marken
 - `src/stadt.js` Menschen, Gebäude und Straßenobjekte
 - `src/motor.js` Motorklang: berechnet aus Zündfolge, Krümmer und Drehzahlband
+- `src/pad.js` Controller
 - `src/reifen.js` Reifenquietschen, Abrollen, Tunnelhall
 - `src/tokio.js` Themen, Höhenprofil, Hängebrücke, Funkturm, Schilder
 - `src/tokio_strecken.js` Stadtautobahn aus OpenStreetMap (erzeugt)
@@ -41,3 +42,8 @@ Kurven sind gerundet und Fahrbahnen verbreitert. Die Geländehöhen gehen auf
 Lenken Pfeile oder A/D, Gas Pfeil hoch oder W, Bremse Pfeil runter oder S,
 Drift Leertaste, Nitro Umschalt, Schalten E/Q, Zurücksetzen R, Kamera C,
 Pause Esc, Tastentafel H. Menüs: Pfeile, Enter, Esc.
+
+## Xbox-Controller
+
+Linker Stick lenken, RT Gas, LT Bremse, A Drift, X oder B Nitro, RB/LB schalten,
+Y Kamera, Ansicht-Taste zurücksetzen, Menü-Taste Pause. Menüs: Stick oder Steuerkreuz, A, B, LB/RB für Reiter.

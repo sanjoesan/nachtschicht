@@ -18,6 +18,9 @@ button:active,.sel{transition:none}.menu button:active,.row:active{background:rg
 .row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:2.75rem;padding:.3rem .6rem;border-bottom:1px solid var(--ln)}.row small{color:var(--mut);font-size:.92rem;text-align:right}.row.sel{background:var(--pap);color:var(--ink)}.row.sel small{color:#3c4a52}
 .tabs{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.tabs button{padding:.4rem .75rem;font-weight:600;white-space:nowrap;min-height:2.5rem}.tabs .sel{background:var(--ink);color:var(--pap)}
 .dock{position:absolute;left:calc(14.5rem + var(--sl));right:0;bottom:0;padding:.5rem var(--sr) .8rem .4rem;background:linear-gradient(0deg,rgba(11,17,23,.92) 62%,rgba(11,17,23,0))}
+.band{position:relative;min-width:0}.band .blatt{display:none}
+.desk .band .blatt:not([hidden]){display:grid;place-items:center;position:absolute;z-index:2;top:.35rem;bottom:.85rem;width:2.4rem;background:var(--acc);color:var(--ink)}.desk .blatt.li{left:0}.desk .blatt.re{right:0}.blatt svg{width:1.5rem;height:1.5rem}.desk .blatt:hover{filter:brightness(1.12)}
+.desk .opts{scroll-padding-inline:2.8rem;scrollbar-width:thin;scrollbar-color:var(--acc) rgba(233,240,241,.16);padding-bottom:.5rem;user-select:none}.desk .opts::-webkit-scrollbar{display:block;height:.45rem}.desk .side,.desk .scr{scrollbar-width:thin;scrollbar-color:rgba(233,240,241,.4) transparent}.opts.zieht{cursor:grabbing}.opts.zieht *{pointer-events:none}
 .opts{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.35rem 0;touch-action:pan-x}
 .opt{flex:0 0 auto;min-width:6.6rem;max-width:12rem;padding:.42rem .7rem;background:rgba(233,240,241,.10);border:1px solid transparent;min-height:3.1rem}.opt b{display:block;font-weight:600;white-space:nowrap}.opt small{color:var(--mut);font-size:.9rem;white-space:nowrap}.opt.sel{background:var(--pap);color:var(--ink)}.opt.sel small{color:#3c4a52}.opt.own{border-color:var(--acc)}.opt.lock{opacity:.55}
 .sw{flex:0 0 auto;width:2.75rem;height:2.75rem;border:2px solid rgba(233,240,241,.25)}.sw.sel{outline:3px solid var(--pap);outline-offset:-1px;border-color:var(--ink)}
@@ -72,6 +75,7 @@ button:active,.sel{transition:none}.menu button:active,.row:active{background:rg
 .desk #tasten{display:block;position:absolute;left:var(--sl);bottom:1.1rem;background:rgba(8,14,20,.72);padding:.7rem .9rem;border-radius:.3rem;transition:opacity .4s}
 .desk #tasten.zu{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 #tasten div,.tafel div{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;padding:.14rem 0}
+kbd.pk{border-radius:1rem;padding-inline:.5em}kbd.p65{color:#7ee081}kbd.p66{color:#ff8278}kbd.p88{color:#7db8ff}kbd.p89{color:#ffd75e}
 #tasten b,.tafel b{font-weight:500;white-space:nowrap}
 kbd{display:inline-block;min-width:1.7em;padding:.1em .42em;margin:0 .12em;border:1px solid rgba(233,240,241,.5);border-bottom-width:3px;border-radius:.28em;font:600 .95em/1.25 "Saira Condensed",sans-serif;text-align:center;background:rgba(233,240,241,.1)}
 .tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.1rem 2.2rem}

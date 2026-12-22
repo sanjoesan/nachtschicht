@@ -21567,6 +21567,7 @@ void main() {
       nosCap: u ? 1.7 + 0.75 * u : 1.5,
       nosA: 4.2 + 1.1 * u,
       low: h,
+      kl: { au: Math.min(3, Math.ceil(i)), tu: Math.min(3, Math.ceil(l)), ge: Math.min(3, Math.ceil(n)) },
     };
   }
   var Xs = (s) => Math.round(lt(((s.A - 6.1) / (13.3 - 6.1)) * 36 + ((s.top - 49) / 30) * 32 + ((s.grip - 12.3) / (20.4 - 12.3)) * 32, 1, 100)),
@@ -30375,6 +30376,7 @@ void main(){
     };
   /*#include motor.js*/
   /*#include reifen.js*/
+  /*#include pad.js*/
   var fl = class {
       constructor() {
         ((this.on = !1), (this.vm = 0.55), (this.vs = 0.8));
@@ -30425,15 +30427,29 @@ void main(){
           (this.lp.type = "lowpass"),
           (this.lp.frequency.value = 1500),
           (this.lp.Q.value = 0.5));
-        let r = t.createBiquadFilter();
-        ((r.type = "peaking"),
-          (r.frequency.value = 140),
-          (r.gain.value = 3.5),
-          (r.Q.value = 0.8),
-          i.connect(r),
-          r.connect(this.lp),
-          this.lp.connect(this.eg),
-          this.eg.connect(this.sfx));
+        /* Endstufe des Auspuffs: Sättigung je nach Last, dann feste Resonanzen von Rohr und Karosserie */
+        let bq = (o, c, h, u = 0) => {
+            let f = t.createBiquadFilter();
+            return ((f.type = o), (f.frequency.value = c), (f.Q.value = h), (f.gain.value = u), f);
+          },
+          ws = t.createWaveShaper(),
+          kurve = new Float32Array(2049);
+        for (let o = 0; o < 2049; o++) {
+          let c = (o / 1024 - 1) * 3;
+          kurve[o] = (Math.tanh(c * 1.15 + 0.18) - Math.tanh(0.18)) * 0.92;
+        }
+        ((ws.curve = kurve), (ws.oversample = "2x"));
+        ((this.vor = e(1)), (this.sockel = bq("lowshelf", 130, 0.7, 5)), (this.droehn = bq("peaking", 215, 1.3, 3)), (this.kehle = bq("peaking", 620, 0.9, 2)), (this.rasp = bq("peaking", 2300, 0.8, 0)), (this.biss = bq("highshelf", 520, 0.7, 6)));
+        [i, this.vor, ws, bq("highpass", 32, 0.7), this.sockel, this.droehn, this.kehle, this.rasp, this.biss, this.lp, this.eg, this.sfx].reduce((o, c) => (o.connect(c), c));
+        /* Ansaugung, Knaller, Laderpfeifen und gerade verzahntes Getriebe */
+        ((this.lx = e(1)), (this.lf = bq("peaking", 480, 0.8, 4)), (this.lg = e(0)), this.lx.connect(this.lf), this.lf.connect(this.lg), this.lg.connect(this.sfx));
+        ((this.kb = e(0.42)), this.kb.connect(this.sfx), (this.kp = knallPuffer(t)));
+        let os = (o) => {
+          let c = t.createOscillator(),
+            h = e(0);
+          return ((c.type = o), c.connect(h), h.connect(this.sfx), c.start(), { f: c, g: h });
+        };
+        ((this.pf = os("sine")), (this.pf2 = os("sine")), (this.gt = os("triangle")));
         let a = (o, c, h = "bandpass") => {
           let u = this.noise(),
             f = t.createBiquadFilter();
@@ -30454,7 +30470,7 @@ void main(){
           })),
           (() => {
             let o = t.createConvolver();
-            ((o.buffer = tunnelHall(t)), this.rb.connect(this.hall), this.eg.connect(this.hall), this.hall.connect(o), o.connect(this.sfx));
+            ((o.buffer = tunnelHall(t)), this.rb.connect(this.hall), this.eg.connect(this.hall), this.kb.connect(this.hall), this.hall.connect(o), o.connect(this.sfx));
           })(),
           (this.volk = a(900, 0.6)),
           (this.wind = a(520, 0.5, "lowpass")),
@@ -30470,25 +30486,25 @@ void main(){
           this.og.connect(this.pan),
           this.pan.connect(this.sfx));
       }
-      motor(t) {
-        if (!this.on || this.mid === t) return;
+      motor(t, st = 0) {
+        if (!this.on || this.mid === t + st) return;
         (this.quellen || []).forEach((n) => {
           (n.g.gain.setTargetAtTime(0, this.c.currentTime, 0.03), n.s.stop(this.c.currentTime + 0.2));
         });
-        this.mid = t;
-        let e = (this.mo = motorBau(this.c, t)),
-          i = (n) => {
+        this.mid = t + st;
+        let e = (this.mo = motorBau(this.c, t, st)),
+          i = (n, h) => {
             let r = this.c.createBufferSource(),
               a = this.c.createGain();
-            return ((r.buffer = n.b), (r.loop = !0), (a.gain.value = 0), r.connect(a), a.connect(this.mx), r.start(0, Math.random() * n.b.duration), { s: r, g: a, rpm: n.rpm });
+            return ((r.buffer = n.b), (r.loop = !0), (a.gain.value = 0), r.connect(a), a.connect(h === 1 ? this.lx : this.mx), r.start(0, Math.random() * n.b.duration), { s: r, g: a, rpm: n.rpm });
           };
-        ((this.qa = e.an.map(i)), (this.qs = e.aus.map(i)), (this.quellen = [...this.qa, ...this.qs]));
+        ((this.qa = e.an.map((n) => i(n, 0))), (this.qs = e.aus.map((n) => i(n, 0))), (this.ql = e.luft.map((n) => i(n, 1))), (this.quellen = [...this.qa, ...this.qs, ...this.ql]));
       }
       nachbar(t) {
         if (this.nid === t) return;
         if (((this.nid = t), this.ns && (this.ns.stop(), (this.ns = null)), !t)) return;
-        let e = motorBau(this.c, t),
-          i = e.an[Math.floor(e.an.length * 0.55)],
+        let e = motorNachbar(this.c, t),
+          i = e,
           n = (this.ns = this.c.createBufferSource());
         ((n.buffer = i.b), (n.loop = !0), n.connect(this.ol), n.start(), (this.nm = { E: e.E, rpm: i.rpm }));
       }
@@ -30497,7 +30513,7 @@ void main(){
         let e = this.c.currentTime,
           i = (o, c, h = 0.045) => o.setTargetAtTime(c, e, h);
         if (!t) {
-          for (let o of [this.eg, this.int.g, this.tur.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
+          for (let o of [this.eg, this.lg, this.pf.g, this.pf2.g, this.gt.g, this.int.g, this.tur.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
             (o.gain.cancelScheduledValues(e), o.gain.setTargetAtTime(0, e, 0.12));
           return;
         }
@@ -30506,18 +30522,41 @@ void main(){
         if (!this.mo) this.motor("vektor");
         let a = this.mo.E,
           m = drehzahl(a, r),
-          v = (this.lg0 = de(this.lg0 ?? 0, t.shift ? 0.1 : t.gas, 14, 0.016)),
+          kl = t.kl || { au: 0, tu: 0, ge: 0 },
+          x = this.mo.st,
+          begr = r > 0.985 && t.gas > 0.5 && !t.shift && (this.bz = (this.bz || 0) + 0.016) % 0.075 < 0.034 ? 0.12 : 1,
+          v = (this.lg0 = de(this.lg0 ?? 0, t.shift ? 0.1 : t.gas * begr, begr < 1 || t.shift ? 34 : 18, 0.016)),
           d = stufenMix(this.qa, m),
-          g = stufenMix(this.qs, m);
-        (this.qa.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.02), i(o.g.gain, d[c] * Math.sqrt(v), 0.02))),
-          this.qs.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.02), i(o.g.gain, g[c] * Math.sqrt(1 - v) * 0.8, 0.02))));
-        let x = t.tune || 0;
-        (i(this.lp.frequency, 1500 + 2200 * r + v * (3500 + 7000 * r + 3000 * x)),
-          i(this.int.g.gain, t.gas * r * 0.05),
-          i(this.int.f.frequency, 260 + r * 520),
-          (this.boost = de(this.boost || 0, t.gas * be(0.2, 0.6, r), t.gas > 0.3 ? 2.6 : 7, 0.016)),
-          i(this.tur.g.gain, Math.max(t.turbo, a.tu || 0) * this.boost * this.boost * 0.07),
-          i(this.tur.f.frequency, 2400 + this.boost * 5200 + r * 900, 0.06));
+          g = stufenMix(this.qs, m),
+          w = stufenMix(this.ql, m);
+        (this.qa.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, d[c] * Math.sqrt(v), 0.018))),
+          this.qs.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, g[c] * Math.sqrt(1 - v) * (0.7 + 0.1 * x), 0.02))),
+          this.ql.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.018), i(o.g.gain, w[c], 0.02))));
+        let hoch = a.cam && m > a.cam ? 1 : 0;
+        (i(this.vor.gain, 1.5 + v * (1.6 + 0.9 * x) * (0.5 + 0.7 * r), 0.03),
+          i(this.sockel.gain, 6 + 1.4 * x - 2 * r, 0.06),
+          i(this.droehn.gain, 0.5 + 0.6 * x),
+          i(this.biss.gain, 5 + 4 * v + x * 0.8),
+          i(this.kehle.gain, 1 + 3 * v + x * 0.7),
+          i(this.rasp.gain, -2 + v * (2 + 1.5 * x) * (0.4 + r) + hoch * 2),
+          i(this.lp.frequency, 1700 + 2200 * r + 700 * x + v * (3800 + 6500 * r + 1800 * x), 0.03),
+          i(this.lg.gain, (t.k ?? 1) * v * (0.12 + 0.9 * r) * (0.22 + 0.7 * a.an) * STUFE[x].ansaug * (hoch ? 1.35 : 1) * 0.42, 0.03),
+          i(this.lf.frequency, 330 + a.af * 0.4 + 420 * r),
+          i(this.int.g.gain, t.gas * r * 0.03 * (1 + x)),
+          i(this.int.f.frequency, 260 + r * 520));
+        let lader = Math.max(a.tu || 0, kl.tu ? 0.45 + 0.2 * kl.tu : 0),
+          b0 = this.boost || 0;
+        this.boost = de(b0, t.gas * be(0.2, 0.6, r), t.gas > 0.3 ? 2.6 : 7, 0.016);
+        let bo = this.boost,
+          pff = 2100 + bo * 5200 + r * 1500;
+        (i(this.tur.g.gain, lader * bo * bo * 0.05 * (x ? 1.6 : 1)),
+          i(this.tur.f.frequency, pff, 0.06),
+          i(this.pf.g.gain, lader * bo * bo * 0.022 * (x ? 1.7 : 1) * (t.k ?? 1), 0.05),
+          i(this.pf.f.frequency, pff, 0.06),
+          i(this.pf2.g.gain, lader * bo * bo * 0.009 * (t.k ?? 1), 0.05),
+          i(this.pf2.f.frequency, pff * 1.503, 0.06),
+          i(this.gt.g.gain, kl.ge >= 3 ? (t.k ?? 1) * lt(t.sp / 30, 0, 1) * (0.012 + 0.022 * v) : 0, 0.05),
+          i(this.gt.f.frequency, 120 + t.sp * 31, 0.03));
         let q = t.reifen || { kurve: 0, bremse: 0, antrieb: 0, drift: 0 },
           B = this.reifen,
           hell = Math.max(q.kurve * 0.55, q.bremse * 0.8, q.drift * 0.75, q.antrieb * 0.6) * n,
@@ -30535,7 +30574,7 @@ void main(){
           i(B[4].g.gain, n * (t.nearS || 0) * t.near * t.near * 0.7, 0.07),
           i(B[4].s.playbackRate, 0.93, 0.1),
           this.rpan.pan && i(this.rpan.pan, lt(t.pan || 0, -1, 1), 0.08),
-          i(this.eg.gain, n * (0.3 + 0.34 * v + 0.2 * r) * (1 + 0.25 * x) * (1 - 0.3 * lt(stark * 1.3, 0, 1)), 0.03),
+          i(this.eg.gain, (n * 0.25 * (0.4 + 0.2 * v + 0.12 * r) * (1 + 0.1 * x)) / (1 + 0.36 * x * (0.3 + 0.7 * v)) * (1 - 0.3 * lt(stark * 1.3, 0, 1)), 0.03),
           i(this.hall.gain, t.tunnel ? 0.5 : 0, 0.25),
           i(this.volk.g.gain, n * (t.volk || 0) * 0.3, 0.3),
           i(this.volk.f.frequency, 880 + 160 * Math.sin(e * 2.3) + 90 * Math.sin(e * 7.1), 0.1),
@@ -30612,10 +30651,19 @@ void main(){
               (this.burst(1800, 0.09, 0.16, 2), this.burst(5200, 0.16, 0.1 * e, 3, "bandpass", 2200, 0.02));
               break;
             case "blow":
-              this.burst(4600, 0.28, 0.16 * e, 2.2, "bandpass", 1500);
+              /* e: Größe des Laders; große Lader flattern beim Gaswegnehmen */
+              if (e < 1.5) this.burst(4800, 0.3, 0.2 + 0.1 * e, 1.6, "bandpass", 1300);
+              else {
+                this.burst(5200, 0.12, 0.3, 1.4, "bandpass", 2600);
+                for (let i = 0, n = 0.05; i < 4 + e * 2; i++, n += 0.042 + i * 0.0045) this.burst(3400 - i * 190, 0.05, 0.34 * Math.pow(0.86, i), 1.8, "bandpass", 1500 - i * 60, n);
+              }
               break;
             case "pop":
-              (this.burst(260 + Math.random() * 240, 0.07 + Math.random() * 0.05, 0.75, 0.7, "lowpass"), this.burst(1500 + Math.random() * 900, 0.03, 0.3, 0.8));
+if (this.kp) {
+                let i = this.c.createBufferSource(),
+                  n = this.c.createGain();
+                ((i.buffer = this.kp[Math.floor(Math.random() * 6)]), (i.playbackRate.value = 0.8 + Math.random() * 0.55), (n.gain.value = e * (0.55 + Math.random() * 0.6)), i.connect(n), n.connect(this.kb), i.start());
+              }
               break;
             case "bump":
               (this.burst(260, 0.16, lt(0.2 + e * 0.03, 0.2, 0.6), 0.8, "lowpass"), this.burst(1500, 0.1, 0.12, 1.5));
@@ -30934,7 +30982,7 @@ void main(){
           for (let a of r.changedTouches) this.t.delete(a.identifier);
           this.active && this.eval();
         };
-      (addEventListener("touchstart", () => this.pult(!1), { passive: !0 }),
+      (addEventListener("touchstart", () => ((PAD.an = !1), this.pult(!1)), { passive: !0 }),
         addEventListener("touchstart", t, { passive: !1 }),
         addEventListener("touchmove", t, { passive: !1 }),
         addEventListener("touchend", e),
@@ -31029,8 +31077,10 @@ void main(){
       this.slideOn
         ? (i = this.slide)
         : this.mode === "neigen" && !i && (i = Math.abs(this.tilt) < 0.05 ? 0 : Math.sign(this.tilt) * Math.pow(Math.abs(this.tilt), 1.2));
-      let n = e("brake");
-      return { steer: i, gas: t ? (n ? 0 : 1) : e("gas"), brake: n, hand: !!e("hand"), nos: !!e("nos") };
+      let P = PAD.an ? PAD : { st: 0, gas: 0, br: 0 };
+      i || (i = P.st);
+      let n = Math.max(e("brake"), P.br);
+      return { steer: i, gas: t ? (n > 0.05 ? 0 : 1) : Math.max(e("gas"), P.gas), brake: n, hand: !!(e("hand") || P.hand), nos: !!(e("nos") || P.nos) };
     }
     taps() {
       let t = this.pulse;
@@ -31079,7 +31129,18 @@ void main(){
         "",
       )}${e.closed ? "" : `<circle cx="${-f.x}" cy="${-f.z}" r="${c * 1.2}" fill="none" stroke="var(--acc)" stroke-width="${c * 0.6}"/>`}<path d="M${-h.x + h.nx * c * 1.7} ${-h.z + h.nz * c * 1.7}L${-u.x} ${-u.z}L${-h.x - h.nx * c * 1.7} ${-h.z - h.nz * c * 1.7}Z" fill="var(--acc)"/></svg>`;
   }
-  var tastenTafel = (m, e, kurz) => {
+  var tastenTafel = (m, e, kurz, pad = PAD.an) => {
+    if (pad) {
+      let q = (...t) => t.map((o) => `<kbd class="${/^[ABXY\u2715\u25CB\u25A1\u25B3]$/.test(o) ? "pk p" + o.charCodeAt(0) : "pk"}">${o}</kbd>`).join(""),
+        [A, B, X, Y, LT, RT, LB, RB, VW, ME] = PAD.ps ? ["\u2715", "\u25CB", "\u25A1", "\u25B3", "L2", "R2", "L1", "R1", "Create", "Options"] : ["A", "B", "X", "Y", "LT", "RT", "LB", "RB", "Ansicht", "Men\xFC"],
+        z = [];
+      m === "drag" ? (z = [["Spur wechseln", q("Stick links")], ["Gas", q(RT)], ["Schalten", q(RB) + " hoch " + q(LB) + " runter"], ["Nitro", q(X)]])
+        : (z.push(["Lenken", q("Stick links")]), e.auto || z.push(["Gas", q(RT)]), z.push(["Bremse", q(LT)], ["Drift", q(A)]), m !== "drift" && z.push(["Nitro", q(X)]),
+          (e.gear !== "auto" || !kurz) && z.push(["Schalten", q(RB) + " hoch " + q(LB) + " runter"]), z.push(["Zur\xFCcksetzen", q(VW)]));
+      z.push(["Kamera", q(Y)], ["Pause", q(ME)], ["Diese Tafel", q("Stick rechts dr\xFCcken")]);
+      kurz || z.push(["Men\xFC", q("Stick links") + " " + q(A)], ["Men\xFC zur\xFCck", q(B)], ["Reiter wechseln", q(LB, RB)], ["Auto drehen", q("Stick rechts")]);
+      return `<div ${kurz ? 'id="tasten"' : 'class="tafel"'}>${z.map((o) => `<div><span>${o[0]}</span><b>${o[1]}</b></div>`).join("")}</div>`;
+    }
     let k = (...t) => t.map((q) => `<kbd>${q}</kbd>`).join(""),
       Z = [["Lenken", k("\u2190", "\u2192") + " oder " + k("A", "D")]];
     m === "drag" ? (Z = [["Spur wechseln", k("\u2190", "\u2192")], ["Gas", k("\u2191") + " oder " + k("W")], ["Schalten", k("E") + " hoch " + k("Q") + " runter"], ["Nitro", k("Umschalt")]])
@@ -31107,6 +31168,44 @@ void main(){
             (this.a.audio.play("tap"), this.act(n, r));
           }));
       }
+      /* Auswahlleisten am Desktop: Mausrad, Ziehen und Pfeile */
+      leisten(neu) {
+        for (let t of this.el.querySelectorAll(".opts")) {
+          let e = document.createElement("div");
+          ((e.className = "band"), t.replaceWith(e));
+          let l = t.scrollLeft,
+            i = [-1, 1].map((r) => {
+              let a = document.createElement("button");
+              return ((a.className = "blatt " + (r < 0 ? "li" : "re")), (a.tabIndex = -1), a.setAttribute("aria-label", r < 0 ? "Zur\xFCckbl\xE4ttern" : "Weiterbl\xE4ttern"), (a.innerHTML = r < 0 ? on.l : on.r), (a.onclick = () => t.scrollBy({ left: r * t.clientWidth * 0.8, behavior: "smooth" })), a);
+            }),
+            n = () => {
+              ((i[0].hidden = t.scrollLeft < 4), (i[1].hidden = t.scrollLeft > t.scrollWidth - t.clientWidth - 4));
+            };
+          (e.append(i[0], t, i[1]), (t.scrollLeft = this.rolle?.[t.dataset.sc] ?? l), t.addEventListener("scroll", () => ((this.rolle = { ...this.rolle, [t.dataset.sc]: t.scrollLeft }), n()), { passive: !0 }));
+          (neu ? t.querySelector(".sel")?.scrollIntoView({ block: "nearest", inline: "nearest" }) : 0, n(), setTimeout(n, 120));
+          t.addEventListener("wheel", (r) => {
+            t.scrollWidth > t.clientWidth + 4 && Math.abs(r.deltaY) > Math.abs(r.deltaX) && (r.preventDefault(), (t.scrollLeft += r.deltaMode === 1 ? r.deltaY * 34 : r.deltaY));
+          }, { passive: !1 });
+          t.addEventListener("dragstart", (r) => r.preventDefault());
+          t.addEventListener("mousedown", (r) => {
+            if (r.button) return;
+            let a = r.clientX,
+              o = t.scrollLeft,
+              c = !1,
+              h = (f) => {
+                (c || Math.abs(f.clientX - a) > 6) && ((c = !0), t.classList.add("zieht"), (t.scrollLeft = o - (f.clientX - a)));
+              },
+              u = () => {
+                (removeEventListener("mousemove", h), removeEventListener("mouseup", u), t.classList.remove("zieht"));
+                if (c) {
+                  let f = (m) => (m.stopPropagation(), m.preventDefault());
+                  (addEventListener("click", f, { capture: !0, once: !0 }), setTimeout(() => removeEventListener("click", f, { capture: !0 }), 0));
+                }
+              };
+            (addEventListener("mousemove", h), addEventListener("mouseup", u));
+          });
+        }
+      }
       html(t, e) {
         this.scr = e;
         let i = this.keep === e ? [...this.el.querySelectorAll("[data-sc]")].map((n) => [n.dataset.sc, n.scrollLeft, n.scrollTop]) : [];
@@ -31115,6 +31214,7 @@ void main(){
           let l = this.el.querySelector(`[data-sc="${n}"]`);
           l && ((l.scrollLeft = r), (l.scrollTop = a));
         }
+        this.leisten(i.length > 0);
         ((this.keep = e), i.length || this.el.querySelectorAll(".sel").forEach((n) => n.scrollIntoView({ block: "nearest", inline: "center" })));
       }
       toast(t, e = 2600) {
@@ -31217,7 +31317,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" })}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }
@@ -31754,6 +31854,10 @@ void main(){
         (this.state === "race" && !this.paused && !this.R.done && this.pause(), this.audio.suspend());
       }
       vib(t) {
+        if (Nt.d.set.vib && PAD.an) {
+          ((PAD.stoss = performance.now() + t * 1.4), padBrumm(Math.max(70, t * 1.4), 0.3 + t / 170, 0.25 + t / 260));
+          return;
+        }
         if (Nt.d.set.vib && navigator.vibrate)
           try {
             navigator.vibrate(t);
@@ -31761,6 +31865,7 @@ void main(){
       }
       taste(t) {
         if (t.ctrlKey && t.key !== "Control" || t.metaKey || t.altKey) return;
+        !t.pad && PAD.an && ((PAD.an = !1), this.geraet());
         if (this.state === "race" || t.key.startsWith("Arrow") || t.key === "Enter") this.input.pult(!0);
         let e = t.key.length === 1 ? t.key.toLowerCase() : t.key,
           i = this.ui.el,
@@ -31816,6 +31921,14 @@ void main(){
           let o = r.indexOf(l);
           (l.classList.contains("st") ? l.querySelectorAll(".step button")[1].click() : l.click(), this.fokus(o));
         }
+      }
+      /* Eingabegerät gewechselt: Tafeln umschreiben */
+      geraet() {
+        let m = this.R && this.R.mode,
+          t = document.querySelector("#tasten"),
+          e = document.querySelector(".veil .tafel"),
+          z = t && t.classList.contains("zu");
+        (t && ((t.outerHTML = tastenTafel(m, Nt.d.set, 1)), z && document.querySelector("#tasten").classList.add("zu")), e && (e.outerHTML = tastenTafel(m, Nt.d.set)));
       }
       waehle(t) {
         t && (t.classList.contains("st") && (t.tabIndex = -1), t.focus({ preventScroll: !0 }), t.scrollIntoView({ block: "nearest", inline: "nearest" }));
@@ -31930,6 +32043,8 @@ void main(){
             ((r.sel = +e[0]),
               r.tab === "vis" && ((this.pv = structuredClone(li())), (this.pv.parts[r.cat] = r.sel), (this.dirty = !0), this.show(n.car, this.pv)),
               i.garage());
+            /* Teil vor dem Kauf anhören */
+            r.tab === "perf" && ["engine", "turbo"].includes(r.cat) && setTimeout(() => this.gasstoss(n.car, Vn(ze[n.car], { ...n.perf, [r.cat]: r.sel }).kl), 30);
             break;
           case "col": {
             let a = this.edit();
@@ -32075,8 +32190,8 @@ void main(){
         if (this.zeigt === t && this.loanZ === this.loan) return;
         (this.show(t === "own" ? Nt.d.car : t, t === "own" ? null : this.loan), (this.zeigt = t), (this.loanZ = this.loan), (this.orb.ty = -0.7), (this.orb.hold = 0));
       }
-      gasstoss(t) {
-        this.audio.on && (this.audio.motor(t), (this.rv = { t: 0, r: 0.12 }));
+      gasstoss(t, kl) {
+        this.audio.on && ((kl = kl || Wr(t).kl), this.audio.motor(t, kl.au), (this.gasZ = 0), (this.knall = 0), (this.rv = { t: 0, r: 0.12, kl, id: t }));
       }
       show(t, e) {
         this.zeigt = null;
@@ -32326,8 +32441,8 @@ void main(){
         for (let d = 1; d < this.R.cars.length; d++)
           (this.cars.push(u(t.opps[d - 1].car, t.opps[d - 1].look, { tex: 512, detail: o ? 0 : 1 })), await ys(0));
         if (this.audio.on) {
-          this.audio.motor(t.car);
-          for (let d of t.opps) (motorBau(this.audio.c, d.car), await ys(0));
+          this.audio.motor(t.car, t.P.kl ? t.P.kl.au : 0);
+          for (let d of t.opps) (motorNachbar(this.audio.c, d.car), await ys(0));
         }
         this.tcars = [];
         let f = c.def.echt ? ["#1c2c4a", "#e8e8e4", "#2a2e34", "#1a6a4a", "#d9dee2", "#e8e8e4", "#101318", "#b8862c"] : ["#4a545c", "#d9dee2", "#6a4a2c", "#1a1e23", "#7a1420", "#16246a", "#8d979e", "#c9b27a"];
@@ -32430,6 +32545,7 @@ void main(){
         this.manual || this.frame(i, e);
       }
       frame(t, e = 16) {
+        padSchritt(this, t);
         this.state === "menu"
           ? (this.menuFrame(t), e < 200 && this.gfx.adapt(e))
           : this.state === "race" &&
@@ -32442,7 +32558,8 @@ void main(){
           let k = rv.t,
             gas = (k > 0.7 && k < 1.15) || (k > 1.9 && k < 2.9) ? 1 : 0;
           rv.r = lt(rv.r + (gas ? 1.15 : -0.62) * t * (gas ? 1 - rv.r * 0.35 : 0.5 + rv.r), 0.12, 1);
-          this.audio.update({ k: lt(k * 4, 0, 1) * lt((4.6 - k) * 1.2, 0, 1) * 0.8, rpm: rv.r, gas, sp: 0, slip: 0, turbo: 0, scrape: 0, near: 0 });
+          this.audio.update({ k: lt(k * 4, 0, 1) * lt((4.6 - k) * 1.2, 0, 1) * 0.8, rpm: rv.r, gas, sp: 0, slip: 0, turbo: 0, scrape: 0, near: 0, kl: rv.kl });
+          this.schub(gas, rv.r, t, rv.kl, rv.id);
           k > 4.6 && ((this.rv = null), this.audio.update(null));
         }
         let e = this.orb;
@@ -32543,7 +32660,7 @@ void main(){
             i.gear !== d &&
               e.mode !== "drag" &&
               i.gear > d &&
-              (this.audio.play("shift", i.gas), (this.cfg.P.A > 8.6 || (MOTOR[this.cfg.car] || {}).tu) && i.gas && this.audio.play("blow"), i.gear < 4 && this.cfg.P.A > 7.4 && this.audio.play("quietsch", 0.3 + 0.2 * (4 - i.gear)), (i.pop = 1)));
+              (this.audio.play("shift", i.gas), (MOTOR[this.cfg.car] || {}).tu || this.kl().tu ? i.gas > 0.4 && (this.audio.boost || 0) > 0.35 && this.audio.play("blow", Math.max(this.kl().tu, 1)) : 0, this.kl().au && i.rpm > 0.55 && this.audio.play("pop", 0.3 + 0.17 * this.kl().au), i.gear < 4 && this.cfg.P.A > 7.4 && this.audio.play("quietsch", 0.3 + 0.2 * (4 - i.gear)), (i.pop = 1)));
         }
         (l >= 9 && (this.acc = 0), (i.pop = Math.max(0, (i.pop || 0) - t * 7)), this.events());
         let o = t * this.slow;
@@ -32810,6 +32927,23 @@ void main(){
               );
             }
       }
+      kl() {
+        return (this.cfg && this.cfg.P && this.cfg.P.kl) || { au: 0, tu: 0, ge: 0 };
+      }
+      /* Gas weg: Abblasventil und Knallen im Auspuff, je nach Ausbaustufe */
+      schub(gas, r, t, kl, id) {
+        let e = this.gasZ ?? 0,
+          i = 0,
+          n = this.audio;
+        this.gasZ = gas > e ? gas : de(e, gas, 9, t);
+        if (e > 0.5 && gas < 0.2 && !this.weg) {
+          ((this.weg = 1), (kl.tu || (MOTOR[id] || {}).tu) && (n.boost || 0) > 0.3 && n.play("blow", Math.max(1, kl.tu)));
+          r > 0.5 && (this.knall = [0.12, 0.35, 0.7, 1.05][kl.au] * (0.6 + 0.6 * r));
+        }
+        gas > 0.3 && ((this.weg = 0), (this.knall = 0));
+        this.knall > 0 && ((this.knall -= t), Math.random() < t * [6, 11, 16, 21][kl.au] && (n.play("pop", [0.25, 0.42, 0.62, 0.85][kl.au]), (i = kl.au > 0)));
+        return i;
+      }
       sound(t) {
         let e = this.R,
           i = e.me;
@@ -32824,7 +32958,7 @@ void main(){
           let c = Math.hypot(o.x - i.x, o.z - i.z);
           c < r && ((r = c), (n = o));
         }
-        (this.audio.on && (this.audio.motor(this.cfg.car), n && r < 60 && this.audio.nachbar(this.cfg.opps[n.id - 1] && this.cfg.opps[n.id - 1].car)));
+        (this.audio.on && (this.audio.motor(this.cfg.car, this.kl().au), n && r < 60 && this.audio.nachbar(this.cfg.opps[n.id - 1] && this.cfg.opps[n.id - 1].car)));
         let a = n ? ((n.x - i.x) * -Math.cos(this.cs.yaw) + (n.z - i.z) * Math.sin(this.cs.yaw)) / 12 : 0,
           l = e.done ? Math.max(0, 1 - (this.finT || 0) / 1.7) : 1;
         if (l <= 0) {
@@ -32833,10 +32967,7 @@ void main(){
         }
         /* Fehlzündungen beim Gaswegnehmen, Dehnfugen auf der Hochstraße */
         if (this.audio.on && !i.air) {
-          let o = (this.gasZ ?? 0) > 0.5 && i.gas < 0.2 && i.rpm > 0.62 && this.cfg.P.A > 7;
-          this.gasZ = i.gas;
-          o && (this.knall = 0.5);
-          this.knall > 0 && ((this.knall -= t), Math.random() < t * 13 && this.audio.play("pop"));
+          this.schub(i.gas, i.rpm, t, this.kl(), this.cfg.car) && (i.pop = 1);
           let c = Math.floor(i.s / 28);
           c !== this.fuge && i.sp > 8 && e.tr.viads.some((h) => i.s > h[0] && i.s < h[1]) && this.audio.play("fuge", lt(0.35 + i.sp / 90, 0, 1));
           this.fuge = c;
@@ -32857,7 +32988,7 @@ void main(){
           scrape: i.wall > 0.3 && i.sp > 5 ? 1 : 0,
           near: n ? lt(1 - r / 45, 0, 1) : 0,
           nearR: n ? n.rpm : 0,
-          tune: lt((this.cfg.P.A - 7) / 5, 0, 1),
+          kl: this.kl(),
           pan: a,
         });
       }
@@ -32946,6 +33077,8 @@ void main(){
               break;
             case "shift":
               (i.play("shift", 1),
+                i.play("pop", 0.35 + 0.17 * this.kl().au),
+                (this.kl().tu || (MOTOR[this.cfg.car] || {}).tu) && !n.down && i.play("blow", Math.max(1, this.kl().tu)),
                 (t.me.pop = 1),
                 n.down ||
                   (e.mid(n.q === 2 ? "Perfekt" : n.q === 1 ? "Gut" : n.q === -1 ? "\xDCberdreht" : "Zu fr\xFCh", "", 600),
