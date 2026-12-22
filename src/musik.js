@@ -1,7 +1,7 @@
   // Aufnahme, Lautstärke, Wiedergaberate
   var EFFEKTE = {
     tap:["click",.36], ok:["click",.48,1.3], no:["click",.46,.63],
-    buy:["coin",.6], wrench:["wrench",.51], count:["bell",.5,1.35], go:["whistle",.68],
+    buy:["coin",.6], wrench:["wrench",.51], count:["bell",.5,1.35], go:["bell",.6,2],
     shift:["shift",.61], blow:["turbo",.54], pop:["pop",.88], bump:["bump",.48],
     quietsch:["tyre",.6], fuge:["shift",.24,.75], hupe:["horn",.68], land:["bump",.6,.68],
     klack:["click",.65,.54], crash:["crash",.94], style:["bell",.22,1.64], near:["pass",.62],
