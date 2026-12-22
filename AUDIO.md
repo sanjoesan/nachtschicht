@@ -1,6 +1,6 @@
 # Nachtschicht – Tonquellen
 
-Die Motoren sind keine Aufnahmen. `tools/motor_sim.c` rechnet für jedes der 20 Autos Verbrennung, Ventile und die Druckwellen in Krümmer, Turbine, Schalldämpfer und Endrohr, einmal mit Serien- und einmal mit Rennanlage. Maße und Zündfolgen stehen in `tools/motor_bau.py`, das Ergebnis in `src/motorton.js`. Auch die Fehlzündungen sind so entstanden. Die Musik besteht aus 13 eigenen instrumentalen Arrangements mit Einzelklängen.
+Die Motoren sind keine Aufnahmen. `tools/motor_sim.c` rechnet für jedes der 20 Autos Verbrennung, Ventile und die Druckwellen in Krümmer, Turbine, Schalldämpfer und Endrohr, einmal mit Serien- und einmal mit Rennanlage. Maße und Zündfolgen stehen in `tools/motor_bau.py`, das Ergebnis in `src/motorton.js`. Auch die Fehlzündungen sind so entstanden. Den Nitroklang berechnet `src/nitro.js`. Die Musik besteht aus 13 eigenen instrumentalen Arrangements mit Einzelklängen.
 
 Effekte und Instrumente: CC0 https://creativecommons.org/publicdomain/zero/1.0/
 
@@ -17,8 +17,6 @@ road: Inside Car Noise While Driving by jackthemurray | https://freesound.org/pe
 crowd: Small crowd cheering by misjoc | https://freesound.org/people/misjoc/sounds/400590/
 
 wind: wind-blowing by Taranliberation | https://freesound.org/people/Taranliberation/sounds/844971/
-
-air: R17-35-Steam or Compressed Air.wav by craigsmith | https://freesound.org/people/craigsmith/sounds/479292/
 
 scrape: Metal scrape 1.wav by BehanSean | https://freesound.org/people/BehanSean/sounds/422431/
 

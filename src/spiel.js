@@ -30428,6 +30428,7 @@ void main(){
   /*#include musik.js*/
   /*#include quietsch.js*/
   /*#include reifen.js*/
+  /*#include nitro.js*/
   /*#include pad.js*/
   /* Als App: Offline-Speicher und Installieren-Knopf */
   var APP = { frage: null, web: (location.protocol === "https:" || location.hostname === "localhost") && window.top === window.self && !!document.querySelector('link[rel="manifest"]'), da: matchMedia("(display-mode: fullscreen),(display-mode: standalone)").matches || navigator.standalone === !0, ios: /iphone|ipad|ipod/i.test(navigator.userAgent) };
@@ -30521,7 +30522,15 @@ void main(){
           })(),
           (this.volk = loop("crowd",4200)),
           (this.wind = loop("wind",1200)),
-          (this.nit = loop("air",2400)),
+          (this.nb = e(1)),
+          this.nb.connect(this.sfx),
+          this.nb.connect(this.hall),
+          (this.nz = [2, 3].map((o) => nitroTon(t, o))),
+          (this.nit = [0, 1].map((o) => {
+            let c = t.createBufferSource(), h = t.createBiquadFilter(), u = e(0);
+            ((c.buffer = nitroTon(t, o)), (c.loop = !0), (h.type = o ? "highpass" : "lowpass"), (h.frequency.value = 900), c.connect(h), h.connect(u), u.connect(this.nb), c.start());
+            return { s: c, f: h, g: u };
+          })),
           (this.scr = loop("scrape",4200)),
           (this.og = e(0)));
         let l = t.createBiquadFilter();
@@ -30562,8 +30571,9 @@ void main(){
         let e = this.c.currentTime,
           i = (o, c, h = 0.045) => o.setTargetAtTime(c, e, h);
         if (!t) {
-          for (let o of [this.eg, this.lg, this.pf.g, this.pf2.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
+          for (let o of [this.eg, this.lg, this.pf.g, this.pf2.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit[0].g, this.nit[1].g, this.scr.g, this.og])
             (o.gain.cancelScheduledValues(e), o.gain.setTargetAtTime(0, e, 0.12));
+          this.nan = 0;
           return;
         }
         let n = t.k ?? 1,
@@ -30619,12 +30629,24 @@ void main(){
           i(this.volk.f.frequency, 4200 + 300 * Math.sin(e * 2.3), 0.1),
           i(this.wind.g.gain, n * lt(t.sp / 80, 0, 1) ** 2 * 0.3),
           i(this.wind.f.frequency, 300 + t.sp * 9),
-          i(this.nit.g.gain, t.nos ? 0.26 : 0, 0.05),
-          i(this.nit.f.frequency, t.nos ? 1900 : 900, 0.3),
+          this.nitro(!!t.nos, n),
           i(this.scr.g.gain, t.scrape * 0.28, 0.02),
           i(this.og.gain, n * t.near * t.near * 0.5, 0.08),
           this.ns && i(this.ns.playbackRate, lt(drehzahl(this.nm.E, t.nearR || 0.3) / this.nm.rpm, 0.3, 2.6), 0.06),
           this.pan.pan && i(this.pan.pan, lt(t.pan || 0, -1, 1), 0.08));
+      }
+      /* an: Schlag und anschwellender Strahl, aus: Ventil lässt den Rest ab */
+      nitro(an, k) {
+        let e = this.c.currentTime,
+          i = (o, c, h) => o.setTargetAtTime(c, e, h),
+          stoss = (o, g, r) => { let c = this.c.createBufferSource(), h = this.c.createGain(); ((c.buffer = this.nz[o]), (c.playbackRate.value = r), (h.gain.value = g * k), c.connect(h), h.connect(this.nb), c.start()); };
+        an && !this.nan && ((this.nt = e), stoss(0, 0.85, 0.96 + Math.random() * 0.1));
+        !an && this.nan && stoss(1, e - this.nt > 0.25 ? 0.5 : 0.22, 0.94 + Math.random() * 0.12);
+        this.nan = an;
+        let t = an ? lt((e - this.nt) / 1.6, 0, 1) : 0,
+          [a, b] = this.nit;
+        (i(a.g.gain, an ? (0.85 + 0.3 * t) * k : 0, an ? 0.07 : 0.05), i(a.f.frequency, an ? 700 + 1500 * t : 500, 0.12), i(a.s.playbackRate, 0.8 + 0.5 * t, 0.12));
+        (i(b.g.gain, an ? (0.22 + 0.3 * t) * k : 0, an ? 0.12 : 0.04), i(b.f.frequency, an ? 900 + 1300 * t : 900, 0.15), i(b.s.playbackRate, 0.78 + 0.5 * t, 0.12));
       }
       play(t, e = 1) {
         if(!this.on) return;
