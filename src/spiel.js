@@ -30374,6 +30374,7 @@ void main(){
       }
     };
   /*#include motor.js*/
+  /*#include reifen.js*/
   var fl = class {
       constructor() {
         ((this.on = !1), (this.vm = 0.55), (this.vs = 0.8));
@@ -30442,8 +30443,20 @@ void main(){
         };
         ((this.int = a(420, 0.8)),
           (this.tur = a(3200, 7)),
-          (this.tire = a(1050, 6)),
-          (this.tir2 = a(1720, 9)),
+          (this.rb = e(1)),
+          this.rb.connect(this.sfx),
+          (this.hall = e(0)),
+          (this.reifen = [0, 1, 2, 3, 0].map((o, c) => {
+            let h = t.createBufferSource(),
+              u = e(0),
+              f = c === 4 ? (this.rpan = t.createStereoPanner ? t.createStereoPanner() : e(1)) : null;
+            return ((h.buffer = this["rs" + o] || (this["rs" + o] = reifenSchleife(t, o))), (h.loop = !0), h.connect(u), f ? (u.connect(f), f.connect(this.rb)) : u.connect(this.rb), h.start(0, Math.random() * 2.5), { s: h, g: u });
+          })),
+          (() => {
+            let o = t.createConvolver();
+            ((o.buffer = tunnelHall(t)), this.rb.connect(this.hall), this.eg.connect(this.hall), this.hall.connect(o), o.connect(this.sfx));
+          })(),
+          (this.volk = a(900, 0.6)),
           (this.wind = a(520, 0.5, "lowpass")),
           (this.nit = a(1500, 0.9)),
           (this.scr = a(2500, 1.4)),
@@ -30484,7 +30497,7 @@ void main(){
         let e = this.c.currentTime,
           i = (o, c, h = 0.045) => o.setTargetAtTime(c, e, h);
         if (!t) {
-          for (let o of [this.eg, this.int.g, this.tur.g, this.tire.g, this.tir2.g, this.wind.g, this.nit.g, this.scr.g, this.og])
+          for (let o of [this.eg, this.int.g, this.tur.g, ...this.reifen.map((c) => c.g), this.volk.g, this.hall, this.wind.g, this.nit.g, this.scr.g, this.og])
             (o.gain.cancelScheduledValues(e), o.gain.setTargetAtTime(0, e, 0.12));
           return;
         }
@@ -30500,18 +30513,33 @@ void main(){
           this.qs.forEach((o, c) => (i(o.s.playbackRate, m / o.rpm, 0.02), i(o.g.gain, g[c] * Math.sqrt(1 - v) * 0.8, 0.02))));
         let x = t.tune || 0;
         (i(this.lp.frequency, 1500 + 2200 * r + v * (3500 + 7000 * r + 3000 * x)),
-          i(this.eg.gain, n * (0.3 + 0.34 * v + 0.2 * r) * (1 + 0.25 * x), 0.03),
           i(this.int.g.gain, t.gas * r * 0.05),
           i(this.int.f.frequency, 260 + r * 520),
           (this.boost = de(this.boost || 0, t.gas * be(0.2, 0.6, r), t.gas > 0.3 ? 2.6 : 7, 0.016)),
           i(this.tur.g.gain, Math.max(t.turbo, a.tu || 0) * this.boost * this.boost * 0.07),
           i(this.tur.f.frequency, 2400 + this.boost * 5200 + r * 900, 0.06));
-        let l = t.slip * n;
-        (i(this.tire.g.gain, l * 0.2),
-          i(this.tir2.g.gain, l * l * 0.1),
-          i(this.tire.f.frequency, 900 + l * 260 + Math.sin(e * 31) * 40),
-          i(this.tir2.f.frequency, 1650 + l * 300 + Math.sin(e * 23) * 70),
-          i(this.wind.g.gain, n * lt(t.sp / 80, 0, 1) ** 2 * 0.22),
+        let q = t.reifen || { kurve: 0, bremse: 0, antrieb: 0, drift: 0 },
+          B = this.reifen,
+          hell = Math.max(q.kurve * 0.55, q.bremse * 0.8, q.drift * 0.75, q.antrieb * 0.6) * n,
+          tief = Math.max(q.kurve * 0.4, q.drift, q.antrieb * 0.75, q.bremse * 0.3) * n,
+          stark = Math.max(hell, tief),
+          tempo = lt(t.sp / 60, 0, 1);
+        (i(B[0].g.gain, lt(hell * hell * 2.3, 0, 1.25), 0.05),
+          i(B[0].s.playbackRate, 0.86 + 0.16 * tempo + 0.12 * q.bremse - 0.08 * q.drift, 0.09),
+          i(B[1].g.gain, tief * tief * 0.8, 0.06),
+          i(B[1].s.playbackRate, 0.84 + 0.22 * q.drift + 0.14 * tempo, 0.1),
+          i(B[2].g.gain, stark * 0.5, 0.05),
+          i(B[2].s.playbackRate, 0.7 + 0.6 * tempo, 0.1),
+          i(B[3].g.gain, n * tempo * 0.42 * (t.air ? 0 : 1), 0.06),
+          i(B[3].s.playbackRate, 0.6 + 0.9 * tempo, 0.1),
+          i(B[4].g.gain, n * (t.nearS || 0) * t.near * t.near * 0.7, 0.07),
+          i(B[4].s.playbackRate, 0.93, 0.1),
+          this.rpan.pan && i(this.rpan.pan, lt(t.pan || 0, -1, 1), 0.08),
+          i(this.eg.gain, n * (0.3 + 0.34 * v + 0.2 * r) * (1 + 0.25 * x) * (1 - 0.3 * lt(stark * 1.3, 0, 1)), 0.03),
+          i(this.hall.gain, t.tunnel ? 0.5 : 0, 0.25),
+          i(this.volk.g.gain, n * (t.volk || 0) * 0.3, 0.3),
+          i(this.volk.f.frequency, 880 + 160 * Math.sin(e * 2.3) + 90 * Math.sin(e * 7.1), 0.1),
+          i(this.wind.g.gain, n * lt(t.sp / 80, 0, 1) ** 2 * 0.3),
           i(this.wind.f.frequency, 300 + t.sp * 9),
           i(this.nit.g.gain, t.nos ? 0.26 : 0, 0.05),
           i(this.nit.f.frequency, t.nos ? 1900 : 900, 0.3),
@@ -30587,13 +30615,27 @@ void main(){
               this.burst(4600, 0.28, 0.16 * e, 2.2, "bandpass", 1500);
               break;
             case "pop":
-              this.burst(300, 0.09, 0.4, 0.8, "lowpass");
+              (this.burst(260 + Math.random() * 240, 0.07 + Math.random() * 0.05, 0.75, 0.7, "lowpass"), this.burst(1500 + Math.random() * 900, 0.03, 0.3, 0.8));
               break;
             case "bump":
               (this.burst(260, 0.16, lt(0.2 + e * 0.03, 0.2, 0.6), 0.8, "lowpass"), this.burst(1500, 0.1, 0.12, 1.5));
               break;
+            case "quietsch":
+              if (this.reifen) {
+                let i = this.c.createBufferSource(),
+                  n = this.c.createGain(),
+                  r = this.c.currentTime;
+                ((i.buffer = this.rs0), (i.playbackRate.value = 1.05 + Math.random() * 0.2), n.gain.setValueAtTime(1e-3, r), n.gain.exponentialRampToValueAtTime(lt(e, 0.1, 1) * 0.8, r + 0.012), n.gain.exponentialRampToValueAtTime(1e-3, r + 0.2), i.connect(n), n.connect(this.rb), i.start(r, Math.random() * 2, 0.24));
+              }
+              break;
+            case "fuge":
+              (this.burst(95, 0.07, 0.34 * e, 0.8, "lowpass"), this.burst(95, 0.07, 0.3 * e, 0.8, "lowpass", null, 0.055));
+              break;
+            case "hupe":
+              for (let i of [415, 523]) (this.tone(i, 0.34, "sawtooth", 0.07 * e, null), this.tone(i * 1.004, 0.34, "square", 0.04 * e, null));
+              break;
             case "land":
-              (this.burst(120, 0.22, lt(0.25 + e * 0.05, 0.25, 0.8), 0.7, "lowpass"),
+              (this.play("quietsch", 0.25 + e * 0.07), this.burst(120, 0.22, lt(0.25 + e * 0.05, 0.25, 0.8), 0.7, "lowpass"),
                 this.burst(900, 0.12, 0.1 + e * 0.012, 1.2),
                 e > 6 && this.burst(3200, 0.25, 0.14, 2, "bandpass", 1600));
               break;
@@ -32501,7 +32543,7 @@ void main(){
             i.gear !== d &&
               e.mode !== "drag" &&
               i.gear > d &&
-              (this.audio.play("shift", i.gas), (this.cfg.P.A > 8.6 || (MOTOR[this.cfg.car] || {}).tu) && i.gas && this.audio.play("blow"), (i.pop = 1)));
+              (this.audio.play("shift", i.gas), (this.cfg.P.A > 8.6 || (MOTOR[this.cfg.car] || {}).tu) && i.gas && this.audio.play("blow"), i.gear < 4 && this.cfg.P.A > 7.4 && this.audio.play("quietsch", 0.3 + 0.2 * (4 - i.gear)), (i.pop = 1)));
         }
         (l >= 9 && (this.acc = 0), (i.pop = Math.max(0, (i.pop || 0) - t * 7)), this.events());
         let o = t * this.slow;
@@ -32650,7 +32692,7 @@ void main(){
               : a.me
                 ? a.drift
                   ? lt(Math.abs(a.beta) * 1.9, 0, 1)
-                  : Math.max(a.spin * 0.8, a.brk > 0.5 && a.sp > 14 ? 0.25 : 0)
+                  : ((c = reifenLast(a, 0)), Math.max(a.spin * 0.8, c.bremse * 0.5, c.kurve * 0.27))
                 : a.drift
                   ? lt(Math.abs(a.beta) * 2.2, 0, 0.7)
                   : 0;
@@ -32789,12 +32831,26 @@ void main(){
           this.audio.update(null);
           return;
         }
+        /* Fehlzündungen beim Gaswegnehmen, Dehnfugen auf der Hochstraße */
+        if (this.audio.on && !i.air) {
+          let o = (this.gasZ ?? 0) > 0.5 && i.gas < 0.2 && i.rpm > 0.62 && this.cfg.P.A > 7;
+          this.gasZ = i.gas;
+          o && (this.knall = 0.5);
+          this.knall > 0 && ((this.knall -= t), Math.random() < t * 13 && this.audio.play("pop"));
+          let c = Math.floor(i.s / 28);
+          c !== this.fuge && i.sp > 8 && e.tr.viads.some((h) => i.s > h[0] && i.s < h[1]) && this.audio.play("fuge", lt(0.35 + i.sp / 90, 0, 1));
+          this.fuge = c;
+        }
         this.audio.update({
           k: l,
           rpm: e.done ? i.rpm * (0.35 + 0.65 * l) : i.rpm,
           gas: i.out || e.done ? 0 : i.gas,
           sp: Math.abs(i.sp),
-          slip: i.slip2 || 0,
+          reifen: e.done || i.out ? null : e.state === "grid" ? { kurve: 0, bremse: 0, drift: 0, antrieb: e.mode === "drag" && i.rpm > 0.8 ? 0.5 : 0 } : reifenLast(i, e.tr.k[i.i || 0]),
+          air: i.air,
+          nearS: n && r < 45 ? Math.max(...Object.values(reifenLast(n, e.tr.k[n.i || 0]))) : 0,
+          tunnel: e.tr.tunnels.some((o) => i.s > o[0] && i.s < o[1]),
+          volk: lt(1 - Math.min(Math.abs(e.tr.ds2(i.s, e.tr.start)), Math.abs(e.tr.ds2(i.s, e.tr.finish))) / 55, 0, 1) * (e.state === "grid" ? 0.6 : 1),
           nos: i.nosOn,
           shift: i.shiftT > 0,
           turbo: lt((this.cfg.P.A - 6) / 5, 0, 1),
@@ -32867,7 +32923,7 @@ void main(){
               (i.play("blown"), e.mid("Motorschaden", "Zu lange im roten Bereich", 2400), this.vib(250), (this.cs.sh = 0.8));
               break;
             case "style":
-              (n.txt && e.feed(n.txt, n.p), n.k === "Knapp vorbei" ? i.play("near") : n.txt && i.play("style"));
+              (n.txt && e.feed(n.txt, n.p), n.k === "Knapp vorbei" ? (i.play("near"), t.mode !== "drag" && Math.random() < 0.6 && i.play("hupe", 0.8)) : n.txt && i.play("style"));
               break;
             case "lap":
               (e.mid(n.left === 0 ? "Letzte Runde" : `Runde ${n.n}`, t.lapTimes.length ? vn(t.lapTimes[t.lapTimes.length - 1]) : "", 1700),

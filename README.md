@@ -10,6 +10,7 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 - `src/marken.js` Aufkleber mit erfundenen Marken
 - `src/stadt.js` Menschen, Gebäude und Straßenobjekte
 - `src/motor.js` Motorklang: berechnet aus Zündfolge, Krümmer und Drehzahlband
+- `src/reifen.js` Reifenquietschen, Abrollen, Tunnelhall
 - `src/tokio.js` Themen, Höhenprofil, Hängebrücke, Funkturm, Schilder
 - `src/tokio_strecken.js` Stadtautobahn aus OpenStreetMap (erzeugt)
 - `src/stadt_strecken.js` Stadtstraßen aus OpenStreetMap (erzeugt)
