@@ -21541,6 +21541,7 @@ void main() {
       },
     ];
   /*#include autos.js*/
+  /*#include cockpit.js*/
   /*#include lampen.js*/
   function Vn(s, t = {}) {
     let e = (f) => {
@@ -21765,7 +21766,7 @@ void main() {
   function serienLack(id) {
     return Ei(({kuro:"#164db5",aeon:"#d04023",kreisel:"#f3af16",boxer:"#2150b3",
       motte:"#af1522",sol:"#e6e9e9",zephyr:"#cf682b",cibo:"#c81e2c",tegra:"#eceadb",
-      kite:"#743349",umbra:"#237a64",selene:"#e4b21a",lionet:"#2954a6"})[id] || "#abb5bc");
+      spurt:"#4c668a",nion:"#c6272d",levant:"#e3e1db",zett:"#51595e",tyrann:"#355692",vektor:"#dfaa18",raska:"#d13028",kite:"#743349",umbra:"#237a64",selene:"#e4b21a",lionet:"#2954a6"})[id] || "#abb5bc");
   }
   var Ei = (s = "#8d979e") => ({
     paint: {
@@ -28950,7 +28951,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         for (let ct of [0.965, 0.86, 0.62, 0.32, 0]) {
           let ht = X * ct;
           const hood=be(i.zw,i.zw+.23,y)*(1-be(a-.39,a-.08,y));
-          const ridge=hood*Math.exp(-(((ct-.62)/.19)**2))*(.012+.014*q);
+          const ridge=hood*Math.exp(-(((ct-.62)/.19)**2))*(i.ridge ?? (.012+.014*q));
           F(ht, ridge + gt(G, T, Math.min(1, (1 - ct) * 3.2)) + at * (1 - ct * ct) - at * 0.3, pt(ht));
         }
         if (N > 0) {
@@ -29032,8 +29033,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           4,
           (N, O) => {
             let U = N / I,
-              W = h * 0.985 * U,
-              E = _ + M - 0.2 * Math.pow(U, 3.2) - 0.03 * U * U,
+              W = (h * (.89 + .09 * (r.ft ?? .85)) + x * .38) * U,
+              E = _ + M - ((r.ny ?? .1) + (1 - (r.ft ?? .85)) * .48) * U ** 3 - .03 * U * U,
               P = [
                 [-0.16, D],
                 [0, D],
@@ -29078,8 +29079,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           4,
           (N, O) => {
             let U = N / D,
-              W = h * 0.93 * U,
-              E = S - I + 0.13 * Math.pow(U, 3),
+              W = (h * (.86 + .1 * (r.rt ?? .85)) + x * .35) * U,
+              E = S - I + (.055 + .48 * (1 - (r.rt ?? .85))) * U ** 3,
               P = [
                 [0.15, 0.05],
                 [0, 0.05],
@@ -29257,7 +29258,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let D = l - 0.27 - (r.ny || 0) * 0.45,
           I = F * 0.555,
           N = e.top(D - 0.16) - 0.02,
-          O = Math.max(e.top(D), N - 0.05) + 0.085;
+          O = Math.max(e.top(D), N - 0.05) + (t.id==="motte" ? .175 : t.id==="kreisel" ? .124 : .115);
         s.hex(
           [
             [I - 0.13, N - 0.06, D - 0.2],
@@ -29272,8 +29273,24 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           1,
           0.9,
         );
-        let U = e.top(D) - 0.0;
-        (s.box(I, (U + O) / 2, D + 0.004, 0.215, O - U - 0.012, 0.01, 9), s.box(I, (U + O) / 2, D + 0.01, 0.17, (O - U) * 0.66, 0.008, 16));
+        let U = e.top(D), mid = (U + O) / 2;
+        s.box(I,mid,D+.004,.222,O-U-.008,.01,9);
+        if(t.id==="kite") {
+          s.box(I,mid,D+.011,.185,(O-U)*.73,.008,3);
+          s.box(I,mid,D+.016,.163,(O-U)*.56,.006,16);
+        } else {
+          const twin=t.id==="kreisel";
+          for (const offset of twin ? [-.052,.052] : [0]) {
+            for(const [radius,depth,mat] of [[1,.012,3],[.84,.018,16]]) {
+              const R=radius*(twin?.044:.074);
+              s.grid(25,2,(j,k)=>{
+                const angle=j*Math.PI/12;
+                return [I+offset+Math.cos(angle)*R*k,mid+Math.sin(angle)*R*k,D+depth+(1-k)*.003,-1,1];
+              },mat,false,false);
+            }
+          }
+        }
+
       }
     r.roof === "taxi" && (s.box(0, r.H + 0.05, 0.05, 0.3, 0.1, 0.14, 15), s.box(0, r.H - 0.005, 0.05, 0.2, 0.05, 0.1, 9));
     Qg(s, t, e, a.spoiler || r.sp || 0, n);
@@ -29395,8 +29412,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       v = h + 0.07,
       d = l * 0.83;
     if (p) {
-      let g = r.zr - 0.02,
-        x = r.H - 0.005;
+      let g = r.zr + 0.095,
+        x = e.top(g + 0.05) - 0.009;
       f(x, g + 0.05, r.rw * 0.96, [0, 0.2, 0.28, 0, 0, 0, 0.34][i], 0.05, 4, { pitch: i === 2 ? 0.12 : -0.02, sweep: -0.02 });
       return;
     }
@@ -31046,7 +31063,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange", "Cockpit"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }
@@ -31371,7 +31388,7 @@ void main(){
           let r = je("#heat i");
           r && (r.style.height = (i.heat * 100).toFixed(0) + "%");
         }
-        if ((this.fr % 2 === 0 && this.tach(t), this.fr % 3 === 0)) {
+        if ((this.fr % 2 === 0 && !this.tx.canvas.hidden && this.tach(t), this.fr % 3 === 0)) {
           let r = this.mx,
             a = r.canvas.width;
           (r.clearRect(0, 0, a, a), r.drawImage(this.mb, 0, 0));
@@ -31861,7 +31878,7 @@ void main(){
             this.toMenu("garage");
             break;
           case "cam":
-            ((n.set.cam = (n.set.cam + 1) % 4), Ai());
+            ((n.set.cam = (n.set.cam + 1) % 5), Ai());
             break;
         }
       }
@@ -32014,7 +32031,7 @@ void main(){
         else if (t === "assist") i.assist = r([0, 1, 2], i.assist);
         else if (t === "gear") i.gear = i.gear === "auto" ? "hand" : "auto";
         else if (t === "cdiff") i.diff = r([0, 1, 2], i.diff);
-        else if (t === "cam") i.cam = r([0, 1, 2, 3], i.cam);
+        else if (t === "cam") i.cam = r([0, 1, 2, 3, 4], i.cam);
         else if (t === "q") ((i.q = r(["niedrig", "mittel", "hoch"], i.q)), this.gfx.setQ(i.q));
         else if (t === "vib") ((i.vib = i.vib ? 0 : 1), this.vib(40));
         else if (t === "music") i.music = lt(Math.round((i.music + e * 15) / 5) * 5, 0, 100);
@@ -32408,6 +32425,7 @@ void main(){
           this.world.update(this.cam, Nt.d.set.q === "niedrig" ? 430 : 650),
           this.gfx.render(this.sc, this.cam, { bloom: 1, P: this.mP, N: this.mN }),
           this.ui.tick(e, this.input),
+          cockpitHUD(this.ui, this.cfg.car, e, Nt.d.set.cam),
           this.sound(t));
       }
       raceCam(t, e) {
@@ -32436,24 +32454,22 @@ void main(){
           M = 64 + 15 * u + f * 9 + Math.min(6, g * 2),
           y = this.cars[0].S,
           S = this.cars[0].def.b;
-        this.cars[0].group.visible = l !== 3 || i.state === "grid" || i.done;
+        this.cars[0].group.visible = l < 3 || i.state === "grid" || i.done;
         let b = i.state === "grid" ? 1 - be(0.7, 2.9, i.cd) : 0,
           w = i.done ? be(0.3, 1.6, (this.finT += t)) : 0,
           A = 0.3;
         if (l >= 2 && !b && !w) {
-          let z = Math.sin(n.h),
-            B = Math.cos(n.h),
-            H = n.pp || 0,
+          let innen = l === 4, H = n.pp || 0,
             $ = l === 2,
-            F = $ ? S.zw - 0.02 : y.Lh + 0.06,
-            D = $ ? S.hc + 0.27 - y.low : 0.52,
+            F = innen ? .12 : $ ? S.zw - 0.02 : y.Lh + 0.06,
+            D = innen ? S.H - .235 - y.low : $ ? S.hc + 0.27 - y.low : 0.52,
             I = this._up || (this._up = new Z()),
-            N = this.cars[0].pt(0, D, F, this._cv || (this._cv = new Z()));
+            N = this.cars[0].pt(innen ? cockpitSeite(this.cfg.car) * .32 : 0, D, F, this._cv || (this._cv = new Z()));
           ((A = $ ? 0.09 : 0.12), r.position.set(N.x + p * 0.5, N.y + v * 0.5, N.z + p * 0.5));
           let O = n.h + c * 0.22,
             U = 24;
           (r.up.set(Math.cos(n.h) * (-(n.lean || 0) * 0.5 - (n.rr || 0)), 1, -Math.sin(n.h) * (-(n.lean || 0) * 0.5 - (n.rr || 0))),
-            r.lookAt(N.x + Math.sin(O) * U, N.y - Math.tan(H) * U - ($ ? 1.7 : 0.4), N.z + Math.cos(O) * U),
+            r.lookAt(N.x + Math.sin(O) * U, N.y - Math.tan(H) * U - (innen ? 1.28 : $ ? 1.7 : 0.4), N.z + Math.cos(O) * U),
             (M += $ ? 4 : 8));
         } else {
           let z = (l === 1 ? 7.4 : 5.5) + u * 0.9 + f * 0.5,

@@ -153,6 +153,52 @@
     zephyr: {fo:.81,zw:.71,zf:-.08,zr:-.59,zd:-1.96,cp:-.92,cs:.78,fb:[.033,.056]},
   };
   for (const [id,form] of Object.entries(konturen)) Object.assign(FORM[id],form);
+  // Modellierung in Metern. Frontüberhang, Dachansatz vorn/hinten,
+  // Fensterende, Dachbreite, Schulter vorn/hinten und Höhe der Haubensicke.
+  const proportionen = {
+    spurt:  [4.15,1.735,1.44,2.51,.865,.22,-1.39,-1.13,.636,.014,.021,.009],
+    cibo:   [4.18,1.695,1.375,2.62,.83,.21,-1.17,-1.43,.585,.011,.016,.006],
+    lionet: [3.835,1.67,1.425,2.445,.79,.29,-1.12,-1.08,.56,.024,.036,.022],
+    nion:   [4.39,1.71,1.42,2.665,.88,.39,-.77,-1.13,.584,.011,.015,.013],
+    motte:  [3.975,1.675,1.23,2.265,.775,.0,-.55,-.56,.503,.023,.032,.004],
+    selene: [4.335,1.735,1.315,2.60,.91,.095,-.76,-1.24,.525,.021,.042,.026],
+    levant: [4.48,1.695,1.435,2.60,.93,.24,-.94,-1.17,.604,.015,.021,.012],
+    zett:   [4.15,1.735,1.425,2.513,.865,.21,-1.29,-1.26,.603,.018,.028,.012],
+    tyrann: [4.395,1.76,1.33,2.53,.975,-.02,-.67,-1.09,.523,.024,.045,.02],
+    vektor: [4.51,1.71,1.41,2.535,.95,.27,-.92,-1.20,.606,.013,.017,.011],
+    raska:  [4.375,1.725,1.395,2.57,.93,.17,-.87,-1.26,.56,.018,.028,.016],
+    kite:   [4.52,1.69,1.29,2.475,.92,-.065,-.77,-1.22,.542,.018,.029,.005],
+    tegra:  [4.38,1.695,1.32,2.57,.935,.15,-.88,-1.23,.56,.013,.022,.009],
+    boxer:  [4.405,1.73,1.435,2.525,.92,.235,-.96,-1.16,.592,.039,.043,.012],
+    umbra:  [4.375,1.745,1.285,2.51,.955,-.04,-.615,-.965,.513,.03,.052,.021],
+    sol:    [4.135,1.75,1.285,2.40,.8,-.165,-.675,-.688,.54,.021,.033,.021],
+    kreisel:[4.285,1.76,1.23,2.425,.885,-.125,-.635,-.94,.496,.047,.063,.003],
+    zephyr: [4.31,1.815,1.32,2.65,.805,-.1,-.60,-.935,.518,.037,.065,.022],
+    aeon:   [4.52,1.81,1.275,2.55,.95,-.06,-.72,-.99,.53,.038,.068,.008],
+    kuro:   [4.60,1.785,1.36,2.665,.93,.105,-.90,-1.18,.586,.039,.059,.023]
+  };
+  for (const [id,[L,W,H,wb,fo,zf,zr,cp,rw,front,rear,ridge]] of Object.entries(proportionen))
+    Object.assign(FORM[id],{L,W,H,wb,fo,zf,zr,cp,rw,fb:[front,rear],ridge});
+  Object.assign(FORM.spurt,{bp:-.36,cs:.18,ft:.884,ny:.084,lh:.695,li:[[.51,0,.052],[.695,.002,.071]],trim:1});
+  Object.assign(FORM.cibo,{bp:-.39,cs:.45,zw:1.04,zd:-1.95,lh:.624,hp:[[.32,-.035],[.36,.043],[.63,.068],[.94,.068],[.91,-.028],[.61,-.054]]});
+  Object.assign(FORM.lionet,{zw:1.12,ny:.196,cs:.35,fl:.56});
+  Object.assign(FORM.nion,{zw:1.21,zd:-1.51,sm:.14,ny:.17});
+  Object.assign(FORM.motte,{zw:.615,zd:-.965,sm:.064,hip:.027});
+  Object.assign(FORM.selene,{zw:1.09,bt:.966,dk:1.07,cs:.88,ft:.77});
+  Object.assign(FORM.levant,{zw:.955,zd:-1.45,sm:.052,ft:.886});
+  Object.assign(FORM.zett,{zw:.94,zd:-1.92,cs:.245,rt:.884,sm:.112});
+  Object.assign(FORM.tyrann,{cs:.77,zd:-1.86,hip:.042,fl:.63});
+  Object.assign(FORM.vektor,{zw:.97,rt:.908,sm:.081,ny:.14});
+  Object.assign(FORM.raska,{zw:1.075,cs:.85,zd:-1.975,dk:1.055});
+  Object.assign(FORM.kite,{zw:.675,zd:-1.953,cs:.82,sm:.059,ft:.866});
+  Object.assign(FORM.tegra,{zw:.943,cs:.63,zd:-1.87,ft:.85,ny:.147});
+  Object.assign(FORM.boxer,{zw:.975,zd:-1.49,sm:.072,scoop:1,hip:.022});
+  Object.assign(FORM.umbra,{zw:.97,zd:-1.83,cs:.78,sm:.145,hip:.046});
+  Object.assign(FORM.sol,{zw:.43,zd:-1.088,sm:.056,ft:.823,ny:.153});
+  Object.assign(FORM.kreisel,{zw:.685,zd:-1.765,cs:.74,sm:.146,hip:.05});
+  Object.assign(FORM.zephyr,{zw:.755,zd:-1.97,cs:.91,sm:.123,hip:.046});
+  Object.assign(FORM.aeon,{zw:.79,zd:-1.835,cs:.74,sm:.14,hip:.053});
+  Object.assign(FORM.kuro,{zw:.863,zd:-1.54,sm:.053,cs:.24,ny:.088});
   for (let s of vi) Object.assign(s.b, FORM[s.id] || {});
   for (let [s, t, e] of TRAFFIC) ze[s] = { ...Ne(s, "", t, "R", 2, 2, 2, 0, 999, e), nur: 1 };
   /* Serienfelgen */
