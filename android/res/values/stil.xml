@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nacht">#0b1117</color>
+    <style name="Spiel" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/nacht</item>
+        <item name="android:navigationBarColor">@color/nacht</item>
+        <item name="android:statusBarColor">@color/nacht</item>
+    </style>
+</resources>

@@ -1,2 +1,5 @@
-node_modules/
+*.keystore
+*.jks
+passwort.txt
+*.apk
 __pycache__/

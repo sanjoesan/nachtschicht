@@ -16,6 +16,8 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 - `manifest.webmanifest`, `sw.js`, `icon*` App zum Installieren, offline spielbar
 - `src/musik.js` sechs Rock- und sieben Hip-Hop-Instrumentals sowie Spielgeräusche
 - `src/samples0.js` bis `src/samples2.js` eingebettete Mono-Aufnahmen (22,05 kHz, logarithmisch komprimiert). Zuordnung, Bearbeitung und Quellen in [AUDIO.md](AUDIO.md)
+- `src/grafik.js` automatische Grafikstufe und vereinfachte Fernmodelle der Autos
+- `android/` Android-App: `android/bau.sh <keystore> <Passwortdatei> <Ziel.apk> <versionCode> <versionName>`, ohne Gradle
 - `src/nitro.js` Nitroklang
 - `src/pad.js` Controller
 - `src/reifen.js` Reifenquietschen, Abrollen, Tunnelhall

@@ -23098,7 +23098,7 @@ void main() {
       times: {},
       stats: { races: 0, wins: 0, km: 0, near: 0, top: 0, drift: 0, perfect: 0 },
       first: 1,
-      set: { steer: "lenkrad", auto: 0, assist: 1, diff: 1, gear: "auto", cam: 0, q: "mittel", music: 55, sfx: 80, vib: 1, fps: 0 },
+      set: { steer: "lenkrad", auto: 0, assist: 1, diff: 1, gear: "auto", cam: 0, q: "auto", qn: 1, music: 55, sfx: 80, vib: 1, fps: 0 },
     }),
     Nt = { d: null };
   function Tf() {
@@ -23109,6 +23109,8 @@ void main() {
     let t = Xc();
     // Bestehende Standardbelegung auf Joystick umstellen. Die Pfeile bleiben wählbar.
     if (s?.set?.steer === "tasten") s.set.steer = "lenkrad";
+    // Frühere Vorgabe "mittel" einmalig auf automatische Grafikwahl umstellen
+    if (s?.set && !s.set.qn) { s.set.qn = 1; if (s.set.q === "mittel") s.set.q = "auto"; }
     return ((Nt.d = s && s.v === 1 ? { ...t, ...s, set: { ...t.set, ...s.set }, stats: { ...t.stats, ...s.stats } } : t), Nt.d);
   }
   function Ai() {
@@ -23374,13 +23376,15 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
  float wet=smoothstep(.40,.60,n2.r+.20*(n3.r-.5)+.10*(n5.r-.5));float grain=mix(.62,n1.g*.6+n1.b*.4,.35+.65*nr);
  vec3 alb=mix(vec3(.125,.13,.14),vec3(.050,.055,.064),wet)*(.70+.6*grain);
  // Flicken, N\xE4hte, Risse, Kanaldeckel
- vec2 pc=vec2(floor((d+W)/3.7),floor(s/13.));float ph=h2(pc+3.7);vec2 pf=vec2(fract((d+W)/3.7),fract(s/13.));float inp=step(.80,ph)*step(.08,pf.x)*step(pf.x,.92)*step(.1,pf.y)*step(pf.y,.35+.5*h1(ph*9.));alb*=1.-.34*inp;
+ vec2 pc=vec2(floor((d+W)/3.7),floor(s/13.));float ph=h2(pc+3.7);vec2 pf=vec2(fract((d+W)/3.7),fract(s/13.));float inp=step(.80,ph)*step(.08,pf.x)*step(pf.x,.92)*step(.1,pf.y)*step(pf.y,.35+.5*h1(ph*9.));alb*=1.-.34*inp;float man=0.;
  float edge=inp*(1.-smoothstep(.0,.03,min(min(pf.x-.08,.92-pf.x)*3.7,min(pf.y-.1,.35+.5*h1(ph*9.)-pf.y)*13.)));alb=mix(alb,vec3(.02),edge*.8);
+ if(dist<75.){
  float cr=abs(n5.r-.5)+abs(n1.r-.5)*.25;alb*=1.-.55*nr*smoothstep(.022,.006,cr)*step(.45,n3.g);
  float sp=mod(s,24.);alb*=1.-.4*nr*smoothstep(.05,.02,abs(sp-12.));
- vec2 mc=vec2(floor(s/31.),0.);vec2 mp=vec2(d-(h2(mc)-.5)*W*1.2,(fract(s/31.)-.5)*31.);float mr=length(mp);float man=smoothstep(.46,.43,mr);float rib=step(.5,fract(mp.x*7.))*step(.5,fract(mp.y*7.));alb=mix(alb,vec3(.09,.092,.095)*(.6+.7*rib),man*.95);alb*=1.-.6*smoothstep(.05,.0,abs(mr-.48));
+ vec2 mc=vec2(floor(s/31.),0.);vec2 mp=vec2(d-(h2(mc)-.5)*W*1.2,(fract(s/31.)-.5)*31.);float mr=length(mp);man=smoothstep(.46,.43,mr);float rib=step(.5,fract(mp.x*7.))*step(.5,fract(mp.y*7.));alb=mix(alb,vec3(.09,.092,.095)*(.6+.7*rib),man*.95);alb*=1.-.6*smoothstep(.05,.0,abs(mr-.48));
  // Gullys am Rand
  vec2 gp=vec2(abs(d)-W+.38,(fract(s/19.)-.5)*19.);float gu=step(abs(gp.x),.22)*step(abs(gp.y),.42);alb=mix(alb,vec3(.03)+.10*step(.5,fract(gp.y*9.)),gu);
+ }
  // Verdichtete Rollspuren und körniger Asphalt im Nahbereich
  float laneWidth=W*.5;
  float laneX=abs(mod(d,laneWidth)-.5*laneWidth);
@@ -23409,7 +23413,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
  vec3 V=normalize(cameraPosition-vP);float f=pow(1.-max(dot(V,N),0.),4.);
  vec3 r=vec3(0.);
  if(uRefOn>.5){vec4 n4=texture2D(uN,vec2(vP.x*.8-vP.z*.6,vP.x*.6+vP.z*.8)*.117);vec3 Rv=reflect(-V,N);vec4 q=uRefM*vec4(uCm+Rv*40.,1.);vec2 uv=q.xy/q.w;float str=(.006+.030*(1.-wet))*clamp(26./dist,.25,1.6);uv+=(vec2(n4.g,n1.g*.45+n4.r*.55)-.5)*vec2(.4,1.)*str;float b=(.008+.042*(1.-wet*.8))*clamp(20./dist,.25,1.5);
-  r=texture2D(uRef,uv).rgb*.28+texture2D(uRef,uv+vec2(0.,b*.5)).rgb*.22+texture2D(uRef,uv-vec2(0.,b*.5)).rgb*.22+texture2D(uRef,uv+vec2(0.,b*1.3)).rgb*.14+texture2D(uRef,uv-vec2(0.,b*1.3)).rgb*.14;r*=smoothstep(-.10,.02,uv.y)*smoothstep(1.10,.98,uv.y);}
+  r=texture2D(uRef,uv).rgb*.36+texture2D(uRef,uv+vec2(0.,b*.9)).rgb*.32+texture2D(uRef,uv-vec2(0.,b*.9)).rgb*.32;r*=smoothstep(-.10,.02,uv.y)*smoothstep(1.10,.98,uv.y);}
  else{r=uLampC*.35*exp(-pow(abs(d)-W*.55,2.)*.16)*smoothstep(.2,1.,f)+uFog*.8;}
  c+=r*(.10+.90*f+rail*.5)*mix(.40,1.04,max(wet,man*.5));
  gl_FragColor=vec4(fogc(c,vP),1.);}`,
@@ -23717,10 +23721,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       il
     );
   }
+  /*#include grafik.js*/
   var jc = {
-      niedrig: { px: 0.85, ref: 0, bloom: 0, aa: 0, cars: 0 },
-      mittel: { px: 1.25, ref: 0.34, bloom: 1, aa: 0, cars: 1 },
-      hoch: { px: 1.8, ref: 0.5, bloom: 1, aa: 4, cars: 1 },
+      niedrig: { px: 0.9, aus: 1.25, ref: 0, bloom: 0, aa: 0, scharf: 0.35, cars: 0 },
+      mittel: { px: 1.3, aus: 1.8, ref: 0.32, bloom: 1, aa: 4, scharf: 0.45, cars: 1 },
+      hoch: { px: 1.9, aus: 2.4, ref: 0.42, bloom: 1, aa: 4, scharf: 0.35, cars: 1 },
     },
     sl = class {
       constructor(t) {
@@ -23730,8 +23735,12 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           (e.autoClear = !0),
           e.setClearColor(725014, 1),
           (e.info.autoReset = !1),
+          (GRAFIK.chip = grafikChip(e.getContext())),
+          (GRAFIK.stufe = GRAFIK.chip.stufe),
           (this.q = jc.mittel),
           (this.scale = 1),
+          (this.glatt = !0),
+          (this.uS = { value: new Xt(1, 1) }),
           (this.mcam = new Ve()),
           this.mcam.layers.set(0),
           (this.qs = new Cn()),
@@ -23745,17 +23754,17 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           r = (a, l) =>
             new we({ vertexShader: n, fragmentShader: "precision highp float;varying vec2 v;" + a, uniforms: l, depthTest: !1, depthWrite: !1 });
         ((this.mb = r(
-          "uniform sampler2D t;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i%2)*2.-1.,float(i/2)*2.-1.)*p;vec3 s=texture2D(t,v+o).rgb;float l=max(s.r,max(s.g,s.b));c+=s*smoothstep(.62,1.05,l);}gl_FragColor=vec4(c*.25,1.);}",
-          { t: { value: null }, p: { value: new Xt() } },
+          "uniform sampler2D t;uniform vec2 p,uS;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i%2)*2.-1.,float(i/2)*2.-1.)*p;vec3 s=texture2D(t,min(v*uS+o,uS-p)).rgb;float l=max(s.r,max(s.g,s.b));c+=s*smoothstep(.62,1.05,l);}gl_FragColor=vec4(c*.25,1.);}",
+          { t: { value: null }, p: { value: new Xt() }, uS: this.uS },
         )),
           (this.mg = r(
             "uniform sampler2D t;uniform vec2 p;void main(){vec3 c=texture2D(t,v).rgb*.227;c+=(texture2D(t,v+p*1.385).rgb+texture2D(t,v-p*1.385).rgb)*.316;c+=(texture2D(t,v+p*3.231).rgb+texture2D(t,v-p*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}",
             { t: { value: null }, p: { value: new Xt() } },
           )),
           (this.mc = r(
-            `uniform sampler2D t,b1,b2;uniform float uB,uZ,uN,uA,uFl;uniform vec2 uC;uniform vec3 uTi;void main(){vec2 d=v-uC;float r=length(d*vec2(1.6,1.));float k=uZ*smoothstep(.12,.95,r);vec3 c;
-   if(k>.0015){c=vec3(0.);float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5);for(int i=0;i<7;i++){float f=(float(i)+j)/7.;c+=texture2D(t,v-d*k*f).rgb;}c/=7.;}else c=texture2D(t,v).rgb;
-   if(uN>.01){float a=uN*.006*r;c.r=mix(c.r,texture2D(t,v-d*(k*.5+a)).r,.8);c.b=mix(c.b,texture2D(t,v-d*(k*.5)+d*a).b,.8);}
+            `uniform sampler2D t,b1,b2;uniform float uB,uZ,uN,uA,uFl;uniform vec2 uC;uniform vec3 uTi;uniform vec2 uS,uP;uniform float uK;vec3 T(vec2 p){return texture2D(t,clamp(p*uS,uP*.5,uS-uP*.5)).rgb;}void main(){vec2 d=v-uC;float r=length(d*vec2(1.6,1.));float k=uZ*smoothstep(.12,.95,r);vec3 c;
+   if(k>.0015){c=vec3(0.);float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5);for(int i=0;i<7;i++){float f=(float(i)+j)/7.;c+=T(v-d*k*f).rgb;}c/=7.;}else{c=T(v);if(uK>.01){vec2 q=uP/uS;vec3 a=T(v+vec2(q.x,0.)),b=T(v-vec2(q.x,0.)),e=T(v+vec2(0.,q.y)),g=T(v-vec2(0.,q.y));vec3 lo=min(c,min(min(a,b),min(e,g))),hi=max(c,max(max(a,b),max(e,g)));c=clamp(c+(c-(a+b+e+g)*.25)*uK*2.,lo,hi);}}
+   if(uN>.01){float a=uN*.006*r;c.r=mix(c.r,T(v-d*(k*.5+a)).r,.8);c.b=mix(c.b,T(v-d*(k*.5)+d*a).b,.8);}
    c+=texture2D(b1,v).rgb*uB*.75+texture2D(b2,v).rgb*uB*.85;
    c=mix(c,c*vec3(.86,1.02,1.18)+vec3(0.,.012,.03),uN*.5);
    c=c*uTi*1.14;c=max(vec3(0.),c-.006);c=c/(1.+max(vec3(0.),c-.72)*.55);c=pow(c,vec3(.94));
@@ -23772,13 +23781,16 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               uFl: { value: 0 },
               uC: { value: new Xt(0.5, 0.52) },
               uTi: { value: new Z(1, 1, 1) },
+              uS: this.uS,
+              uP: { value: new Xt() },
+              uK: { value: 0 },
             },
           )),
           (this.fx = { blur: 0, nitro: 0, grey: 0, flash: 0 }),
           this.size());
       }
       setQ(t) {
-        ((this.q = jc[t] || jc.mittel), (this.scale = 1), this.size(!0));
+        ((this.q = jc[grafikStufe(t)] || jc.mittel), (this.scale = 1), (this.glatt = !0), this.size(!0));
       }
       rt(t, e, i = {}) {
         return new ei(Math.max(2, Math.round(t)), Math.max(2, Math.round(e)), {
@@ -23793,29 +23805,39 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let t = Math.max(2, innerWidth),
           e = Math.max(2, innerHeight),
           i = Math.min(devicePixelRatio || 1, 3),
-          n = Math.min(i, this.q.px) * this.scale;
+          n = Math.min(i, this.q.px),
+          o = Math.min(i, this.q.aus);
         this.r.setPixelRatio(1);
         let r = Math.round(t * n),
           a = Math.round(e * n);
-        ((this.W = r), (this.H = a), this.r.setSize(r, a, !1));
+        ((this.W = r), (this.H = a), this.r.setSize(Math.round(t * o), Math.round(e * o), !1));
         for (let l of ["m", "ref", "b0", "b0b", "b1", "b1b"]) this[l] && this[l].dispose();
         ((this.m = this.ref = null),
+          (this.m = this.rt(r, a, { d: 1, s: this.glatt ? this.q.aa : 0 })),
+          this.ausschnitt(),
           this.q.bloom &&
-            ((this.m = this.rt(r, a, { d: 1, s: this.q.aa })),
-            (this.b0 = this.rt(r / 4, a / 4)),
+            ((this.b0 = this.rt(r / 4, a / 4)),
             (this.b0b = this.rt(r / 4, a / 4)),
             (this.b1 = this.rt(r / 12, a / 12)),
             (this.b1b = this.rt(r / 12, a / 12))),
-          this.q.ref && (this.ref = this.rt(r * this.q.ref, a * this.q.ref, { d: 1, s: this.q.aa ? 4 : 2 })),
+          this.q.ref && (this.ref = this.rt(r * this.q.ref, a * this.q.ref, { d: 1 })),
           (Ri.uRef.value = this.ref ? this.ref.texture : null));
       }
+      /* Bildteil, der wirklich gerechnet wird: ändert die Auflösung ohne neue Texturen und ohne Ruckeln */
+      ausschnitt() {
+        let t = Math.max(2, Math.round(this.W * this.scale)),
+          e = Math.max(2, Math.round(this.H * this.scale));
+        (this.m.viewport.set(0, 0, t, e), this.m.scissor.set(0, 0, t, e), (this.m.scissorTest = !0), this.uS.value.set(t / this.W, e / this.H));
+      }
       adapt(t) {
-        ((this.acc = (this.acc || 0) * 0.94 + t * 0.06),
-          (this.tk = (this.tk || 0) + 1),
-          !(this.tk < 50) &&
-            (this.acc > 20.5 && this.scale > 0.55
-              ? ((this.scale = Math.max(0.55, this.scale * lt(Math.sqrt(17 / this.acc), 0.75, 0.93))), this.size(), (this.tk = 0))
-              : this.acc < 17.4 && this.scale < 1 && this.tk > 700 && ((this.scale = Math.min(1, this.scale + 0.08)), this.size(), (this.tk = 0))));
+        ((this.acc = (this.acc || 16) * 0.93 + t * 0.07), (this.tk = (this.tk || 0) + 1));
+        if (this.tk < 24) return;
+        if (this.acc > 19.5) {
+          if (this.scale > 0.6) ((this.scale = Math.max(0.6, this.scale * lt(Math.sqrt(17 / this.acc), 0.8, 0.96))), this.ausschnitt());
+          else if (this.glatt && this.q.aa) ((this.glatt = !1), (this.scale = 0.75), this.size());
+          else return;
+          ((this.tk = 0), (this.zu = (this.zu || 0) + 1));
+        } else if (this.acc < 17.6 && this.scale < 1 && this.tk > 150 * Math.min(8, 1 + (this.zu || 0))) ((this.scale = Math.min(1, this.scale + 0.05)), this.ausschnitt(), (this.tk = 0));
       }
       pass(t, e) {
         ((this.qm.material = t), this.r.setRenderTarget(e), this.r.render(this.qs, this.qc));
@@ -23824,7 +23846,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let r = this.mcam,
           a =
             this._q || (this._q = { f: new Z(), u: new Z(), t: new Z(), pl: new fi(), cp: new ae(), qq: new ae(), P0: new Z(), N0: new Z(0, 1, 0) });
-        ((i = i || a.P0), (n = n || a.N0), (r.fov = e.fov), (r.aspect = e.aspect), (r.near = e.near), (r.far = Math.min(e.far, 300)));
+        ((i = i || a.P0), (n = n || a.N0), (r.fov = e.fov), (r.aspect = e.aspect), (r.near = e.near), (r.far = Math.min(e.far, 210)));
         let l = e.position,
           o = a.f.set(0, 0, -1).applyQuaternion(e.quaternion),
           c = a.u.set(0, 1, 0).applyQuaternion(e.quaternion),
@@ -23856,21 +23878,20 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           (m[6] = u.y),
           (m[10] = u.z + 1),
           (m[14] = u.w),
+          this.autos && this.autos.forEach((p) => p.stufe(p.naehe > 1 ? 2 : 1, 1)),
           this.r.setRenderTarget(this.ref),
-          this.r.render(t, r));
+          this.r.render(t, r),
+          this.autos && this.autos.forEach((p) => p.stufe(p.naehe)));
       }
       render(t, e, i = {}) {
         let n = this.r,
           r = this.q;
         (n.info.reset(), e.layers.enable(1));
         let a = r.ref && this.ref && !i.noRef;
-        if (((Ri.uRefOn.value = a ? 1 : 0), a && (i.jetzt || (this.takt = !this.takt)) && this.mirror(t, e, i.P, i.N), !r.bloom)) {
-          (n.setRenderTarget(null), n.render(t, e));
-          return;
-        }
+        if (((Ri.uRefOn.value = a ? 1 : 0), a && (i.jetzt || (this.takt = !this.takt)) && this.mirror(t, e, i.P, i.N), !this.m)) return;
         (n.setRenderTarget(this.m), n.render(t, e));
         let l = (u, f, m) => u.uniforms.p.value.set(f, m);
-        ((this.mb.uniforms.t.value = this.m.texture), l(this.mb, 1.2 / this.W, 1.2 / this.H), this.pass(this.mb, this.b0));
+        r.bloom && ((this.mb.uniforms.t.value = this.m.texture), l(this.mb, 1.2 / this.W, 1.2 / this.H), this.pass(this.mb, this.b0));
         let o = (u, f, m, p, v) => {
           ((this.mg.uniforms.t.value = u.texture),
             l(this.mg, v / m, 0),
@@ -23879,7 +23900,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             l(this.mg, 0, v / p),
             this.pass(this.mg, u));
         };
-        (o(this.b0, this.b0b, this.b0.width, this.b0.height, 1),
+        r.bloom && (o(this.b0, this.b0b, this.b0.width, this.b0.height, 1),
           (this.mg.uniforms.t.value = this.b0.texture),
           l(this.mg, 1 / this.b1.width, 0),
           this.pass(this.mg, this.b1),
@@ -23887,13 +23908,15 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let c = this.mc.uniforms,
           h = this.fx;
         ((c.t.value = this.m.texture),
-          (c.b1.value = this.b0.texture),
-          (c.b2.value = this.b1.texture),
+          (c.b1.value = r.bloom ? this.b0.texture : null),
+          (c.b2.value = r.bloom ? this.b1.texture : null),
+          c.uP.value.set(1 / this.W, 1 / this.H),
+          (c.uK.value = r.scharf),
           (c.uZ.value = h.blur),
           (c.uN.value = h.nitro),
           (c.uA.value = h.grey),
           (c.uFl.value = h.flash),
-          (c.uB.value = i.bloom ?? 1),
+          (c.uB.value = r.bloom ? i.bloom ?? 1 : 0),
           this.pass(this.mc, null));
       }
     };
@@ -25082,6 +25105,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               p.setIndex(m),
               p.computeBoundingSphere());
             let v = new se(p, this.mats.road);
+            v.renderOrder = 0.5;
             (v.layers.set(1), (v.matrixAutoUpdate = !1), this.group.add(v), this.roads.push(v), (r = l));
           }
         }
@@ -26990,7 +27014,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         }
         (this.moving(),
           (this.sky = new se(new Sr(1500, 40, 20), this.mats.sky)),
-          (this.sky.renderOrder = -5),
+          (this.sky.renderOrder = 0.8),
           (this.sky.frustumCulled = !1),
           this.group.add(this.sky),
           (this.ch = null),
@@ -27017,19 +27041,23 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             this.group.add(r),
             this.mv.push({ ...e, g: r }));
         }
-        this.inst = {};
         for (let e of new Set(this.props.map((i) => i.t))) {
-          let i = this.props.filter((a) => a.t === e),
-            n = new rn();
+          let n = new rn(), felder = new Map();
           $g[e](n);
-          let r = new yr(n.geo(), this.mats.prop, i.length);
-          ((r.frustumCulled = !1),
-            i.forEach((a, l) => {
+          let g = n.geo();
+          g.boundingSphere || g.computeBoundingSphere();
+          for (let a of this.props) if (a.t === e) { let l = Math.floor(a.x / 130) + "/" + Math.floor(a.z / 130); (felder.get(l) || felder.set(l, []).get(l)).push(a); }
+          for (let i of felder.values()) {
+            let r = new yr(g, this.mats.prop, i.length);
+            (i.forEach((a, l) => {
               ((a.i = l), (a.m = r), ol.set(0, a.h, 0), al.compose(Ff.set(a.x, a.y, a.z), kf.setFromEuler(ol), Uf), r.setMatrixAt(l, al));
             }),
-            r.instanceMatrix.setUsage(fs),
-            this.group.add(r),
-            (this.inst[e] = r));
+              r.instanceMatrix.setUsage(fs),
+              r.computeBoundingSphere(),
+              (r.boundingSphere.radius += 14),
+              (r.matrixAutoUpdate = !1),
+              this.group.add(r));
+          }
         }
       }
       hit(t, e, i, n = 1) {
@@ -27083,7 +27111,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           !r ||
             n === this.sky ||
             n.material === this.mats.ground ||
-            n.isInstancedMesh ||
+            (n.isInstancedMesh ? ((r = n.boundingSphere), (n.visible = Math.hypot(r.center.x - i.x, r.center.z - i.z) - r.radius < Math.min(e, 230)), !0) : !1) ||
             (n.visible = Math.hypot(r.center.x - i.x, r.center.z - i.z) - r.radius < (n.userData.near ? Math.min(e, 200) : e));
         }
       }
@@ -29881,7 +29909,7 @@ void main(){
       if (r !== this.key) {
         this.key = r;
         let v = Jg(i, e, this.o.detail ?? 1);
-        (this.mesh.geometry.dispose(), (this.mesh.geometry = v.geo), (this.S = v.S));
+        (this.lods && this.lods.forEach((d) => d && d.dispose()), this.mesh.geometry.dispose(), (this.mesh.geometry = v.geo), (this.lods = [v.geo, null, null]), (this.naehe = 0), (this.S = v.S));
       }
       let a = this.S,
         l = this.mat.uniforms;
@@ -29937,6 +29965,11 @@ void main(){
       (this.mat.uniforms.uNeon.value.set(e[0] * t, e[1] * t, e[2] * t),
         this.under.material.uniforms.uC.value.set(e[0] * t * 0.95, e[1] * t * 0.95, e[2] * t * 0.95));
     }
+    /* 0 voll, 1 und 2 vereinfacht */
+    stufe(t, nur) {
+      let e = this.lods;
+      (e[t] || (e[t] = fernModell(e[0], t === 1 ? 0.052 : 0.12)), (this.mesh.geometry = e[t]), nur || (this.naehe = t));
+    }
     pt(t, e, i, n) {
       return n.set(t, e, i).applyMatrix4(this.group.matrixWorld);
     }
@@ -29954,7 +29987,7 @@ void main(){
       (c.uFw.value.set(Math.sin(i), 0, Math.cos(i)), n && c.uMo.value.set(n.spin || 0, n.steer || 0, n.lean || 0, n.pitch || 0));
     }
     dispose() {
-      (this.mesh.geometry.dispose(),
+      (this.lods.forEach((t) => t && t.dispose()),
         this.mat.dispose(),
         this.ta.dispose(),
         this.te.dispose(),
@@ -31091,7 +31124,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { pfeile: "Pfeiltasten", lenkrad: "Joystick", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange", "Cockpit"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { pfeile: "Pfeiltasten", lenkrad: "Joystick", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange", "Cockpit"][e.cam])}${Be("Grafik", "q", { auto: "Automatisch (" + GRAFIK.stufe[0].toUpperCase() + GRAFIK.stufe.slice(1) + ")", niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `${APP.frage ? `<div class="st"><span>Als App</span><button class="btn" data-act="appinst">Installieren</button></div>` : ""}<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><p style="color:var(--mut);margin-top:.4rem">Reifenger\xE4usch: \u201ECar tire squeal skid loop\u201C von Tom Haigh (audible-edge), CC BY 3.0, bearbeitet.</p>${APP.web && APP.ios && !APP.da ? '<p style="color:var(--mut);margin-top:.4rem">Als App: in Safari auf Teilen tippen, dann \u201EZum Home-Bildschirm\u201C.</p>' : ""}<h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" }, 0, !1)}<h2 class="d" style="margin:1rem 0 .4rem">Controller</h2><p style="color:var(--mut);margin-bottom:.4rem">${PAD.da ? "Verbunden." : "Verbinden und eine Taste dr\xFCcken, dann \xFCbernimmt er."}</p>${tastenTafel("", { gear: "hand" }, 0, !0)}</div></div>`,
           "settings",
         );
       }
@@ -32060,7 +32093,7 @@ void main(){
         else if (t === "gear") i.gear = i.gear === "auto" ? "hand" : "auto";
         else if (t === "cdiff") i.diff = r([0, 1, 2], i.diff);
         else if (t === "cam") i.cam = r([0, 1, 2, 3, 4], i.cam);
-        else if (t === "q") ((i.q = r(["niedrig", "mittel", "hoch"], i.q)), this.gfx.setQ(i.q));
+        else if (t === "q") ((i.q = r(["auto", "niedrig", "mittel", "hoch"], i.q)), this.gfx.setQ(i.q));
         else if (t === "vib") ((i.vib = i.vib ? 0 : 1), this.vib(40));
         else if (t === "music") i.music = lt(Math.round((i.music + e * 15) / 5) * 5, 0, 100);
         else if (t === "sfx") i.sfx = lt(i.sfx + e * 20, 0, 100);
@@ -32179,7 +32212,7 @@ void main(){
           Yr(0));
         let a = performance.now();
         await ys(60);
-        let l = Nt.d.set.q,
+        let l = grafikStufe(Nt.d.set.q),
           o = l === "niedrig",
           c = (this.tr = Kn(t.track, t.rev)),
           h = (this.sc = new Cn());
@@ -32229,6 +32262,7 @@ void main(){
             );
         }),
           (this.fx = new ul(h, !o)));
+        for (let d of [...this.cars, ...this.tcars]) d.stufe && (d.stufe(1), d.stufe(2), d.stufe(0), await ys(0));
         let m = nl[c.theme],
           p = (d, g) => {
             let x = ir(d);
@@ -32364,6 +32398,7 @@ void main(){
           (this.gfx.fx.blur = 0),
           (this.gfx.fx.nitro = 0),
           (this.gfx.fx.flash = 0),
+          (this.gfx.autos = null),
           this.gfx.render(this.gs, c, { bloom: 0.42 }));
       }
       placeCars(t) {
@@ -32410,6 +32445,11 @@ void main(){
           }),
           this.cfg.look.pulse && this.cars[0].neon(0.55 + 0.45 * Math.sin(performance.now() * 0.005)));
       }
+      fernstufen() {
+        let t = this.cam.position, k = grafikStufe(Nt.d.set.q) === "hoch" ? 1.5 : 1, z = 52 / this.cam.fov;
+        this.gfx.autos = [...this.cars, ...this.tcars].filter((e) => e.stufe && e.group.visible);
+        this.gfx.autos.forEach((e, i) => { let d = t.distanceTo(e.group.position) / (z * k); e.stufe(i === 0 && e === this.cars[0] ? 0 : d < (e.naehe > 0 ? 24 : 27) ? 0 : d < (e.naehe > 1 ? 56 : 62) ? 1 : 2); });
+      }
       raceFrame(t) {
         let e = this.R,
           i = e.me,
@@ -32450,7 +32490,8 @@ void main(){
           (this.mN || (this.mN = new Z())).set((-i.sl * Math.sin(p)) / v, 1 / v, (-i.sl * Math.cos(p)) / v),
           (this.wt = (this.wt || 0) + t),
           this.world.step(o, this.wt),
-          this.world.update(this.cam, Nt.d.set.q === "niedrig" ? 430 : 650),
+          this.world.update(this.cam, grafikStufe(Nt.d.set.q) === "niedrig" ? 430 : 650),
+          this.fernstufen(),
           this.gfx.render(this.sc, this.cam, { bloom: 1, P: this.mP, N: this.mN }),
           this.ui.tick(e, this.input),
           cockpitHUD(this.ui, this.cfg.car, e, Nt.d.set.cam),
@@ -32565,7 +32606,7 @@ void main(){
           i = this.fx,
           n = e.me;
         i.begin();
-        let r = Nt.d.set.q === "niedrig";
+        let r = grafikStufe(Nt.d.set.q) === "niedrig";
         if (
           (e.cars.forEach((a, l) => {
             let o = this.cars[l];
