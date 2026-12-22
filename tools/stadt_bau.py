@@ -15,6 +15,12 @@ def rj(a):
     for f in (1,1.35):
         q=rundkurs(x,z,260*f,760*f,2100,4700,k if f==1 else 1,5,60,(3,7),420,sum(map(ord,id)),5,46)
         if q: return (id,name,"circuit",th,q,True,dict(r=34,W=8.5))
+KURZ=[("k1","Kanda-Karree","gasse",(7900,3100)),("k2","Nishi-Shinjuku","neon",(1250,3300)),("k3","Akasaka-Schleife","neon",(4900,5300)),("k4","Tsukiji-Block","neon",(8300,5900)),("k5","Ueno-Süd","gasse",(8900,1300)),("k6","Shirokane","palast",(4000,8000)),("k7","Yoyogi-Park","palast",(1500,5300))]
+def kj(a):
+    id,name,th,(x,z)=a
+    for f,g in ((1,6),(1.3,5),(1.7,4)):
+        q=rundkurs(x,z,170*f,480*f,1600,2600,1,g,58,(3,6),700,sum(map(ord,id))*3,5,46)
+        if q: return (id,name,"circuit",th,q,True,dict(r=36,W=8.5))
 def dj(a):
     id,name,th,(x,z)=a
     for f,g in ((1,7),(1.35,6),(1.7,5)):
@@ -57,8 +63,8 @@ def drag():
     return o
 if __name__=="__main__":
     with mp.get_context("fork").Pool(2) as pool:
-        R=pool.map(rj,RUND,1);Q=pool.map(dj,DR,1)
-    for a,l in ((R,RUND),(Q,DR)):
+        R=pool.map(rj,RUND,1);Q=pool.map(dj,DR,1);K=pool.map(kj,KURZ,1)
+    for a,l in ((R,RUND),(Q,DR),(K,KURZ)):
         for r,i in zip(a,l):
             if r: *z,x=r;aus(*z,**x);print("   Abstand %.0f"%abstand(r[4],True,150))
             else: print("NICHTS",i[1])

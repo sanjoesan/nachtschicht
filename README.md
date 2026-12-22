@@ -6,6 +6,9 @@ Straßenrennen als einzelne HTML-Datei. `index.html` öffnen und spielen.
 
 - `src/spiel.js` Spiel samt three.js (aus dem bisherigen Bündel lesbar formatiert)
 - `src/autos.js` Karosserien, Leuchten, Serienfelgen und Verkehrsfahrzeuge
+- `src/lampen.js` Scheinwerfer und Rückleuchten
+- `src/marken.js` Aufkleber mit erfundenen Marken
+- `src/stadt.js` Menschen, Gebäude und Straßenobjekte
 - `src/motor.js` Motorklang: berechnet aus Zündfolge, Krümmer und Drehzahlband
 - `src/tokio.js` Themen, Höhenprofil, Hängebrücke, Funkturm, Schilder
 - `src/tokio_strecken.js` Stadtautobahn aus OpenStreetMap (erzeugt)
@@ -16,7 +19,7 @@ Bauen: `python3 build.py` (braucht Python und Node, holt esbuild über npx).
 
 ## Streckendaten
 
-Alle 50 Tokio-Strecken (`src/tokio_strecken.js`, `src/stadt_strecken.js`) stammen aus
+Alle 56 Strecken (`src/tokio_strecken.js`, `src/stadt_strecken.js`) stammen aus
 OpenStreetMap: © OpenStreetMap-Mitwirkende, Open Database License (ODbL) 1.0,
 https://www.openstreetmap.org/copyright
 
@@ -31,3 +34,9 @@ Kurven sind gerundet und Fahrbahnen verbreitert. Die Geländehöhen gehen auf
 国土地理院 (Geospatial Information Authority of Japan) zurück und sind bearbeitet.
 
     python3 tools/stadt_bau.py <data/build> src/stadt_strecken.js
+
+## Tasten
+
+Lenken Pfeile oder A/D, Gas Pfeil hoch oder W, Bremse Pfeil runter oder S,
+Drift Leertaste, Nitro Umschalt, Schalten E/Q, Zurücksetzen R, Kamera C,
+Pause Esc, Tastentafel H. Menüs: Pfeile, Enter, Esc.

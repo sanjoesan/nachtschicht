@@ -20491,572 +20491,15 @@ void main() {
       Math.round(s)
         .toString()
         .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  /*#include marken.js*/
   /*#include tokio_strecken.js*/
   /*#include stadt_strecken.js*/
   /*#include tokio.js*/
   var Ng = 4,
     ce = (s, t, e, i, n, r, a = {}) => ({ id: s, name: t, type: e, theme: i, r: n, pts: r, closed: e === "circuit" || e === "drift", W: 9, ...a }),
-    Hn = [
-      ce(
-        "c1",
-        "Altmarkt",
-        "circuit",
-        "city",
-        46,
-        [
-          [0, 0],
-          [0, 640],
-          [230, 760],
-          [430, 650],
-          [430, 330],
-          [300, 205],
-          [330, -20],
-        ],
-        { st: 0.45 },
-      ),
-      ce(
-        "c2",
-        "Hafenbecken",
-        "circuit",
-        "port",
-        52,
-        [
-          [0, 0],
-          [0, 500],
-          [-190, 640],
-          [-190, 900],
-          [70, 1030],
-          [330, 900],
-          [330, 560],
-          [490, 400],
-          [490, 60],
-          [250, -100],
-        ],
-        { st: 0.4 },
-      ),
-      ce(
-        "c3",
-        "Laternenviertel",
-        "circuit",
-        "lantern",
-        36,
-        [
-          [0, 0],
-          [0, 300],
-          [140, 370],
-          [140, 520],
-          [10, 610],
-          [10, 780],
-          [230, 860],
-          [400, 740],
-          [300, 570],
-          [380, 400],
-          [280, 250],
-          [390, 100],
-          [250, -60],
-        ],
-        { st: 0.35, W: 8 },
-      ),
-      ce(
-        "c4",
-        "Stadionschleife",
-        "circuit",
-        "stadium",
-        120,
-        [
-          [0, 0],
-          [0, 420],
-          [150, 720],
-          [460, 800],
-          [730, 620],
-          [590, 390],
-          [760, 170],
-          [640, -60],
-          [290, -120],
-        ],
-        { st: 0.4, W: 10 },
-      ),
-      ce(
-        "c5",
-        "Terminal S\xFCd",
-        "circuit",
-        "terminal",
-        48,
-        [
-          [0, 0],
-          [0, 900],
-          [150, 1050],
-          [340, 980],
-          [340, 650],
-          [520, 520],
-          [520, 200],
-          [340, 80],
-          [340, -150],
-          [140, -230],
-        ],
-        { st: 0.45 },
-      ),
-      ce(
-        "c6",
-        "Nordring",
-        "circuit",
-        "ring",
-        150,
-        [
-          [0, 0],
-          [-80, 700],
-          [150, 1200],
-          [620, 1310],
-          [990, 1e3],
-          [880, 560],
-          [1090, 170],
-          [760, -180],
-          [300, -190],
-        ],
-        { st: 0.5, W: 11 },
-      ),
-      ce(
-        "c7",
-        "B\xF6rsenplatz",
-        "circuit",
-        "city",
-        40,
-        [
-          [0, 0],
-          [0, 380],
-          [190, 380],
-          [190, 640],
-          [-70, 640],
-          [-70, 900],
-          [420, 900],
-          [420, 510],
-          [590, 510],
-          [590, 110],
-          [330, 0],
-        ],
-        { st: 0.4 },
-      ),
-      ce(
-        "c8",
-        "Gaswerk",
-        "circuit",
-        "industry",
-        58,
-        [
-          [0, 0],
-          [130, 380],
-          [-70, 650],
-          [60, 970],
-          [410, 1030],
-          [540, 760],
-          [330, 560],
-          [430, 300],
-          [640, 180],
-          [530, -90],
-          [210, -170],
-        ],
-        { st: 0.5 },
-      ),
-      ce(
-        "s1",
-        "Westtangente",
-        "sprint",
-        "ring",
-        130,
-        [
-          [0, 0],
-          [0, 700],
-          [270, 980],
-          [270, 1500],
-          [620, 1740],
-          [1100, 1700],
-          [1320, 2080],
-          [1300, 2750],
-        ],
-        { W: 11 },
-      ),
-      ce("s2", "Kaimauer", "sprint", "port", 70, [
-        [0, 0],
-        [60, 560],
-        [-160, 820],
-        [-160, 1250],
-        [150, 1420],
-        [520, 1330],
-        [700, 1560],
-        [600, 1900],
-        [760, 2200],
-        [1200, 2260],
-      ]),
-      ce("s3", "Bahnhofsmeile", "sprint", "terminal", 55, [
-        [0, 0],
-        [0, 520],
-        [220, 640],
-        [220, 1020],
-        [-30, 1160],
-        [-30, 1600],
-        [260, 1720],
-        [640, 1640],
-        [640, 1240],
-        [900, 1100],
-        [1260, 1200],
-        [1260, 1650],
-      ]),
-      ce(
-        "s4",
-        "Marktgassen",
-        "sprint",
-        "lantern",
-        38,
-        [
-          [0, 0],
-          [0, 330],
-          [150, 420],
-          [150, 640],
-          [-20, 740],
-          [-20, 950],
-          [190, 1040],
-          [190, 1290],
-          [420, 1370],
-          [640, 1250],
-          [640, 980],
-          [830, 880],
-          [1060, 980],
-          [1060, 1360],
-          [900, 1500],
-          [960, 1760],
-        ],
-        { W: 8 },
-      ),
-      ce("s5", "Kesselstra\xDFe", "sprint", "industry", 65, [
-        [0, 0],
-        [120, 480],
-        [-90, 780],
-        [40, 1130],
-        [400, 1200],
-        [560, 1500],
-        [420, 1820],
-        [640, 2100],
-        [1030, 2030],
-        [1200, 1720],
-        [1560, 1640],
-      ]),
-      ce("s6", "Villenallee", "sprint", "park", 95, [
-        [0, 0],
-        [-60, 520],
-        [180, 860],
-        [120, 1260],
-        [440, 1540],
-        [820, 1430],
-        [1060, 1700],
-        [980, 2120],
-        [1290, 2400],
-        [1720, 2360],
-      ]),
-      ce("s7", "Citydurchstich", "sprint", "city", 50, [
-        [0, 0],
-        [0, 820],
-        [240, 900],
-        [240, 1260],
-        [560, 1340],
-        [560, 1720],
-        [330, 1860],
-        [330, 2240],
-        [700, 2360],
-        [1160, 2360],
-        [1160, 1980],
-        [1420, 1880],
-        [1420, 1400],
-      ]),
-      ce(
-        "s8",
-        "Rund um die Arena",
-        "sprint",
-        "stadium",
-        110,
-        [
-          [0, 0],
-          [0, 620],
-          [260, 940],
-          [660, 980],
-          [900, 700],
-          [1240, 660],
-          [1480, 960],
-          [1400, 1360],
-          [1060, 1560],
-          [980, 1960],
-          [1260, 2260],
-        ],
-        { W: 10 },
-      ),
-      ce(
-        "d1",
-        "Parkdeck Null",
-        "drift",
-        "terminal",
-        34,
-        [
-          [0, 0],
-          [0, 230],
-          [100, 290],
-          [200, 230],
-          [200, 70],
-          [300, 10],
-          [400, 70],
-          [400, 280],
-          [510, 340],
-          [610, 250],
-          [610, -60],
-          [470, -150],
-          [120, -150],
-        ],
-        { W: 11, st: 0.3 },
-      ),
-      ce(
-        "d2",
-        "Containerhof",
-        "drift",
-        "port",
-        34,
-        [
-          [0, 0],
-          [0, 180],
-          [120, 250],
-          [120, 400],
-          [-20, 480],
-          [-20, 620],
-          [130, 700],
-          [290, 610],
-          [260, 440],
-          [390, 330],
-          [400, 120],
-          [260, 30],
-          [250, -100],
-          [110, -140],
-        ],
-        { W: 11, st: 0.35 },
-      ),
-      ce(
-        "d3",
-        "Teehausplatz",
-        "drift",
-        "lantern",
-        32,
-        [
-          [0, 0],
-          [0, 200],
-          [110, 250],
-          [110, 400],
-          [250, 460],
-          [360, 360],
-          [260, 240],
-          [330, 110],
-          [460, 80],
-          [450, -80],
-          [240, -140],
-          [60, -110],
-        ],
-        { W: 10, st: 0.35 },
-      ),
-      ce(
-        "d4",
-        "Kokerei",
-        "drift",
-        "industry",
-        38,
-        [
-          [0, 0],
-          [40, 260],
-          [-80, 380],
-          [40, 520],
-          [230, 470],
-          [210, 280],
-          [340, 170],
-          [480, 280],
-          [600, 200],
-          [540, -10],
-          [330, -60],
-          [150, -130],
-        ],
-        { W: 11, st: 0.4 },
-      ),
-      ce(
-        "d5",
-        "Stadionvorplatz",
-        "drift",
-        "stadium",
-        70,
-        [
-          [0, 0],
-          [0, 340],
-          [190, 470],
-          [420, 380],
-          [470, 170],
-          [660, 40],
-          [600, -170],
-          [370, -230],
-          [150, -150],
-        ],
-        { W: 12, st: 0.4 },
-      ),
-      ce(
-        "d6",
-        "Kreuzgasse",
-        "drift",
-        "city",
-        32,
-        [
-          [0, 0],
-          [0, 300],
-          [150, 300],
-          [150, 130],
-          [290, 130],
-          [290, 300],
-          [440, 300],
-          [440, -20],
-          [300, -110],
-          [130, -110],
-        ],
-        { W: 10, st: 0.35 },
-      ),
-      ce(
-        "d7",
-        "Schlossgarten",
-        "drift",
-        "park",
-        38,
-        [
-          [0, 0],
-          [0, 150],
-          [-130, 230],
-          [-130, 370],
-          [10, 450],
-          [150, 360],
-          [290, 450],
-          [430, 360],
-          [430, 200],
-          [290, 120],
-          [310, -40],
-          [150, -120],
-        ],
-        { W: 11, st: 0.4 },
-      ),
-      ce(
-        "d8",
-        "Ringauffahrt",
-        "drift",
-        "ring",
-        60,
-        [
-          [0, 0],
-          [-40, 260],
-          [120, 430],
-          [330, 380],
-          [400, 190],
-          [600, 180],
-          [720, 350],
-          [910, 260],
-          [900, 30],
-          [710, -60],
-          [520, -10],
-          [350, -130],
-          [140, -150],
-        ],
-        { W: 12, st: 0.4 },
-      ),
-      ce(
-        "g1",
-        "Pier 9",
-        "drag",
-        "port",
-        2500,
-        [
-          [0, 0],
-          [0, 900],
-          [0, 1500],
-        ],
-        { W: 9.5, len: 804 },
-      ),
-      ce(
-        "g2",
-        "Bankenschlucht",
-        "drag",
-        "city",
-        2600,
-        [
-          [0, 0],
-          [0, 800],
-          [40, 1300],
-          [40, 2e3],
-        ],
-        { W: 9.5, len: 1e3 },
-      ),
-      ce(
-        "g3",
-        "Gleis 1",
-        "drag",
-        "terminal",
-        2600,
-        [
-          [0, 0],
-          [0, 900],
-          [-50, 1500],
-          [-50, 2100],
-        ],
-        { W: 9.5, len: 1200 },
-      ),
-      ce(
-        "g4",
-        "Hochofenstra\xDFe",
-        "drag",
-        "industry",
-        2600,
-        [
-          [0, 0],
-          [0, 800],
-          [60, 1400],
-          [20, 2300],
-        ],
-        { W: 9.5, len: 1207 },
-      ),
-      ce(
-        "g5",
-        "Parkallee",
-        "drag",
-        "park",
-        2600,
-        [
-          [0, 0],
-          [0, 900],
-          [-60, 1600],
-          [0, 2400],
-        ],
-        { W: 9.5, len: 1400 },
-      ),
-      ce(
-        "g6",
-        "Nordring-Gerade",
-        "drag",
-        "ring",
-        3e3,
-        [
-          [0, 0],
-          [0, 1200],
-          [80, 2e3],
-          [80, 2800],
-        ],
-        { W: 9.5, len: 1609 },
-      ),
-    ].concat(tokioListe(ce)),
+    Hn = tokioListe(ce),
     Oi = Object.fromEntries(Hn.map((s) => [s.id, s])),
     lf = {
-      city: "Innenstadt",
-      port: "Hafen",
-      lantern: "Laternenviertel",
-      stadium: "Arena",
-      terminal: "Bahnhof",
-      ring: "Stadtring",
-      industry: "Industriegebiet",
-      park: "Villenviertel",
       shuto: "Tokio, Stadtautobahn",
       bucht: "Tokio, Hafenbucht",
       neon: "Tokio, Neonviertel",
@@ -21069,14 +20512,6 @@ void main() {
       neon: { amp: 0, f: ["kuppe", "works", "ramp", "eng", "kuppe"] },
       gasse: { amp: 0, f: ["eng", "kuppe", "ramp", "works", "kuppe"] },
       palast: { amp: 0, f: ["kuppe", "ramp", "median", "kuppe", "works"] },
-      city: { amp: 7, f: ["kuppe", "works", "tunnel", "kuppe", "ramp", "eng", "kuppe", "senke"] },
-      port: { amp: 2.2, f: ["gap", "ramp", "works", "kuppe", "median", "ramp", "eng", "gap"] },
-      lantern: { amp: 9, f: ["kuppe", "eng", "kuppe", "ramp", "eng", "kuppe", "works"] },
-      stadium: { amp: 6, f: ["kuppe", "ramp", "median", "viadukt", "kuppe", "works", "ramp"] },
-      terminal: { amp: 5, f: ["halle", "kuppe", "senke", "ramp", "tunnel", "median", "kuppe", "works"] },
-      ring: { amp: 7, f: ["viadukt", "gap", "tunnel", "kuppe", "median", "viadukt", "ramp", "kuppe"] },
-      industry: { amp: 7, f: ["ramp", "kuppe", "works", "gap", "median", "kuppe", "ramp"] },
-      park: { amp: 11, f: ["kuppe", "kuppe", "eng", "ramp", "viadukt", "kuppe", "works"] },
     };
   function Dg(s, t) {
     let e = t.length,
@@ -21265,7 +20700,7 @@ void main() {
         let g = 1 / v.kmax,
           x = v.i0 * t,
           _ = v.i1 * t;
-        if (this.def.echt || n >= 3 || v.ang < 0.95 || g < 33 || g > 150 || d % 2) return;
+        if ((this.def.echt && !this.def.echt.y) || n >= 3 || v.ang < 0.95 || g < 33 || g > 150 || d % 2) return;
         let M = x - 34,
           y = _ + 34;
         if (M < 120 || y > this.L - 60 || !r(M - 40, y + 40)) return;
@@ -21329,7 +20764,7 @@ void main() {
         let b = (g + x) / 2;
         if ((i.push([g, x]), S === "kuppe")) {
           let w = g + Math.min(62, y * 0.42),
-            A = lt(4.3 + l() * 1.5 + (this.theme === "park" || this.theme === "lantern" ? 0.9 : 0), 3, 6.4);
+            A = lt(4.3 + l() * 1.5 + (this.theme === "palast" || this.theme === "gasse" ? 0.9 : 0), 3, 6.4);
           (this.bumps.push({ c: w, up: 44, dn: 54, h: A, flat: 2.5 }), this.jumps.push({ s: w, t: "kuppe" }));
         } else if (S === "ramp") {
           let w = g + 18 + l() * 10,
@@ -21376,16 +20811,16 @@ void main() {
     dragFeatures() {
       let t = this.def.id,
         e = 60 + this.def.len;
-      if (t === "g2" || t === "g4" || t === "g5") {
+      if (["z3", "z5", "z8", "z11"].includes(t)) {
         let i = 60 + this.def.len * 0.52;
         (this.bumps.push({ c: i, up: 70, dn: 80, h: 4.6, flat: 6 }), this.jumps.push({ s: i, t: "kuppe" }));
       }
-      if (t === "g6")
+      if (t === "z2")
         for (let i of [0.36, 0.7]) {
           let n = 60 + this.def.len * i;
           (this.bumps.push({ c: n, up: 75, dn: 85, h: 4.4, flat: 6 }), this.jumps.push({ s: n, t: "kuppe" }));
         }
-      t === "g3" && this.halls.push([420, 520]);
+      t === "z1" && this.halls.push([420, 520]);
     }
     relief() {
       let t = this.N,
@@ -22106,6 +21541,7 @@ void main() {
       },
     ];
   /*#include autos.js*/
+  /*#include lampen.js*/
   function Vn(s, t = {}) {
     let e = (f) => {
         let m = t[f] || 0;
@@ -22314,24 +21750,7 @@ void main() {
       "Lamellen",
       "Komet",
     ],
-    ms = [
-      "Kolbenwerk",
-      "OKTAN 102",
-      "Nachtschicht",
-      "Ladedruck",
-      "Reifen Rolf",
-      "Schrauber",
-      "Volldampf",
-      "DREHZAHL",
-      "Asphaltliebe",
-      "Blechkultur",
-      "Turbo Toni",
-      "Werk 9",
-      "Kurvenklub",
-      "4 Takte",
-      "Nullacht",
-      "Sp\xE4tschicht",
-    ],
+    ms = MARKEN.map((s) => s[0]),
     ff = [
       ["wind", "Frontscheibe"],
       ["back", "Heckscheibe"],
@@ -22339,6 +21758,8 @@ void main() {
       ["doorR", "T\xFCr rechts"],
       ["quartL", "Hinten links"],
       ["quartR", "Hinten rechts"],
+      ["hood", "Motorhaube"],
+      ["band", "Sponsorenreihe"],
     ];
   var Ei = (s = "#8d979e") => ({
     paint: {
@@ -23457,7 +22878,7 @@ void main() {
   var Ug = [
       [1, "Ankommen"],
       [11, "Erste Namen"],
-      [26, "Die Nordkurve"],
+      [26, "Die Wangan-Bande"],
       [46, "Vollgas"],
       [66, "Reviere"],
       [86, "Ferro"],
@@ -23495,61 +22916,62 @@ void main() {
       "Bruno",
       "Komma",
       "Zw\xF6lfer",
+      "Haru",
+      "Kenta",
+      "Yuki",
+      "Rin",
+      "Daichi",
+      "Akane",
     ],
     Sf = {
-      15: ["Kilo", "circuit", "c4"],
-      25: ["Vega", "drag", "g3"],
-      45: ["Brandt", "sprint", "s5"],
-      65: ["Sirene", "drift", "d7"],
-      85: ["Hektor", "knockout", "c7"],
-      104: ["Ferro", "sprint", "s7"],
-      111: ["Null", "circuit", "c6"],
+      15: ["Kilo", "circuit", "u1"],
+      25: ["Vega", "drag", "z4"],
+      45: ["Brandt", "sprint", "t4"],
+      65: ["Sirene", "drift", "e3"],
+      85: ["Hektor", "knockout", "k2"],
+      104: ["Ferro", "sprint", "t3"],
+      111: ["Null", "circuit", "t1"],
     },
     Og = [7, 19, 33, 47, 61, 75, 89, 99],
     bf = [10, 22, 35, 49, 62, 74, 88, 101],
     zg = ["circuit", "sprint", "drag", "circuit", "drift", "knockout", "sprint", "drag", "circuit", "drift", "sprint", "knockout"],
     Bg = {
-      1: ["Mira", "Neu in der Stadt? Dann zeig mal, was der Wagen kann. Ein Rundkurs, drei Gegner, keine Ausreden."],
-      2: ["Mira", "Sprint hei\xDFt: von hier nach dort, und zwar als Erster. Links und rechts f\xE4hrt normaler Verkehr."],
+      1: ["Mira", "Neu in Tokio? Dann zeig mal, was der Wagen kann. Ein Rundkurs, drei Gegner, keine Ausreden."],
+      2: ["Mira", "Sprint hei\xDFt: von hier nach dort, und zwar als Erster. Dazwischen f\xE4hrt normaler Verkehr, und zwar links."],
       3: ["Z\xFCndler", "Drag ist Kopfsache. Halt die Nadel vor dem Start im gr\xFCnen Bereich und schalte, wenn es gr\xFCn leuchtet."],
       5: ["Slick", "Hier z\xE4hlt keine Zeit, nur Winkel. Dr\xFCck Drift, lenk ein und bleib von den W\xE4nden weg."],
       6: ["Rocco", "K.-o.-Rennen. Wer nach einer Runde Letzter ist, f\xE4hrt heim."],
       7: ["Tess", "Ich hab da ein Einzelst\xFCck im Regal. Schlag meine Zeit und es geh\xF6rt dir."],
       10: ["Rocco", "Turnier: drei Rennen, Punkte f\xFCr jeden Platz. Am Ende z\xE4hlt die Summe."],
-      15: ["Kilo", "Du stehst auf meinem Parkplatz. Um die Arena, jetzt."],
+      15: ["Kilo", "Shibuya ist meins. Drei Runden um die Kreuzung, jetzt."],
       19: ["Tess", "Neues Teil, neue Zeit. Du kennst das Spiel."],
-      25: ["Vega", "Alle reden von dir. Auf der Geraden redet keiner mehr."],
-      26: ["Mira", "Ab hier f\xE4hrst du gegen die Nordkurve. Die fahren sauber und die fahren schnell. R\xFCste nach."],
-      45: ["Brandt", "Die Kesselstra\xDFe geh\xF6rt uns seit Jahren. Letzte Chance umzudrehen."],
+      25: ["Vega", "Alle reden von dir. Auf der Showa-dori redet keiner mehr."],
+      26: ["Mira", "Ab hier f\xE4hrst du gegen die Wangan-Bande. Die fahren sauber und die fahren schnell. R\xFCste nach."],
+      45: ["Brandt", "Die Wangan geh\xF6rt uns seit Jahren. Letzte Chance umzudrehen."],
       46: ["Mira", "Brandt redet nicht mehr mit mir. Gut gemacht."],
-      65: ["Sirene", "Ich drifte im Schlossgarten, seit du F\xFChrerschein hast. Viel Gl\xFCck."],
+      65: ["Sirene", "Ich drifte in den Gassen von Kagurazaka, seit du F\xFChrerschein hast. Viel Gl\xFCck."],
       66: ["Rocco", "Jedes Viertel hat jetzt einen, der dich schlagen will. Nimm sie dir der Reihe nach vor."],
       85: ["Hektor", "Einer nach dem anderen fliegt raus. Du bist zuerst dran."],
       86: ["Mira", "Ferro hat nach dir gefragt. Das ist kein gutes Zeichen."],
-      104: ["Ferro", "Quer durch die Stadt. Kein R\xFCckspiel."],
+      104: ["Ferro", "Vom Hafen \xFCber die Regenbogenbr\xFCcke. Kein R\xFCckspiel."],
       105: ["Mira", "Ferro ist raus. Aber da f\xE4hrt noch jemand, den keiner kennt. Kein Name, nur eine Null auf der T\xFCr."],
-      111: ["Null", "Nordring. Sieben Runden w\xE4ren h\xF6flich. Wir fahren vier."],
+      111: ["Null", "Der Innere Ring. Einmal ganz herum, fast vierzehn Kilometer. Mehr Worte gibt es nicht."],
     },
     Zs = (() => {
       let s = Me(20031117),
         t = [],
-        e = {
-          circuit: Hn.filter((o) => o.type === "circuit").map((o) => o.id),
-          sprint: Hn.filter((o) => o.type === "sprint").map((o) => o.id),
-          drift: Hn.filter((o) => o.type === "drift").map((o) => o.id),
-          drag: Hn.filter((o) => o.type === "drag").map((o) => o.id),
-        },
         i = {
-          circuit: ["c1", "c4", "c2", "c3", "c8", "c5", "c7", "c6"],
-          sprint: ["s2", "s6", "s8", "s3", "s5", "s1", "s4", "s7"],
-          drift: ["d5", "d2", "d7", "d1", "d4", "d3", "d8", "d6"],
-          drag: ["g1", "g2", "g3", "g4", "g5", "g6"],
+          circuit: ["k1", "u10", "k2", "u3", "k3", "u1", "k4", "u2", "k5", "u4", "u7", "k6", "u9", "k7", "u8", "u5", "u12", "u11"],
+          knockout: ["k1", "k2", "k3", "k4", "k5", "k6", "k7", "u10"],
+          sprint: ["v4", "v9", "v1", "t5", "v8", "t3", "v2", "t2", "v7", "v6", "t6", "v3", "v5", "t4"],
+          drift: ["e7", "e1", "e8", "e6", "e14", "e11", "e3", "e2", "e4", "e10", "e12", "e13"],
+          drag: ["z9", "z10", "z11", "z8", "z7", "z5", "z4", "z6", "z3", "z2", "z1", "t8"],
         },
         n = {},
         r = {},
         a = (o, c) => {
-          let h = i[o],
-            u = lt(2 + Math.floor(c / 9), 2, h.length),
+          let h = i[o].filter((m) => Oi[m]),
+            u = lt(3 + Math.floor(c / 5), 3, h.length),
             f = h
               .slice(0, u)
               .map((m) => [(r[m] || 0) + s() * 1.4 + (m === n[o] ? 5 : 0), m])
@@ -23557,7 +22979,7 @@ void main() {
           return ((r[f] = (r[f] || 0) + 1), (n[o] = f), f);
         },
         l = (o, c, h, u = {}) => {
-          let f = c === "knockout" || c === "trial" ? (c === "trial" ? (s.ch(0.5) ? "circuit" : "sprint") : "circuit") : c,
+          let f = c === "knockout" || c === "trial" ? (c === "trial" ? (s.ch(0.5) ? "circuit" : "sprint") : "knockout") : c,
             m = u.track || a(f, o),
             p = Oi[m];
           return {
@@ -23571,15 +22993,19 @@ void main() {
                   ? 3
                   : c === "trial"
                     ? 1
-                    : p.id === "c6" || o < 20 || (o < 70 && s.ch(0.5))
-                      ? 2
-                      : 3
+                    : p.id[0] !== "k"
+                      ? o < 8
+                        ? 1
+                        : 2
+                      : o < 20 || s.ch(0.4)
+                        ? 2
+                        : 3
                 : p.type === "drift"
                   ? o < 40
                     ? 1
                     : 2
                   : 1),
-            opps: u.opps ?? (c === "trial" ? 0 : c === "drag" && o < 20 ? 1 : 3),
+            opps: u.opps ?? (c === "trial" ? 0 : c === "drag" && o < 20 ? 1 : c === "circuit" || c === "sprint" ? (o < 12 ? 3 : o < 45 ? 5 : 7) : 3),
           };
         };
       for (let o = 1; o <= 111; o++) {
@@ -23591,7 +23017,7 @@ void main() {
             ...l(o, h[1], c, {
               track: h[2],
               opps: h[1] === "knockout" ? 3 : 1,
-              laps: o === 111 ? 4 : h[1] === "circuit" ? 3 : h[1] === "drift" ? 2 : h[1] === "knockout" ? 3 : 1,
+              laps: o === 111 ? 1 : h[1] === "circuit" ? 3 : h[1] === "drift" ? 2 : h[1] === "knockout" ? 3 : 1,
             }),
             boss: h[0],
             rev: !1,
@@ -23622,7 +23048,7 @@ void main() {
                     : o === 6
                       ? "knockout"
                       : zg[(o * 5 + Math.floor(o / 12) * 3) % 12];
-          u = l(o, p, c, o === 1 ? { track: "c1", laps: 2 } : o === 3 ? { track: "g1", opps: 1 } : o === 5 ? { track: "d5", laps: 1 } : {});
+          u = l(o, p, c, o === 1 ? { track: "k1", laps: 2 } : o === 3 ? { track: "z9", opps: 1 } : o === 5 ? { track: "e7", laps: 1 } : {});
         }
         ((u.n = o),
           (u.p = c),
@@ -23631,7 +23057,7 @@ void main() {
           (u.traffic = u.mode === "drift" || u.mode === "drag" ? 0 : u.mode === "trial" ? 2 : Math.round(gt(1, 4, c))));
         let f = Me(o * 91),
           m = [];
-        for (u.boss && m.push(u.boss); m.length < 3; ) {
+        for (u.boss && m.push(u.boss); m.length < 7; ) {
           let p = _f[f.i(4, _f.length - 1)];
           m.includes(p) || m.push(p);
         }
@@ -23719,7 +23145,7 @@ void main() {
       ((l > 0 && e.ch(0.75)) || a) && (r.vinyl = [{ i: e.i(0, 23), c: e.pick(Gn) }]),
       l > 1 && e.ch(0.5) && r.vinyl.push({ i: e.i(0, 23), c: e.pick(Gn) }),
       (r.paint.rim = { c: e.pick(["#b9c1c6", "#1a1e23", "#ffa21a", "#d9dee2", e.pick(Gn)]), f: 1 }),
-      l > 0 && ((r.decals = { doorL: e.i(0, 15), doorR: e.i(0, 15) }), (r.low = l)),
+      l > 0 && ((r.decals = { doorL: e.i(0, 27), doorR: e.i(0, 27) }), e.ch(0.55) && (r.decals.band = e.i(0, 27)), e.ch(0.35) && (r.decals.hood = e.i(0, 27)), e.ch(0.4) && (r.decals.wind = e.i(0, 27)), (r.low = l)),
       s === "Null" &&
         ((r.paint.body = { c: "#0a0b0d", f: 1 }),
         (r.neon = 9),
@@ -23756,203 +23182,6 @@ void main() {
   }
   var nl = {
       ...TOKIO_THEMEN,
-      city: {
-        edges: ["jersey", "fence", "glass", "low", "rail2", "plastic"],
-        wires: 1,
-        fog: "#141d28",
-        fd: 0.0042,
-        lamp: "#ffb469",
-        amb: "#1b2632",
-        sky: [28, 70],
-        acc: "#36c5ff",
-        acc2: "#ff3f7a",
-        wall: "#4a5258",
-        wall2: "#5a646a",
-        walk: "#3a4046",
-        edge: "jersey",
-        bw: [14, 28],
-        bh: [17, 44],
-        mix: ["bld"],
-        styles: [0, 0, 1, 4, 1],
-        tints: ["#4a5560", "#5b5a5a", "#3b4650", "#6a6258"],
-        sign: 1.4,
-        cross: 1,
-        bridge: 1,
-        neonEdge: 0.22,
-      },
-      port: {
-        edges: ["jersey", "rail", "plastic", "rail2", "jersey"],
-        fog: "#231c16",
-        fd: 0.0046,
-        lamp: "#ff9a3c",
-        amb: "#30271f",
-        sky: [14, 34],
-        acc: "#ffb02e",
-        acc2: "#e8eef0",
-        wall: "#5a5248",
-        wall2: "#c8961e",
-        walk: "#37342f",
-        edge: "jersey",
-        stripe: 1,
-        both: 1,
-        bw: [18, 30],
-        bh: [9, 16],
-        mix: ["cont", "cont", "cont", "hall", "hall"],
-        styles: [2, 5, 1],
-        tints: ["#5a4a3c", "#4a4640", "#5e5148"],
-        sign: 0.4,
-        cross: 0,
-        bridge: 0,
-      },
-      lantern: {
-        edges: ["low", "fence", "low", "rail2", "low"],
-        lampT: "alt",
-        wires: 1,
-        fog: "#2a1418",
-        fd: 0.0056,
-        lamp: "#ff8a4a",
-        amb: "#2c1a1c",
-        sky: [18, 40],
-        acc: "#ff4a3a",
-        acc2: "#ffc24a",
-        wall: "#4c3a34",
-        wall2: "#5c332c",
-        walk: "#40352f",
-        edge: "low",
-        stripe: 1,
-        bw: [8, 15],
-        bh: [9, 20],
-        mix: ["bld"],
-        styles: [3, 3, 1],
-        tints: ["#5a3a30", "#6a4a3a", "#4a3a3c", "#70563c"],
-        sign: 2.4,
-        cross: 1,
-        bridge: 0,
-        strings: ["#ff4a2a", "#ff6a2e", "#ffb23a", "#ff3a5a"],
-        neonEdge: 0.2,
-      },
-      stadium: {
-        edges: ["glass", "fence", "jersey", "plastic", "glass"],
-        fog: "#152030",
-        fd: 0.0038,
-        lamp: "#dce9ff",
-        amb: "#1d2836",
-        sky: [20, 48],
-        acc: "#5ab4ff",
-        acc2: "#ffffff",
-        wall: "#59646e",
-        wall2: "#2f6fb0",
-        walk: "#3a424a",
-        edge: "jersey",
-        stripe: 1,
-        bw: [18, 32],
-        bh: [12, 26],
-        mix: ["tree", "tree", "tree", "bld", "tree"],
-        styles: [0, 1, 4],
-        tints: ["#4c5a68", "#5a626a"],
-        sign: 0.9,
-        cross: 1,
-        bridge: 1,
-        both: 0,
-      },
-      terminal: {
-        edges: ["jersey", "glass", "fence", "rail2", "low"],
-        wires: 1,
-        fog: "#12211f",
-        fd: 0.0048,
-        lamp: "#b8ffe0",
-        amb: "#18282a",
-        sky: [22, 52],
-        acc: "#3cf0b4",
-        acc2: "#ffc23a",
-        wall: "#4a5a58",
-        wall2: "#5a6a66",
-        walk: "#36403f",
-        edge: "jersey",
-        bw: [16, 30],
-        bh: [12, 30],
-        mix: ["bld", "bld", "hall"],
-        styles: [2, 0, 1, 4],
-        tints: ["#44524e", "#5a5648", "#3c4a4a"],
-        sign: 1.1,
-        cross: 1,
-        bridge: 3,
-        train: 1,
-        neonEdge: 0.12,
-      },
-      ring: {
-        edges: ["rail", "jersey", "rail", "plastic", "rail"],
-        fog: "#171c2a",
-        fd: 0.0032,
-        lamp: "#ffbe78",
-        amb: "#1c2230",
-        sky: [26, 80],
-        acc: "#ffb43c",
-        acc2: "#ff3a30",
-        wall: "#7a848c",
-        wall2: "#4a5258",
-        walk: "#22282c",
-        edge: "rail",
-        bw: [20, 32],
-        bh: [16, 40],
-        mix: ["noise", "noise", "noise", "noise", "noise", "noise", "tree", "bld"],
-        styles: [0, 1, 4],
-        tints: ["#48525c", "#565a60"],
-        sign: 0.8,
-        cross: 0,
-        bridge: 2,
-        gantry: 1,
-        both: 1,
-      },
-      industry: {
-        edges: ["jersey", "rail", "plastic", "rail", "fence"],
-        wires: 1,
-        fog: "#241a12",
-        fd: 0.0052,
-        lamp: "#ff8c36",
-        amb: "#33291f",
-        sky: [12, 28],
-        acc: "#ff7a2a",
-        acc2: "#ffd23a",
-        wall: "#54483e",
-        wall2: "#8a5a1a",
-        walk: "#35302b",
-        edge: "jersey",
-        stripe: 1,
-        both: 1,
-        bw: [18, 30],
-        bh: [9, 18],
-        mix: ["hall", "tank", "hall", "bld", "tank"],
-        styles: [2, 2, 1],
-        tints: ["#5a3426", "#4e4038", "#663e2c"],
-        sign: 0.4,
-        cross: 0,
-        bridge: 2,
-      },
-      park: {
-        edges: ["low", "rail2", "low", "fence", "low"],
-        lampT: "alt",
-        fog: "#141c24",
-        fd: 0.0044,
-        lamp: "#ffd296",
-        amb: "#1a242a",
-        sky: [14, 26],
-        acc: "#ffd070",
-        acc2: "#8fd0ff",
-        wall: "#5c574c",
-        wall2: "#4a463e",
-        walk: "#3a3d36",
-        edge: "low",
-        bw: [14, 22],
-        bh: [8, 14],
-        mix: ["tree", "villa", "tree", "tree", "villa"],
-        styles: [3, 1],
-        tints: ["#7a705e", "#8a7a64", "#6a6660"],
-        sign: 0,
-        cross: 1,
-        bridge: 0,
-        fairy: 1,
-      },
     },
     Kc = (s) => {
       let t = parseInt(s.slice(1), 16);
@@ -24051,7 +23280,7 @@ vec3 lit(vec3 wp,vec3 n,float s,float gy){vec3 l=uAmb*(1.15+.55*n.y);if(s>=0.){f
         bn +
           `varying vec3 vP,vN;varying vec2 vS;flat varying vec4 vB;varying vec2 vU;flat varying vec3 vT;
 vec3 pal(float h){return h<.34?vec3(1.,.80,.50):h<.58?vec3(1.,.90,.70):h<.76?vec3(.72,.88,1.):h<.88?vec3(1.,.66,.34):h<.95?vec3(.55,.80,1.):vec3(1.,.50,.62);}
-void main(){vec3 n=normalize(vN);float sd=floor(vB.x+.5);int st=int(vB.y+.5);bool vil=st==6;if(vil)st=3;vec2 cs=st==0?vec2(1.7,3.4):st==1?vec2(3.1,3.3):st==2?vec2(4.6,4.4):st==3?vec2(2.5,3.1):st==4?vec2(2.3,3.4):vec2(7.,4.2);
+void main(){vec3 n=normalize(vN);float sd=floor(vB.x+.5);int st=int(vB.y+.5);int ov=st;bool vil=st==6;if(vil)st=3;if(ov==7)st=4;if(ov==8)st=0;vec2 cs=st==0?vec2(1.7,3.4):st==1?vec2(3.1,3.3):st==2?vec2(4.6,4.4):st==3?vec2(2.5,3.1):st==4?vec2(2.3,3.4):vec2(7.,4.2);
  float cnt=max(1.,floor(vB.z/cs.x));cs.x=vB.z/cnt;vec2 q=vU/cs;q.y-=4.2/cs.y;vec2 id=floor(q),f=fract(q);vec2 fw=fwidth(q);float lod=clamp(max(fw.x,fw.y)*1.6-.35,0.,1.);
  vec3 L=lit(vP,n,vS.x,vS.y);vec3 tg=vec3(-n.z,0.,n.x);vec3 vd=normalize(vP-cameraPosition);vec3 vt=vec3(dot(vd,tg),vd.y,-dot(vd,n));vec3 wall=vT*(.55+.25*h1(sd));float nz=h2(floor(vU*vec2(3.,5.)));
  float ratio=st==0?.42:st==1?.36:st==2?.20:st==3?.46:st==4?.30:.10;ratio*=.55+.9*h1(sd+3.);
@@ -24077,6 +23306,8 @@ void main(){vec3 n=normalize(vN);float sd=floor(vB.x+.5);int st=int(vB.y+.5);boo
  float up=vil?step(.9,vU.y):step(4.2,vU.y);
  c=mix(c,mix(win,avg,lod),mix(w,cov,lod)*up*step(vU.y,vB.w-.9));
  if(st==0||st==4)c+=vec3(.03,.045,.06)*up*(1.-w)*.3;
+ if(ov==7)c+=mix(vec3(.45,.75,1.),vec3(1.,.8,.55),step(.5,h1(sd)))*step(.972,fract(vU.x/4.6))*.38*step(4.2,vU.y)*(1.-lod);
+ if(ov==8)c+=mix(vec3(1.,.35,.62),vec3(.35,.8,1.),step(.45,h1(sd+7.)))*step(.95,fract((vU.y-4.2)/6.8))*.6*step(4.2,vU.y);
  if(up<.5&&vU.y>0.&&vB.w>5.5&&st!=5&&!vil){ // Erdgeschoss
   float bays=max(1.,floor(vB.z/5.2)),bw=vB.z/bays,bx=vU.x/bw,bi=floor(bx),bf=fract(bx),bh=h2(vec2(bi,sd)),y=vU.y;float fx=smoothstep(.05,.07,bf)*smoothstep(.05,.07,1.-bf);
   vec3 k=pal(h1(bh*17.+sd*.3));float open=step(.42,bh);
@@ -24093,7 +23324,7 @@ void main(){vec3 n=normalize(vN);float sd=floor(vB.x+.5);int st=int(vB.y+.5);boo
       c = a(
         "attribute vec4 aC;attribute vec2 aO;varying vec2 vU;varying vec4 vC;varying vec3 vP;void main(){vU=uv;vC=aC;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}",
         bn +
-          "uniform sampler2D uTx;varying vec2 vU;varying vec4 vC;varying vec3 vP;void main(){vec3 t=texture2D(uTx,vU).rgb;float fl=vC.a>.88?.55+.45*step(.18,fract(sin(floor(uT*11.)+vC.a*90.)*437.5)):1.;gl_FragColor=vec4(fogc(t*vC.rgb*fl,vP),1.);}",
+          "uniform sampler2D uTx;varying vec2 vU;varying vec4 vC;varying vec3 vP;void main(){vec2 w=vU;float an=0.;if(vC.a<-.5){an=1.;float q=uT*.16+vC.r*0.;float n=floor(q);float cx=floor(w.x*4.),cy=floor((w.y)*2048./192.);float k=mod(cx+(1.-cy)*4.+n,8.);w.x=fract(w.x*4.)/4.+mod(k,4.)/4.;w.y=(fract(w.y*2048./192.)+1.-floor(k/4.))*192./2048.;float ue=smoothstep(.0,.06,fract(q));w.x+=0.;an=ue;}vec3 t=texture2D(uTx,w).rgb;if(vC.a<-.5){vec2 px=abs(fract(vU*vec2(2048.,2048.)*.5)-.5);t*=(.35+.65*an)*(.86+.14*sin(vU.y*900.-uT*9.));}float fl=vC.a>.88?.55+.45*step(.18,fract(sin(floor(uT*11.)+vC.a*90.)*437.5)):1.;gl_FragColor=vec4(fogc(t*vC.rgb*fl,vP),1.);}",
         { uTx: { value: e.tex } },
         { side: Ie, polygonOffset: !0, polygonOffsetFactor: -1, polygonOffsetUnits: -1 },
       ),
@@ -24424,6 +23655,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           e.fillText(v, x + 512, _ + 66),
           r.push([0.7, 0.75, 0.8]));
       }));
+    leinwaende(e, n, r, a);
     let p = new di(t);
     return (
       (p.colorSpace = Fe),
@@ -24872,31 +24104,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       [0.3, 0.19, 0.13],
     ],
     qr = ["#8a2a2c", "#2c4a7a", "#c8c4b8", "#2a2e34", "#6a7a3a", "#b8862c", "#4a3a6a", "#c85a2c", "#1f6a6a", "#d8dcdc"];
-  function Qc(s, t, e, i, n, r, a) {
-    let l = Ft(r.pick(qr)).map((v) => v * 0.8),
-      o = Ft(r.pick(["#1c2430", "#2a2a2c", "#3a3428", "#404a58"])).map((v) => v * 0.8),
-      c = r.pick(Vg),
-      h = r.r(0.93, 1.07),
-      u = Math.sin(n),
-      f = Math.cos(n),
-      m = (v, d, g) => [t + f * v + u * g, e + d * h, i - u * v + f * g];
-    for (let v of [-0.1, 0.1]) {
-      let d = m(v, 0, 0);
-      s.box(d[0], d[1], d[2], 0.075, 0.8 * h, 0.09, n, o);
-    }
-    let p = m(0, 0.78, 0);
-    (s.box(p[0], p[1], p[2], 0.2, 0.62 * h, 0.12, n, l),
-      (p = m(0, 1.42, 0)),
-      s.box(p[0], p[1], p[2], 0.09, 0.25 * h, 0.1, n, c),
-      (p = m(0, 1.6, -0.01)),
-      s.box(p[0], p[1], p[2], 0.1, 0.1 * h, 0.11, n, r.ch(0.3) ? l : Ft(r.pick(["#1c1410", "#4a3420", "#8a6a3a", "#101010"]))));
-    for (let v of [-1, 1])
-      if (a && r.ch(0.6)) {
-        let d = m(v * 0.24, 1.32, 0),
-          g = m(v * r.r(0.2, 0.42), 1.95, 0.1);
-        s.beam(d, g, 0.05, r.ch(0.5) ? c : l);
-      } else ((p = m(v * 0.25, 0.82, 0)), s.box(p[0], p[1], p[2], 0.055, 0.55 * h, 0.07, n, l));
-  }
+  /*#include stadt.js*/
+  var Qc = mensch;
   function Qs(s, t, e, i, n, r) {
     let a = s.tr,
       l = s.r;
@@ -25021,6 +24230,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       }
   }
   var Gg = {
+      ...TOKIO_DINGE,
       bank: ({ B: s }) => {
         (s(0, 0.42, 0, 0.85, 0.05, 0.22, an), s(0, 0.62, 0.2, 0.85, 0.22, 0.03, an));
         for (let t of [-0.7, 0.7]) s(t, 0, 0.05, 0.04, 0.42, 0.2, We);
@@ -25219,38 +24429,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       },
     },
     Wg = {
-      shuto: ["automat", "schild", "kasten", "automat", "rad", "poller", "kübel", "automat"],
-      bucht: ["kasten", "schild", "automat", "baum", "poller", "schild"],
-      neon: ["automat", "automat", "rad", "schild", "stand", "roller", "eimer", "halte", "automat", "poller", "zelle", "dampf"],
-      gasse: ["automat", "rad", "k\xFCbel", "stand", "roller", "eimer", "bank", "automat", "kasten", "dampf", "rad"],
-      palast: ["baum", "bank", "schild", "baum", "automat", "k\xFCbel", "poller", "baum", "hydrant"],
-      city: [
-        "bank",
-        "eimer",
-        "hydrant",
-        "zelle",
-        "halte",
-        "kiosk",
-        "k\xFCbel",
-        "roller",
-        "caf\xE9",
-        "schild",
-        "kasten",
-        "automat",
-        "dampf",
-        "poller",
-        "rad",
-        "baum",
-        "container",
-        "dampf",
-      ],
-      port: ["paletten", "f\xE4sser", "trommel", "rohre", "container", "kasten", "schild", "eimer", "paletten", "f\xE4sser"],
-      lantern: ["stand", "stand", "automat", "caf\xE9", "roller", "rad", "eimer", "k\xFCbel", "schild", "dampf", "stand", "kiosk", "baum"],
-      stadium: ["fahne", "fahne", "bank", "kiosk", "eimer", "baum", "k\xFCbel", "halte", "poller", "baum"],
-      terminal: ["halte", "bank", "automat", "rad", "zelle", "kasten", "eimer", "k\xFCbel", "schild", "dampf", "roller", "poller"],
-      ring: ["kasten", "schild", "rohre", "baum", "container", "kasten"],
-      industry: ["f\xE4sser", "paletten", "rohre", "trommel", "container", "kasten", "dampf", "schild", "f\xE4sser"],
-      park: ["bank", "baum", "k\xFCbel", "brunnen", "statue", "eimer", "baum", "hydrant", "baum", "rad"],
+      shuto: ["automaten", "fahrraeder", "imbiss", "litfass", "automat", "schild", "kasten", "automat", "rad", "poller", "kübel", "automat"],
+      bucht: ["kirsche", "automaten", "litfass", "kasten", "schild", "automat", "baum", "poller", "schild"],
+      neon: ["automaten", "imbiss", "fahrraeder", "litfass", "ubahn", "fahrraeder", "kirsche", "figur", "automaten", "automat", "automat", "rad", "schild", "stand", "roller", "eimer", "halte", "automat", "poller", "zelle", "dampf"],
+      gasse: ["imbiss", "fahrraeder", "automaten", "kirsche", "imbiss", "fahrraeder", "figur", "automat", "rad", "k\xFCbel", "stand", "roller", "eimer", "bank", "automat", "kasten", "dampf", "rad"],
+      palast: ["kirsche", "kirsche", "fahrraeder", "litfass", "ubahn", "figur", "kirsche", "baum", "bank", "schild", "baum", "automat", "k\xFCbel", "poller", "baum", "hydrant"],
     };
   function Nf(s) {
     let t = s.tr,
@@ -25269,7 +24452,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let o = i[a % i.length],
           c = t.at(r, {}),
           h = n < 0 ? c.wL : c.wR,
-          u = ["halte", "kiosk", "stand", "caf\xE9", "container", "brunnen", "statue", "baum"].includes(o),
+          u = ["halte", "kiosk", "stand", "caf\xE9", "container", "brunnen", "statue", "baum", "imbiss", "automaten", "fahrraeder", "kirsche", "figur", "litfass", "ubahn"].includes(o),
           f = h + (u ? 3.2 : e.pick([1.35, 1.5, 4.3])),
           m = s.yy(r) + 0.14,
           p = s.on(s.C(r), m),
@@ -25287,7 +24470,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             return [c.x + c.nx * w + x * S, c.z + c.nz * w + _ * S];
           },
           y = {
-            W: s,
+            W: ((s._k = { s: v, g: d }), s),
             r: e,
             B: (S, b, w, A, T, L, z, B = 0) => {
               let H = M(S, w);
@@ -25376,7 +24559,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       let m = 0.5;
       o === "funkturm" && funkturm(s, gt(t.x[f], c, m), gt(t.z[f], h, m));
     }
-    if (t.theme === "city")
+    if (t.theme === "neon" && t.def.type !== "drag")
       for (let o = 0; o < l; o++) {
         let c = a(14, 20, 90);
         if (!c) continue;
@@ -25395,7 +24578,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         for (let p of [89, 140]) f.bill(c.x, p, c.z, p > 100 ? 6 : 20, p > 100 ? [1, 0.12, 0.08] : [0.35, 0.3, 0.2], p > 100 ? 0.5 : 0);
         s.off(h);
       }
-    if (t.theme === "port" || t.theme === "stadium" || (t.theme === "bucht" && t.def.type !== "drag")) {
+    if ((t.theme === "bucht" && t.def.type !== "drag")) {
       let o = a(26, 12, 70);
       if (o) {
         let h = o.y + 27,
@@ -25463,77 +24646,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           }));
       }
     }
-    if (t.theme === "port") {
-      for (let c of s.water) {
-        let h = (c[0] + c[1]) / 2,
-          u = c[2],
-          f = t.at(h, {});
-        if (c[1] - c[0] < 150) continue;
-        let m = u * (f.w + 48),
-          p = f.x + f.nx * m,
-          v = f.z + f.nz * m,
-          d = s.on(s.C(h), c[3]),
-          g = d.s,
-          x = f.h,
-          _ = Math.min(58, (c[1] - c[0]) * 0.32),
-          M = Math.sin(x),
-          y = Math.cos(x),
-          S = (w, A, T, L, z, B, H, $ = 0) => g.box(p + M * w + f.nx * T, A, v + y * w + f.nz * T, B, z, L, x, H, $);
-        if (s.near(p, v) < 20 || s.near(p + M * _, v + y * _) < 14 || s.near(p - M * _, v - y * _) < 14) continue;
-        (S(0, -1, 0, _, 8, 8.5, [0.12, 0.16, 0.24], 0.03),
-          S(0, -1, 0, _ + 0.1, 2.6, 8.6, [0.4, 0.08, 0.06], 0.05),
-          S(_ + 3, 1, 0, 4, 7.5, 5.5, [0.12, 0.16, 0.24], 0.03),
-          S(0, 7, 0, _, 0.5, 8.8, [0.3, 0.31, 0.32]),
-          S(-_ * 0.82, 7, 0, 5, 15, 8, [0.6, 0.6, 0.57], 0.06));
-        for (let w = 0; w < 4; w++) S(-_ * 0.82, 10 + w * 2.8, 0, 5.1, 1.1, 8.1, [1, 0.88, 0.6], 0.8);
-        (S(-_ * 0.82, 22, 0, 5.5, 1.2, 9.5, [0.5, 0.5, 0.48], 0.05), S(-_ * 0.93, 22, 0, 2, 7, 2.2, [0.5, 0.1, 0.08], 0.1));
-        let b = ["#a03020", "#1f5a8c", "#2f7450", "#9a761c", "#8a4216", "#7a848a"];
-        for (let w = -_ * 0.62; w < _ * 0.86; w += 6.4)
-          for (let A = -2; A <= 2; A++) {
-            let T = e.i(1, 4);
-            for (let L = 0; L < T; L++)
-              S(
-                w,
-                7.4 + L * 2.6,
-                A * 3.3,
-                2.95,
-                2.5,
-                1.5,
-                Ft(e.pick(b)).map((z) => z * 0.7),
-                0.05,
-              );
-          }
-        for (let w = -_ * 0.6; w < _; w += 14) d.g.bill(p + M * w, 14, v + y * w, 5, [0.8, 0.7, 0.5]);
-        (d.g.bill(p - M * _ * 0.82, 26, v - y * _ * 0.82, 3, [1, 0.1, 0.06], 0.5), s.off(d));
-      }
-      let o = a(5, 10, 40);
-      if (o) {
-        let c = s.on(s.C(o.s), o.y),
-          h = c.s;
-        for (let u = 0; u < 6; u++)
-          h.cyl(o.x, u * 4 - 4, o.z, 3.1 - u * 0.24, 4, 12, u & 1 ? [0.55, 0.54, 0.52] : [0.52, 0.09, 0.07], 0.1, -1, 3.1 - (u + 1) * 0.24);
-        (h.cyl(o.x, 20, o.z, 2.4, 0.4, 12, [0.2, 0.2, 0.2]),
-          h.cyl(o.x, 20.4, o.z, 1.2, 2, 10, [1, 0.92, 0.7], 1.6),
-          h.cyl(o.x, 22.4, o.z, 1.7, 1.6, 10, [0.5, 0.09, 0.07], 0.1, -1, 0.05),
-          c.g.bill(o.x, 21.4, o.z, 9, [1, 0.9, 0.6]),
-          s.off(c),
-          s.dyn.push({
-            k: "licht",
-            x: o.x,
-            y: o.y + 21.4,
-            z: o.z,
-            h: 0,
-            make(u, f) {
-              for (let m of [1, -1])
-                for (let p = 0; p < 9; p++) f.bill(0, 0, m * (3 + p * 5.5), 2.6 + p * 1, [0.3 - p * 0.03, 0.27 - p * 0.027, 0.18 - p * 0.018]);
-            },
-            tick(u, f) {
-              u.rotation.y = f * 0.8;
-            },
-          }));
-      }
-    }
-    if (t.theme === "lantern") {
+    if (t.theme === "gasse") {
       for (let c = 0; c < 4; c++) {
         let h = ((c + 0.35) * t.L) / 4;
         if (
@@ -25625,253 +24738,6 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           }
         }
         (h.cyl(o.x, 31, o.z, 0.35, 7, 6, [0.8, 0.6, 0.2], 0.5, -1, 0.05), s.off(c));
-      }
-    }
-    if (t.theme === "terminal") {
-      let o = a(9, 8, 50);
-      if (o) {
-        let c = s.on(s.C(o.s), o.y),
-          h = c.s;
-        h.box(o.x, -6, o.z, 5, 48, 5, o.h, [0.3, 0.26, 0.22], 0.03);
-        for (let u = 0; u < 8; u++)
-          for (let f of [-1, 1])
-            (h.box(
-              o.x + Math.cos(o.h) * f * 5.02,
-              4 + u * 4.2,
-              o.z - Math.sin(o.h) * f * 5.02,
-              0.06,
-              2.4,
-              1,
-              o.h,
-              [1, 0.86, 0.56],
-              u % 3 ? 0.7 : 0.1,
-            ),
-              h.box(
-                o.x + Math.sin(o.h) * f * 5.02,
-                4 + u * 4.2,
-                o.z + Math.cos(o.h) * f * 5.02,
-                1,
-                2.4,
-                0.06,
-                o.h,
-                [1, 0.86, 0.56],
-                u % 3 ? 0.7 : 0.1,
-              ));
-        h.box(o.x, 42, o.z, 6, 8, 6, o.h, [0.34, 0.3, 0.25], 0.03);
-        for (let u = 0; u < 4; u++) {
-          let f = o.h + (u * Math.PI) / 2,
-            m = o.x + Math.sin(f) * 6.1,
-            p = o.z + Math.cos(f) * 6.1;
-          for (let v = 0; v < 16; v++) {
-            let d = (v / 16) * 6.283,
-              g = ((v + 1) / 16) * 6.283,
-              x = (_, M) => [m + Math.cos(f) * Math.cos(_) * M, o.y + 46 + Math.sin(_) * M, p - Math.sin(f) * Math.cos(_) * M];
-            (h.quad(x(d, 0), x(d, 3.2), x(g, 3.2), x(g, 0), [1, 0.96, 0.8], 1.15, -1, -1, [Math.sin(f), 0, Math.cos(f)]),
-              h.quad(x(g, 0), x(g, 3.2), x(d, 3.2), x(d, 0), [1, 0.96, 0.8], 1.15, -1));
-          }
-          for (let [v, d] of [
-            [1.1, 2.7],
-            [2.6, 1.9],
-          ])
-            h.beam(
-              [m + Math.sin(f) * 0.15, o.y + 46, p + Math.cos(f) * 0.15],
-              [
-                m + Math.sin(f) * 0.15 + Math.cos(f) * Math.cos(v) * d,
-                o.y + 46 + Math.sin(v) * d,
-                p + Math.cos(f) * 0.15 - Math.sin(f) * Math.cos(v) * d,
-              ],
-              0.14,
-              [0.02, 0.02, 0.02],
-            );
-          c.g.bill(m + Math.sin(f), 46, p + Math.cos(f), 8, [0.45, 0.42, 0.32]);
-        }
-        (h.cyl(o.x, 50, o.z, 7.4, 12, 4, [0.1, 0.2, 0.17], 0.06, -1, 0.1), c.g.bill(o.x, 62.5, o.z, 2.4, [1, 0.12, 0.08], 0.5), s.off(c));
-      }
-    }
-    if (t.theme === "industry") {
-      for (let c = 0; c < l + 1; c++) {
-        let h = a(19, 10, 90);
-        if (!h) break;
-        let u = s.on(s.C(h.s), h.y),
-          f = u.s,
-          m = 16,
-          p = 46,
-          v = 20,
-          d = [
-            [0, 1],
-            [0.2, 0.86],
-            [0.45, 0.7],
-            [0.7, 0.62],
-            [0.85, 0.63],
-            [1, 0.67],
-          ];
-        for (let g = 0; g < d.length - 1; g++)
-          f.cyl(
-            h.x,
-            -5 + d[g][0] * p,
-            h.z,
-            m * d[g][1],
-            (d[g + 1][0] - d[g][0]) * p,
-            v,
-            g === 4 ? [0.4, 0.1, 0.08] : [0.27, 0.27, 0.26].map((x) => x * (1 - g * 0.05)),
-            0.03,
-            -1,
-            m * d[g + 1][1],
-          );
-        for (let g = 0; g < 8; g++) {
-          let x = g * 0.785;
-          (u.g.bill(h.x + Math.sin(x) * m * 0.66, p - 5, h.z + Math.cos(x) * m * 0.66, 2, [1, 0.12, 0.07], 0.5),
-            f.box(h.x + Math.sin(x) * (m + 1.5), -1, h.z + Math.cos(x) * (m + 1.5), 0.4, 1.4, 0.4, x, [1, 0.7, 0.35], 1.2),
-            u.g.bill(h.x + Math.sin(x) * (m + 0.5), 2, h.z + Math.cos(x) * (m + 0.5), 9, [0.4, 0.24, 0.1]));
-        }
-        ((s.steamBig = s.steamBig || []), s.steamBig.push([h.x, h.y + p - 6, h.z, m * 0.5]), s.off(u));
-      }
-      let o = a(4, 8, 60);
-      if (o) {
-        let c = s.on(s.C(o.s), o.y),
-          h = c.s;
-        h.cyl(o.x, -5, o.z, 0.7, 48, 8, [0.3, 0.3, 0.3], 0, -1, 0.45);
-        for (let u = 0; u < 7; u++) {
-          let f = o.y + u * 6;
-          (h.beam([o.x - 3 + u * 0.4, f - 5, o.z], [o.x + 3 - u * 0.4, f + 1, o.z], 0.1, [0.35, 0.2, 0.1]),
-            h.beam([o.x + 3 - u * 0.4, f - 5, o.z], [o.x - 3 + u * 0.4, f + 1, o.z], 0.1, [0.35, 0.2, 0.1]));
-        }
-        ((s.flare = [o.x, o.y + 43, o.z]), c.g.bill(o.x, 45, o.z, 16, [0.9, 0.42, 0.12]), s.off(c));
-      }
-    }
-    if (t.theme === "park")
-      for (let o = 0; o < l; o++) {
-        let c = a(17, 10, 70);
-        if (!c) break;
-        let h = s.on(s.C(c.s), c.y),
-          u = h.s,
-          f = [0.44, 0.41, 0.35],
-          m = c.h,
-          p = Math.sin(m),
-          v = Math.cos(m),
-          d = (M, y) => [c.x + p * M + v * y, c.z + v * M - p * y];
-        u.box(c.x, -6, c.z, 9, 20, 13, m, f, 0.05);
-        for (let [M, y] of [
-          [-13, -9],
-          [13, -9],
-          [13, 9],
-          [-13, 9],
-        ]) {
-          let S = d(M, y);
-          (u.cyl(S[0], -6, S[1], 3.2, 26, 12, f, 0.05),
-            u.cyl(S[0], 20, S[1], 4, 9, 12, [0.16, 0.24, 0.26], 0.05, -1, 0.1),
-            u.cyl(S[0], 12, S[1], 3.24, 1.8, 12, [1, 0.82, 0.5], 0.7),
-            h.g.bill(S[0], 1, S[1], 12, [0.42, 0.32, 0.18]));
-        }
-        for (let M = -11; M <= 11; M += 3.6)
-          for (let y of [-9.05, 9.05])
-            for (let S of [2, 8]) {
-              let b = d(M, y);
-              u.box(b[0], S, b[1], 0.08, 3.4, 0.8, m, [1, 0.84, 0.52], e.ch(0.7) ? 0.8 : 0.1);
-            }
-        let g = [d(-14, -10), d(14, -10), d(14, 10), d(-14, 10)],
-          x = c.y + 14,
-          _ = [d(-9, 0), d(9, 0)];
-        (u.quad([g[0][0], x, g[0][1]], [g[1][0], x, g[1][1]], [_[1][0], x + 8, _[1][1]], [_[0][0], x + 8, _[0][1]], [0.15, 0.22, 0.24], 0.04, -1),
-          u.quad([g[1][0], x, g[1][1]], [g[0][0], x, g[0][1]], [_[0][0], x + 8, _[0][1]], [_[1][0], x + 8, _[1][1]], [0.15, 0.22, 0.24], 0.04, -1),
-          u.quad([g[2][0], x, g[2][1]], [g[3][0], x, g[3][1]], [_[0][0], x + 8, _[0][1]], [_[1][0], x + 8, _[1][1]], [0.15, 0.22, 0.24], 0.04, -1),
-          u.quad([g[3][0], x, g[3][1]], [g[2][0], x, g[2][1]], [_[1][0], x + 8, _[1][1]], [_[0][0], x + 8, _[0][1]], [0.15, 0.22, 0.24], 0.04, -1),
-          u.box(c.x, 18, c.z, 3, 18, 3, m, f, 0.05),
-          u.cyl(c.x, 36, c.z, 4.2, 11, 4, [0.16, 0.24, 0.26], 0.05, -1, 0.1),
-          s.off(h));
-      }
-    if (t.theme === "ring")
-      for (let o = 0; o < l; o++) {
-        let c = a(8, 14, 80);
-        if (!c) break;
-        let h = s.on(s.C(c.s), c.y),
-          u = h.s,
-          f = 74;
-        for (let [m, p] of [
-          [-5, -5],
-          [5, -5],
-          [5, 5],
-          [-5, 5],
-        ])
-          u.beam([c.x + m, c.y - 5, c.z + p], [c.x + m * 0.12, c.y + f, c.z + p * 0.12], 0.28, [0.5, 0.12, 0.09], 0.08);
-        for (let m = 0; m < 10; m++) {
-          let p = 1 - (m / 10) * 0.88,
-            v = 1 - ((m + 1) / 10) * 0.88,
-            d = c.y + (m * f) / 10;
-          for (let [g, x, _, M] of [
-            [-5, -5, 5, -5],
-            [5, -5, 5, 5],
-            [5, 5, -5, 5],
-            [-5, 5, -5, -5],
-          ])
-            (u.beam([c.x + g * p, d, c.z + x * p], [c.x + _ * v, d + f / 10, c.z + M * v], 0.1, m & 1 ? [0.55, 0.54, 0.52] : [0.5, 0.12, 0.09], 0.08),
-              u.beam(
-                [c.x + _ * p, d, c.z + M * p],
-                [c.x + g * v, d + f / 10, c.z + x * v],
-                0.1,
-                m & 1 ? [0.55, 0.54, 0.52] : [0.5, 0.12, 0.09],
-                0.08,
-              ));
-        }
-        u.cyl(c.x, f, c.z, 0.3, 16, 6, [0.6, 0.6, 0.6], 0.1, -1, 0.08);
-        for (let m of [24, 48, f, f + 16]) h.g.bill(c.x, m, c.z, 3.4, [1, 0.12, 0.07], 0.5);
-        for (let m of [40, 52]) u.cyl(c.x + 2.2, m, c.z, 1.5, 0.5, 10, [0.6, 0.6, 0.58], 0.1);
-        s.off(h);
-      }
-    if (t.theme === "stadium") {
-      let o = 0,
-        c = s.cx,
-        h = s.cz;
-      for (let u = 0; u < 90; u++) {
-        let f = e.r(-260, 260),
-          m = e.r(-260, 260),
-          p = s.near2(s.cx + f, s.cz + m);
-        p > o && ((o = p), (c = s.cx + f), (h = s.cz + m));
-      }
-      if (o > 70) {
-        let u = Math.min(92, o - 24),
-          f = s.C(0),
-          m = s.ty(c, h),
-          p = f.s,
-          v = 36;
-        (s.on(f, 0), (p.by = -99));
-        for (let d = 0; d < v; d++) {
-          let g = (d / v) * 6.2832,
-            x = ((d + 1) / v) * 6.2832,
-            _ = (M, y, S) => [c + Math.sin(M) * y, m + S, h + Math.cos(M) * y * 0.8];
-          for (let M = 0; M < 4; M++)
-            (p.quad(
-              _(g, u + M * 1.6, M * 5.4 - (M ? 0 : 8)),
-              _(x, u + M * 1.6, M * 5.4 - (M ? 0 : 8)),
-              _(x, u + M * 1.6 + 1.6, M * 5.4 + 4.2),
-              _(g, u + M * 1.6 + 1.6, M * 5.4 + 4.2),
-              d % 2 ? [0.2, 0.22, 0.24] : [0.24, 0.26, 0.28],
-              0.03,
-            ),
-              p.quad(
-                _(g, u + M * 1.6 + 1.5, M * 5.4 + 4.2),
-                _(x, u + M * 1.6 + 1.5, M * 5.4 + 4.2),
-                _(x, u + M * 1.6 + 1.7, M * 5.4 + 5.4),
-                _(g, u + M * 1.6 + 1.7, M * 5.4 + 5.4),
-                M % 2 ? n : [1, 0.94, 0.78],
-                d % 3 ? 0.9 : 0.35,
-              ));
-          if (
-            (p.beam(_(g, u - 0.4, -2), _(g, u + 8, 24), 0.35, [0.42, 0.44, 0.46], 0.06),
-            p.quad(_(g, u + 8, 24), _(x, u + 8, 24), _(x, u - 26, 31), _(g, u - 26, 31), [0.3, 0.32, 0.35], 0.08),
-            p.quad(_(x, u + 8, 24), _(g, u + 8, 24), _(g, u - 26, 31), _(x, u - 26, 31), [0.45, 0.47, 0.5], 0.45),
-            p.beam(_(g, u + 8.2, 24.4), _(x, u + 8.2, 24.4), 0.25, n, 1.4),
-            d % 6 === 0)
-          ) {
-            let M = _(g, u + 5, 46);
-            p.beam(_(g, u + 11, -4), M, 0.55, [0.32, 0.34, 0.36], 0.05);
-            for (let y = -2; y <= 2; y++)
-              for (let S = 0; S < 2; S++)
-                p.box(M[0] + Math.cos(g) * y * 1.5, M[1] + S * 1.5, M[2] - Math.sin(g) * y * 1.5, 0.6, 1.1, 0.3, g, [1, 1, 1], 1.8);
-            (f.g.bill(...M, 18, [0.7, 0.8, 0.95]), f.g.bill(...M, 6, [1, 1, 1]));
-          }
-        }
-        (f.g.bill(c, m + 30, h, u * 1.1, [0.16, 0.2, 0.26]), s.occupy(c, h, u + 11, u + 11, 0), s.off(f));
       }
     }
   }
@@ -26097,7 +24963,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           }
         this.T = { x: o, z: c, c: l, nx: h, nz: u, h: f };
         let p = new rn(),
-          v = t.theme === "park" || t.theme === "stadium",
+          v = t.theme === "palast",
           d = this.r,
           g = (y, S) => {
             let b = 0.8 + (0.4 * (((Math.sin(y * 12.9 + S * 78.2) * 43758.5) % 1) + 1)) / 2;
@@ -27198,6 +26064,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               (i.ch(0.12) && this.wat(r + 10, n, -30) && this.boat(r + 10, n, i), (r += 16));
               continue;
             }
+            let bau = this.sonderbau(r, n, hv, i);
+            if (bau) {
+              r += bau;
+              continue;
+            }
             let a = i.pick(e.mix),
               l = Math.abs(t.at(r + 8, {}).sl),
               o = l > 0.1 ? 9.5 : l > 0.06 ? 13 : 99,
@@ -27236,7 +26107,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               let M = this.at(r + c / 2, n * (p + 1.5));
               if (this.near(M[0], M[2]) > 3 && this.free(M[0], M[2], 1, 1, 0, 3)) {
                 let y = this.on(this.C(r), M[1] - 0.6);
-                (Xr(y.s, y.g, M[0], M[2], i, r + c / 2, e, 1.1), this.off(y));
+                (e.kirsche && i.ch(0.4) ? kirsche(y, M[0], M[2], i, r + c / 2, 1.25) : Xr(y.s, y.g, M[0], M[2], i, r + c / 2, e, 1.1), this.off(y));
               }
               if (i.ch(0.5)) {
                 let y = this.at(r + c / 2, n * (p + i.r(8, 16)));
@@ -27294,6 +26165,30 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               (r += c + (a === "bld" ? (i.ch(0.1) ? i.r(2, 4) : 0) : i.r(1, 5))));
           }
         }
+      }
+      sonderbau(r, n, hv, i) {
+        let e = this.th.sb;
+        if (!e || !i.ch(this.lo ? this.th.sbr * 0.6 : this.th.sbr)) return 0;
+        let t = this.tr,
+          a = [];
+        for (let k in e) k !== this._letzt && (!hv || BAUTEN[k].hoch) && a.push(...Array(e[k]).fill(k));
+        let k = i.pick(a),
+          b = BAUTEN[k],
+          s = r + b.b / 2;
+        if (s + b.b / 2 > t.L - 6) return 0;
+        let L = t.at(s, {}),
+          q = n * ((n < 0 ? L.wL : L.wR) + (hv ? 2.6 : 5.5) + b.a + b.t / 2),
+          x = L.x + L.nx * q,
+          z = L.z + L.nz * q;
+        if (Math.abs(L.sl) > 0.09 || (this.park && Math.hypot(x - this.park[0], z - this.park[1]) < 300)) return 0;
+        if (!this.free(x, z, b.b / 2 - 0.2, b.t / 2, L.h + Math.PI / 2, hv ? 1.2 : 2.5)) return 0;
+        this.occupy(x, z, b.b / 2, b.t / 2, L.h + Math.PI / 2);
+        let u = hv ? t.g[L.i] - 0.05 : Math.max(this.yy(r + b.b * 0.2), this.yy(r + b.b * 0.8)) - 0.05,
+          C = this.on(this.C(s), u);
+        this._c = C;
+        let o = bauer(this, C, s, x, z, b.b, b.t, L, n, i, u);
+        ((o.sd = n), (o.hb = hv ? Math.max(0, this.yy(s) - u) : 0), b.f(o), this.off(C), (this._letzt = k));
+        return b.b + i.r(0, 1.5);
       }
       house(t, e, i, n, r, a, l, o, c, h, u) {
         let f = t.s,
@@ -27824,7 +26719,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           (this.on(v, g),
             this.body(v, h, u, f, m, o.h, g - 8, g + p, e.pick(i.styles.filter((x) => x < 3).concat(0)), d, -1, Ft(e.pick(i.tints)), g),
             p > 50 && v.g.bill(h, p + 1, u, 2.2, [1, 0.08, 0.05], 0.5),
-            p > 34 && e.ch(0.3) && v.s.box(h, p - 1.4, u, f / 2 + 0.1, 0.5, m / 2 + 0.1, o.h + Math.PI / 2, Ft(e.pick([i.acc, i.acc2])), 1.2, -1, !0),
+            p > 34 && e.ch(0.3) && v.g.bill(h, p - 2, u, 7, Ft(e.pick([i.acc, i.acc2])).map((x) => x * 0.35)),
             !this.lo && e.ch(0.4) && v.s.box(h, p, u, f * 0.2, e.r(2, 5), m * 0.2, o.h, [0.07, 0.08, 0.09]),
             this.off(v));
         }
@@ -27936,7 +26831,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             }
             for (let f of [-t.W * 0.85, -t.W * 0.45, -t.W * 0.15, t.W * 0.15, t.W * 0.45, t.W * 0.85]) {
               let m = this.at(n - 0.5, f);
-              (l.g.bill(m[0], 5.3, m[2], 2.4, [0.8, 0.85, 0.9]), c.box(m[0], 5.2, m[2], 0.25, 0.2, 0.16, a.h, [1, 1, 1], 1.8));
+              (l.g.bill(m[0], 5.3, m[2], 2, [0.4, 0.42, 0.46]), c.box(m[0], 5.2, m[2], 0.25, 0.2, 0.16, a.h, [1, 1, 1], 1.8));
             }
             let u = 18;
             for (let f = 0; f < u; f++)
@@ -27953,7 +26848,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
               let v = this.at(n + 4, f * (m + 2.6));
               (c.cyl(v[0], 0, v[2], 0.07, 6, 5, h, 0, n),
                 c.box(v[0], 5.8, v[2], 0.9, 0.5, 0.2, a.h, [1, 1, 0.95], 1.8),
-                l.g.bill(v[0], 6, v[2], 7, [0.75, 0.8, 0.9]));
+                l.g.bill(v[0], 6, v[2], 6, [0.26, 0.28, 0.32]));
             }
             this.off(l);
           };
@@ -28001,14 +26896,6 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         let t = this.tr,
           e = this.r,
           i = {
-            city: ["karton", "eimer", "kegel"],
-            port: ["tonne", "karton", "palette"],
-            lantern: ["karton", "eimer", "kiste"],
-            stadium: ["kegel", "eimer"],
-            terminal: ["eimer", "kegel", "karton"],
-            ring: ["kegel", "tonne"],
-            industry: ["tonne", "palette", "kiste"],
-            park: ["eimer", "kiste"],
             shuto: ["kegel", "karton"],
             bucht: ["kegel", "tonne"],
             neon: ["karton", "eimer", "kegel"],
@@ -28284,15 +27171,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       };
     (i.vinyl || []).forEach((E) => Yg(m, v, E.i, E.c, r, n));
     let M = (E, P, G, X, J, K, et, pt) => {
-        (E.save(),
-          E.translate(G, X),
-          E.scale(et ? -0.01 : 0.01, -0.01),
-          (E.font = `italic 800 ${J * 100}px "Saira Condensed",sans-serif`),
-          (E.textAlign = "center"),
-          (E.textBaseline = "middle"),
-          (E.fillStyle = K),
-          E.fillText(P, 0, 0, pt ? pt * 100 : void 0),
-          E.restore());
+        (E.save(), E.translate(G, X), E.scale(et ? -0.01 : 0.01, -0.01), marke(E, P, (pt || 1) * 100, K), E.restore());
       },
       y = i.decals || {},
       S = i.decalC || "#ffffff",
@@ -28303,7 +27182,19 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       ["quartL", m.left, c + 0.02, n.belt(c) - 0.1, 0.09, !0],
       ["quartR", m.right, c + 0.02, n.belt(c) - 0.1, 0.09, !1],
     ])
-      y[E] != null && P((et) => M(et, ms[y[E]], G, X, J, S, K, 1.1));
+      y[E] != null && P((et) => M(et, y[E], G, X, J, S, K, E[0] === "d" ? 0.86 : 0.46));
+    if (y.band != null)
+      for (let [E, P] of [[m.left, !0], [m.right, !1]])
+        E((G) => {
+          let X = c + h + 0.24,
+            J = o - h - 0.22,
+            K = 5;
+          for (let et = 0; et < K; et++) M(G, (y.band + et * 5) % MARKEN.length, gt(X, J, (et + 0.5) / K), 0.35, 0, S, P, ((J - X) / K) * 0.9);
+        });
+    y.hood != null &&
+      m.top((E) => {
+        (E.save(), E.translate((r.zw + l) / 2 + 0.05, 0), E.rotate(Math.PI / 2), E.scale(0.01, -0.01), marke(E, y.hood, r.W * 50, S), E.restore());
+      });
     let w = "rgba(0,0,0,.62)",
       A = "rgba(255,255,255,.13)";
     (v(m, (E, P) => {
@@ -28500,11 +27391,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             E.translate(r.zf + 0.17, 0),
             E.rotate(Math.PI / 2),
             E.scale(0.01, -0.01),
-            (E.font = '800 13px "Saira Condensed",sans-serif'),
+            (E.font = '800 13px ' + SCHRIFT),
             (E.textAlign = "center"),
             (E.textBaseline = "middle"),
             (E.fillStyle = "#fff"),
-            E.fillText(ms[y.wind], 0, 0, 100),
+            (E.fillStyle = "#fff"), E.fillText(ms[y.wind] + "  " + MARKEN[y.wind][4], 0, 0, 95),
             E.restore());
         }),
       y.back != null &&
@@ -28513,11 +27404,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             E.translate(r.zr - 0.18, 0),
             E.rotate(-Math.PI / 2),
             E.scale(0.01, -0.01),
-            (E.font = '800 11px "Saira Condensed",sans-serif'),
+            (E.font = '800 11px ' + SCHRIFT),
             (E.textAlign = "center"),
             (E.textBaseline = "middle"),
             (E.fillStyle = "#fff"),
-            E.fillText(ms[y.back], 0, 0, 90),
+            (E.fillStyle = "#fff"), E.fillText(ms[y.back] + "  " + MARKEN[y.back][4], 0, 0, 80),
             E.restore());
         }));
     let T = r.lh ?? r.hn - 0.135,
@@ -28533,147 +27424,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         ["#ffdf9f", "#80602c"],
         ["#1b1f22", "#3a4247"],
       ][z],
-      $ = ["#fff3d6", "#ffffff", "#ffffff", "#fff6e0", "#9cc8ff", "#ffc861", "#ffffff"][z],
-      F = (E, P, G, X) => {
-        let J = (at) => at.map((ct) => [G * ct[0], ct[1]]),
-          K,
-          et = [],
-          pt = e.b.hl;
-        if (
-          (pt === "round"
-            ? ((K = [
-                [0.4, T - 0.075],
-                [0.4, T + 0.05],
-                [0.5, T + 0.075],
-                [L + 0.1, T + 0.07],
-                [L + 0.1, T - 0.05],
-                [0.6, T - 0.08],
-              ]),
-              (et = [
-                [0.52, T, 0.058],
-                [0.68, T + 0.005, 0.045],
-              ]))
-            : pt === "slim"
-              ? ((K = [
-                  [0.36, T - 0.025],
-                  [0.38, T + 0.03],
-                  [L + 0.1, T + 0.065],
-                  [L + 0.1, T - 0.03],
-                  [0.6, T - 0.045],
-                ]),
-                (et = [
-                  [0.5, T, 0.032],
-                  [0.63, T + 0.004, 0.035],
-                ]))
-              : pt === "almond"
-                ? ((K = [
-                    [0.36, T - 0.05],
-                    [0.44, T + 0.03],
-                    [0.6, T + 0.075],
-                    [L + 0.1, T + 0.09],
-                    [L + 0.1, T + 0.01],
-                    [0.62, T - 0.06],
-                  ]),
-                  (et = [
-                    [0.5, T - 0.005, 0.044],
-                    [0.64, T + 0.018, 0.044],
-                  ]))
-                : pt === "blade"
-                  ? ((K = [
-                      [0.4, T - 0.07],
-                      [0.44, T - 0.01],
-                      [0.62, T + 0.09],
-                      [L + 0.1, T + 0.14],
-                      [L + 0.1, T + 0.05],
-                      [0.6, T - 0.06],
-                    ]),
-                    (et = [
-                      [0.53, T - 0.012, 0.04],
-                      [0.65, T + 0.036, 0.038],
-                    ]))
-                  : pt === "wedge"
-                    ? ((K = [
-                        [0.34, T - 0.05],
-                        [0.35, T + 0.025],
-                        [L + 0.1, T + 0.075],
-                        [L + 0.1, T - 0.045],
-                      ]),
-                      (et = [
-                        [0.45, T - 0.008, 0.036],
-                        [0.58, T + 0, 0.042],
-                        [0.69, T + 0.006, 0.032],
-                      ]))
-                    : pt === "tri"
-                      ? ((K = [
-                          [0.4, T - 0.09],
-                          [0.42, T + 0.05],
-                          [L + 0.1, T + 0.1],
-                          [L + 0.1, T + 0.03],
-                          [0.56, T - 0.09],
-                        ]),
-                        (et = [
-                          [0.49, T - 0.018, 0.05],
-                          [0.62, T + 0.025, 0.034],
-                        ]))
-                      : pt === "quad"
-                        ? ((K = [
-                            [0.34, T - 0.055],
-                            [0.34, T + 0.055],
-                            [L + 0.1, T + 0.055],
-                            [L + 0.1, T - 0.05],
-                          ]),
-                          (et = [
-                            [0.42, T, 0.046],
-                            [0.545, T, 0.052],
-                          ]))
-                        : ((K = [
-                            [0.4, T - 0.035],
-                            [0.4, T + 0.03],
-                            [L + 0.08, T + 0.045],
-                            [L + 0.08, T - 0.03],
-                          ]),
-                          (et = [
-                            [0.52, T, 0.028],
-                            [0.62, T, 0.028],
-                          ])),
-          r.hp && ((K = lampForm(r, T)), (et = r.li.map((at) => [at[0], T + at[1], at[2]]))),
-          z === 6 && (K = K.map((at, ct) => [at[0], at[1] > T + 0.02 ? at[1] - 0.02 - (0.72 - Math.min(0.72, at[0])) * 0.07 : at[1]])),
-          X)
-        ) {
-          (P.save(),
-            P.beginPath(),
-            J(K).forEach((at, ct) => (ct ? P.lineTo(...at) : P.moveTo(...at))),
-            P.closePath(),
-            P.clip(),
-            (P.fillStyle = $),
-            (P.globalAlpha = z === 2 || z === 6 ? 0.06 : r.hp ? 0.12 : 0.26),
-            P.fillRect(-1, 0, 2, 1.5),
-            (P.globalAlpha = 1));
-          for (let [at, ct, ht] of et) {
-            let vt = P.createRadialGradient(G * at, ct, 0, G * at, ct, ht * 1.5);
-            (vt.addColorStop(0, "#fff"),
-              vt.addColorStop(0.45, $),
-              vt.addColorStop(1, "rgba(0,0,0,0)"),
-              (P.fillStyle = vt),
-              P.fillRect(G * at - ht * 1.6, ct - ht * 1.6, ht * 3.2, ht * 3.2),
-              z === 3 && (P.beginPath(), P.arc(G * at, ct, ht * 0.95, 0, 7), (P.lineWidth = 0.012), (P.strokeStyle = "#e8f4ff"), P.stroke()));
-          }
-          P.restore();
-        } else {
-          (d(P, J(K), H[1]), P.save(), P.beginPath(), J(K).forEach((ct, ht) => (ht ? P.lineTo(...ct) : P.moveTo(...ct))), P.closePath(), P.clip());
-          let at = P.createLinearGradient(0, T - 0.08, 0, T + 0.09);
-          (at.addColorStop(0, H[1]),
-            at.addColorStop(0.55, H[0]),
-            at.addColorStop(1, "#1c2226"),
-            (P.globalAlpha = 0.75),
-            (P.fillStyle = at),
-            P.fillRect(-1, 0, 2, 1.5),
-            (P.globalAlpha = 1));
-          for (let [ct, ht, vt] of et)
-            (_(P, G * ct, ht, vt * 1.16, vt * 1.16, "#0c0f11"), _(P, G * ct, ht, vt, vt, "#aeb9bf"), _(P, G * ct, ht, vt * 0.6, vt * 0.6, "#eef4f7"));
-          (P.restore(), g(P, J([...K, K[0]]), 0.008, "rgba(0,0,0,.8)"));
-        }
-      };
+      $ = ["#fff3d6", "#ffffff", "#ffffff", "#fff6e0", "#9cc8ff", "#ffc861", "#ffffff"][z];
     (m.front((E) => {
       var $t;
       let P = (($t = i.paint.cooler) == null ? void 0 : $t.c) || "#8d979e",
@@ -28968,13 +27719,10 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         (E.fillStyle = "#14181b"),
         E.fillText("N8 " + e.id.slice(0, 4).toUpperCase(), 0, 0.4),
         E.restore());
-      if (e.b.hl !== "pop" || z) for (let Ct of [1, -1]) F(m, E, Ct, !1);
       if (r.mk) for (let Ct of [1, -1]) (x(E, Ct * r.mk[0], r.mk[1], r.mk[2] + 0.014, r.mk[3] + 0.014, 0.014, "#0b0d0f"), x(E, Ct * r.mk[0], r.mk[1], r.mk[2], r.mk[3], 0.012, "#d2dade"), x(E, Ct * (r.mk[0] + r.mk[2] * 0.3), r.mk[1], r.mk[2] * 0.4, r.mk[3], 0.012, "#c8741e"));
       if (r.trim) x(E, 0, 0.44, 1.7, 0.05, 0.012, "#15181b");
     }),
       p.front((E) => {
-        let auf = e.b.hl === "pop" && !z;
-        if (!auf) for (let P of [1, -1]) F(p, E, P, !0);
         for (let P of [1, -1])
           if (B === 0 && r.mo && !r.fg) continue;
           else if ([0, 1, 6, 10].includes(B)) {
@@ -28983,39 +27731,6 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             _(E, P * G, 0.19 + (X - 0.19) * Math.min(1, Math.max(0.62, (T - 0.125 - 0.19) / 0.25)), 0.024, 0.022, "#8a8170");
           }
       }));
-    let D = (E, P) =>
-      v(E, (G) => {
-        let X = l - 0.02,
-          J = l - 0.3,
-          K = [
-            [X + 0.1, T - 0.045],
-            [X + 0.1, T + 0.07],
-            [J + 0.06, T + 0.085],
-            [J, T + 0.05],
-            [J + 0.14, T - 0.03],
-          ],
-          hs = r.hs ?? 0.3;
-        if (r.hp && hs) {
-          let [yu, yo] = aussen(r.hp),
-            q = l - (r.ny || 0) * 0.75;
-          ((J = q - hs * 0.8), (K = glatt([[l + 0.1, T + yu], [l + 0.1, T + yo - 0.01], [q - hs * 0.45, T + yo + 0.012], [q - hs, T + yo - 0.012], [q - hs * 0.5, T + (yo + yu) * 0.5], [q - 0.06, T + yu]], 0.02)));
-        }
-        e.b.hl !== "pop" && !(r.hp && !hs) &&
-          (P
-            ? ((G.globalAlpha = 0.22), d(G, K, $), (G.globalAlpha = 1))
-            : (d(G, K, H[0]),
-              g(G, [...K, K[0]], 0.008, "rgba(0,0,0,.75)"),
-              d(
-                G,
-                [
-                  [J + 0.02, T + 0.045],
-                  [J + 0.08, T + 0.07],
-                  [J + 0.1, T + 0],
-                ],
-                "#b8641c",
-              )));
-      });
-    (D(m, !1), D(p, !0));
     let I = r.th ?? r.dk - 0.17,
       N = a.tl || 0,
       O = e.b.tl,
@@ -29086,7 +27801,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           r.tp && r.tp !== "none" && (ct = glatt(r.tp.map((ht) => [ht[0], I + ht[1]]))),
           r.tp && N === 0)
         )
-          return serienHeck(E, r, P, I, ct, G, w);
+          return (serienHeck(E, r, P, I, ct, G, w), ct);
         if (
           (0, N >= 3)
         ) {
@@ -29132,6 +27847,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             0.007,
             "rgba(0,0,0,.7)",
           );
+        return ct;
       };
     (m.rear((E) => {
       let P = E.createLinearGradient(0, 0.12, 0, 0.34);
@@ -29185,7 +27901,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         E.fillText("N8 " + e.id.slice(0, 4).toUpperCase(), 0, 0.4),
         (E.font = '700 5px "Saira Condensed",sans-serif'),
         (E.fillStyle = "rgba(225,232,236,.85)"),
-        E.fillText(e.name, -52, (G - (r.dk - 0.05)) * 100 + (O === "bar" ? 14 : 0)),
+        E.fillText(e.name, 0, -8.6),
         E.restore());
       let X = "#07090a";
       switch (U) {
@@ -29320,44 +28036,12 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             );
           break;
       }
-      (W(E, 1, !1), W(E, -1, !1));
     }),
       p.rear((E) => {
-        (W(E, 1, !0), W(E, -1, !0));
         let P = O === "bar" ? 0.5 : Math.max(0.64, I - 0.13);
         ((E.globalAlpha = 0.22), (E.fillStyle = "#fff6e0"), E.fillRect(-0.23, P - 0.04, 0.46, 0.08), (E.globalAlpha = 1));
-      }),
-      v(m, (E) => {
-        let P = -l,
-          G = [
-            [P - 0.05, I - 0.06],
-            [P - 0.05, I + 0.075],
-            [P + 0.24, I + 0.07],
-            [P + 0.3, I + 0.02],
-            [P + 0.2, I - 0.05],
-          ];
-        if (r.tp === "none") return;
-        if (r.tp) {
-          let [yu, yo] = aussen(r.tp),
-            q = P + (r.ny || 0.08) * 0.35;
-          G = glatt([[P - 0.05, I + yu], [P - 0.05, I + yo], [q + 0.16, I + yo - 0.005], [q + 0.24, I + yo - 0.03], [q + 0.14, I + yu + 0.01]], 0.02);
-        }
-        (d(E, G, N === 1 ? "#cfc4c4" : N === 2 || N >= 3 ? "#160607" : "#7d0c11"), g(E, [...G, G[0]], 0.007, "rgba(0,0,0,.7)"));
-      }),
-      v(p, (E) => {
-        let P = -l;
-        if (r.tp === "none") return;
-        d(
-          E,
-          [
-            [P - 0.05, I - 0.03],
-            [P - 0.05, I + 0.05],
-            [P + 0.2, I + 0.05],
-            [P + 0.24, I + 0],
-          ],
-          N >= 3 ? "#2a0201" : "#8a0b06",
-        );
       }));
+    return lampenBild(n.lampe, r, a, l, T, I, W);
   }
   function Yg(s, t, e, i, n, r) {
     let a = Me(e * 77 + 5),
@@ -30107,6 +28791,45 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       yb: (g) => 0.188 - 0.012 * (e.skirt ? 1 : 0) - (g > r + 0.4 ? 0.012 : 0),
     };
   }
+  /* Normalen über Nahtstellen hinweg mitteln: ruhige Spiegelungen im Lack */
+  function glaetten(u) {
+    let n = u.p.length / 3,
+      K = new Map(),
+      id = new Int32Array(n),
+      m = 0;
+    for (let i = 0; i < n; i++) {
+      let k = Math.round(u.p[i * 3] * 4000) + "," + Math.round(u.p[i * 3 + 1] * 4000) + "," + Math.round(u.p[i * 3 + 2] * 4000),
+        q = K.get(k);
+      (q === void 0 && K.set(k, (q = m++)), (id[i] = q));
+    }
+    let N = new Float32Array(m * 3),
+      norm = (A) => {
+        for (let i = 0; i < m; i++) {
+          let l = Math.hypot(A[i * 3], A[i * 3 + 1], A[i * 3 + 2]) || 1;
+          ((A[i * 3] /= l), (A[i * 3 + 1] /= l), (A[i * 3 + 2] /= l));
+        }
+        return A;
+      };
+    for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) N[id[i] * 3 + j] += u.n[i * 3 + j];
+    norm(N);
+    for (let g = 0; g < 2; g++) {
+      let M = N.slice();
+      for (let i = 0; i < n; i += 3)
+        for (let a = 0; a < 3; a++)
+          for (let b = 0; b < 3; b++) {
+            let x = id[i + a] * 3,
+              y = id[i + b] * 3,
+              d = N[x] * N[y] + N[x + 1] * N[y + 1] + N[x + 2] * N[y + 2];
+            if (a !== b && d > 0.8) for (let j = 0; j < 3; j++) M[x + j] += N[y + j] * 0.4;
+          }
+      N = norm(M);
+    }
+    for (let i = 0; i < n; i++) {
+      let x = id[i] * 3,
+        d = N[x] * u.n[i * 3] + N[x + 1] * u.n[i * 3 + 1] + N[x + 2] * u.n[i * 3 + 2];
+      if (d > 0.35) for (let j = 0; j < 3; j++) u.n[i * 3 + j] = N[x + j];
+    }
+  }
   function Jg(s, t, e = 1) {
     let i = s.b,
       n = Kg(i, t),
@@ -30242,10 +28965,11 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
             return [L[0] * z, L[1], L[2] + y * ((0.03 + 0.03 * (1 - (i.sq ?? 0.3))) * (1 - z * z) * (T < 10 ? 1 : 0.5) + ny * pf * pf * pf * (1 - z * z * z)), -1, L[4]];
         },
         0,
-        y < 0,
+        y > 0,
         !0,
       );
     }
+    e && glaetten(u);
     return (
       u.grid(
         m.length,
@@ -30403,19 +29127,22 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       s.box(D - 0.07 * F, w - 0.03, b + 0.01, 0.1, 0.018, 0.05, 2);
       let I = [0.15, 0.15, 0.13, 0.17][A],
         N = [0.105, 0.085, 0.09, 0.05][A];
-      s.hex(
-        [
-          [D - I / 2, w - N / 2, b - 0.03],
-          [D + I / 2, w - N / 2, b - 0.03],
-          [D + I / 2, w + N / 2, b - 0.03],
-          [D - I / 2, w + N / 2, b - 0.03],
-          [D - I * 0.42, w - N * 0.34, b + 0.075],
-          [D + I * 0.42, w - N * 0.34, b + 0.06],
-          [D + I * 0.42, w + N * 0.36, b + 0.06],
-          [D - I * 0.42, w + N * 0.36, b + 0.075],
-        ],
-        6,
-      );
+      {
+        let q = (v, k) => Math.sign(v) * Math.pow(Math.abs(v), k);
+        s.grid(
+          9,
+          13,
+          (O, U) => {
+            let W = (O / 8) * 1.5708,
+              E = (U / 12) * 6.2832,
+              P = q(Math.cos(W), 0.55);
+            return [D + (I / 2) * P * q(Math.cos(E), 0.6), w + (N / 2) * P * q(Math.sin(E), 0.6), b - 0.03 + 0.12 * Math.sin(W)];
+          },
+          6,
+          !0,
+        );
+        s.box(D, w, b - 0.032, I * 0.86, N * 0.78, 0.006, 3);
+      }
     }
     let T = (r.zw + l) / 2,
       L = (F) => e.top(F) + 0.008,
@@ -30905,18 +29632,18 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
   var i2 = `
 attribute vec3 aA;attribute float aW;
 uniform vec4 uWh;uniform vec4 uMo;uniform float uLow,uR;
-varying vec3 vO,vN,vP,vA,vNo;
+varying vec3 vO,vN,vP,vA,vNo,vV;
 void main(){vec3 p=position,n=normal;vA=aA;vO=p;vNo=n;
  if(aW>.5){float i=aW>4.5?aW-4.:aW;bool fr=i<2.5;float sx=(i==1.||i==3.)?1.:-1.;
   if(aW<4.5){float a=uMo.x,c=cos(a),s=sin(a);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);n=vec3(n.x,c*n.y-s*n.z,s*n.y+c*n.z);}
   if(fr){float c=cos(uMo.y),s=sin(uMo.y);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);}
   p+=vec3(sx*uWh.x,uR,fr?uWh.y:uWh.z);vO=vec3(9.);}
  else{float c=cos(uMo.z),s=sin(uMo.z);float y=p.y-.35;p=vec3(c*p.x-s*y,s*p.x+c*y+.35,p.z);c=cos(uMo.w);s=sin(uMo.w);y=p.y-.35;p=vec3(p.x,c*y-s*p.z+.35,s*y+c*p.z);p.y-=uLow;n=vec3(cos(uMo.z)*n.x-sin(uMo.z)*n.y,sin(uMo.z)*n.x+cos(uMo.z)*n.y,n.z);}
- vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*n);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vV=transpose(mat3(modelMatrix))*(cameraPosition-w.xyz);vN=normalize(mat3(modelMatrix)*n);gl_Position=projectionMatrix*viewMatrix*w;}`,
     n2 = `
 precision highp float;
 uniform sampler2D uAt,uEm,uEnv;uniform vec4 uPal[17];uniform vec3 uCol2,uNeon,uTint,uFog,uAmb,uSky,uLampC;uniform vec4 uLamp;uniform float uFin,uBrake,uHead,uGar,uFogD,uTime,uLh,uGl,uTail,uNos,uGy;uniform vec3 uFw;
-varying vec3 vO,vN,vP,vA,vNo;
+varying vec3 vO,vN,vP,vA,vNo,vV;uniform sampler2D uLa;uniform vec4 uLz;
 vec3 env(vec3 r,float b){vec2 u=vec2(atan(r.x,r.z)*.15915+.5,asin(clamp(r.y,-1.,1.))*.31831+.5);return textureLod(uEnv,u,b).rgb;}
 void main(){
  vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(!gl_FrontFacing)N=-N;
@@ -30936,6 +29663,18 @@ void main(){
  }
  if(k==16)emi=vec3(1.,.96,.86)*(.35+uHead*.9);
  if(k==15)emi=vec3(1.,.86,.5)*.9;
+ bool lampe=false;float lrand=0.;
+ if(k==0&&!glass&&(vO.z>uLz.x||vO.z<uLz.z)){
+  bool vo=vO.z>0.;float ax=abs(vO.x),sx=vO.x<0.?-1.:1.;vec2 q=vo?vec2((ax-.26)/.76,.5+(vO.y-uLz.y)/.54):vec2(ax/.98,.5+(vO.y-uLz.w)/.52);
+  if(q.x>.004&&q.x<.996&&q.y>.004&&q.y<.996){
+   float ry=vo?.5:0.;vec2 zm=vec2((q.x+2.)/3.,ry+q.y*.5);vec2 m=texture2D(uLa,zm).rg;
+   float kante=vo?smoothstep(uLz.x,uLz.x+.03,vO.z):smoothstep(uLz.z,uLz.z-.03,vO.z);float mk=smoothstep(.35,.65,m.r)*step(.5,kante);
+   if(mk>.02){vec3 vl=normalize(vV);float tz=max(.30,abs(vl.z));vec2 v2=vec2(vl.x*sx,vl.y)/tz*.045;vec2 qi=clamp(q-v2/(vo?vec2(.76,.54):vec2(.98,.52)),.004,.996);
+    vec3 inn=texture2D(uLa,vec2(qi.x/3.,ry+qi.y*.5)).rgb,le=texture2D(uLa,vec2((qi.x+1.)/3.,ry+qi.y*.5)).rgb;
+    lrand=max(m.g*smoothstep(.2,.6,m.g),1.-smoothstep(.5,1.,kante));
+    base=mix(base,mix(inn,vec3(.006),lrand),mk);lampe=mk>.5;gloss=1.;
+    emi=mix(emi,le*(vo?uHead*1.5:uTail*.9+uBrake*1.9)*(1.-lrand),mk);}
+  }}
  if(k==8)emi=vec3(1.,.05,.04)*(.15+uBrake*1.4);
  vec3 R=reflect(-V,N);float nv=clamp(dot(N,V),0.,1.),f5=pow(1.-nv,5.);
  // Umgebung und vorbeiziehende Laternen
@@ -30949,6 +29688,7 @@ void main(){
  dif+=uSky*.55*max(0.,dot(N,L1));
  vec3 c;
  if(glass){vec3 g=uTint;c=g*(.25+.35*hemi)+er*(.13+.9*f5)*mix(vec3(1.),g*3.+.35,.5)+uLampC*lamp*.35;c=mix(c,vec3(.80,.84,.86),smoothstep(.1,.45,deco));emi=vec3(0.);}
+ else if(lampe){c=base*(dif*.75+er*.28)*ao+(er*(.05+.75*f5)+uLampC*lamp*.3)*ao;}
  else{
   vec3 bc=base;if(k<2&&uFin>1.5&&uFin<2.5)bc=mix(base,uCol2,pow(1.-nv,1.6)*.85);
   c=bc*dif*ao;
@@ -30991,6 +29731,8 @@ void main(){
             ...Je,
             uAt: { value: null },
             uEm: { value: null },
+            uLa: { value: null },
+            uLz: { value: new ae() },
             uPal: { value: Array.from({ length: 17 }, () => new ae(1, 1, 1, 1)) },
             uCol2: { value: new Z() },
             uNeon: { value: new Z() },
@@ -31016,7 +29758,10 @@ void main(){
       ((this.cv = document.createElement("canvas")),
         (this.cv.width = this.cv.height = n),
         (this.ce = document.createElement("canvas")),
-        (this.ce.width = this.ce.height = n / 2));
+        (this.ce.width = this.ce.height = n / 2),
+        (this.cl = document.createElement("canvas")),
+        (this.cl.width = n >= 1024 ? 1536 : n >= 512 ? 768 : 384),
+        (this.cl.height = (this.cl.width / 3) * 2));
       let r = (a) => {
         let l = new di(a);
         return (
@@ -31031,6 +29776,9 @@ void main(){
       };
       ((this.ta = r(this.cv)),
         (this.te = r(this.ce)),
+        (this.tl = r(this.cl)),
+        (this.tl.premultiplyAlpha = !1),
+        (this.mat.uniforms.uLa.value = this.tl),
         (this.te.premultiplyAlpha = !1),
         (this.mat.uniforms.uAt.value = this.ta),
         (this.mat.uniforms.uEm.value = this.te),
@@ -31111,7 +29859,9 @@ void main(){
       (l.uTint.value.set(...p),
         (this.neonC = e.neon ? ir(yn[e.neon][1]) : [0, 0, 0]),
         this.under.material.uniforms.uS.value.set(n.W / 2 + a.flare * 0.6, n.L / 2),
-        Of(this.cv, this.ce, i, e, a),
+        (a.lampe = this.cl),
+        l.uLz.value.set(...Of(this.cv, this.ce, i, e, a)),
+        (this.tl.needsUpdate = !0),
         (this.ta.needsUpdate = !0),
         (this.te.needsUpdate = !0),
         this.neon(1));
@@ -31142,6 +29892,7 @@ void main(){
         this.mat.dispose(),
         this.ta.dispose(),
         this.te.dispose(),
+        this.tl.dispose(),
         this.under.geometry.dispose(),
         this.under.material.dispose());
     }
@@ -31175,22 +29926,13 @@ void main(){
           (s.fillStyle = "#ffb35a"),
           s.fillRect(t * 0.82, e * 0.4, 18, 16),
           (s.fillStyle = "#20282b"));
-        for (let n = 0; n < 9; n++) s.fillRect((n * t) / 9, e * 0.4, 7, e * 0.12);
         s.filter = "none";
       }))
     );
   }
-  function Wf(s = "city") {
+  function Wf(s = "neon") {
     if (nh[s]) return nh[s];
     let t = {
-      city: ["#ffb765", "#8fd0ff", "#ffe4b0", "#ff5a7a", "#5fe0c0"],
-      port: ["#ffa24a", "#ffcf8a", "#ff8a2a", "#d8e6ee"],
-      lantern: ["#ff6a3a", "#ff3d5c", "#ffc05a", "#ff86c0"],
-      stadium: ["#e8f4ff", "#a8d4ff", "#ffd38a"],
-      terminal: ["#a8ffd8", "#d8fff0", "#ffc26a", "#7fd8ff"],
-      ring: ["#ffb04a", "#ffd8a0", "#7fb8ff"],
-      industry: ["#ff9438", "#ffb868", "#ff5a2a", "#c8e0d0"],
-      park: ["#ffd08a", "#ffe8c0", "#9fd0ff"],
       shuto: ["#ff5a7a", "#5ad0ff", "#ffd08a", "#ffffff", "#b48aff", "#ffb04a"],
       bucht: ["#ffd9a8", "#8fd8ff", "#ff8ac0", "#ffffff"],
       neon: ["#ff3fa4", "#38d8ff", "#ffe04a", "#ffffff", "#8a6aff"],
@@ -31361,10 +30103,10 @@ void main(){
     ])
       for (let T = 0; T < 4; T++) r(w, T * 0.235, A, 0.34, 0.22, 16, [0.04, 0.042, 0.046]);
     for (let w of [-1, 1]) (n(w * 3.3, 0, -3.4, 0.3, 3.6, 0.3, [0.7, 0.52, 0.08]), n(w * 3.3, 0, -3.4, 0.8, 0.06, 1.1, [0.3, 0.33, 0.34]));
-    (n(-6.3, 0, 1.8, 1.5, 0.9, 0.8, [0.24, 0.36, 0.44]),
-      n(-6.3, 0.9, 1.8, 1.6, 0.06, 0.9, [0.62, 0.64, 0.62]),
-      n(-6.5, 0.96, 1.6, 0.5, 0.42, 0.06, [0.05, 0.06, 0.07]),
-      n(-6.5, 1, 1.635, 0.44, 0.34, 0.01, [0.35, 0.85, 0.95], 1));
+    (n(-6.3, 0, 5.3, 1.5, 0.9, 0.8, [0.24, 0.36, 0.44]),
+      n(-6.3, 0.9, 5.3, 1.6, 0.06, 0.9, [0.62, 0.64, 0.62]),
+      n(-6.5, 0.96, 5.1, 0.5, 0.42, 0.06, [0.05, 0.06, 0.07]),
+      n(-6.5, 1, 5.135, 0.44, 0.34, 0.01, [0.35, 0.85, 0.95], 1));
     for (let w of [-3.4, 0, 3.4])
       for (let A of [-3.2, 0, 3.2])
         (n(w, c - 0.62, A, 0.34, 0.08, 2.5, [0.55, 0.58, 0.57]),
@@ -32150,7 +30892,8 @@ void main(){
           for (let a of r.changedTouches) this.t.delete(a.identifier);
           this.active && this.eval();
         };
-      (addEventListener("touchstart", t, { passive: !1 }),
+      (addEventListener("touchstart", () => this.pult(!1), { passive: !0 }),
+        addEventListener("touchstart", t, { passive: !1 }),
         addEventListener("touchmove", t, { passive: !1 }),
         addEventListener("touchend", e),
         addEventListener("touchcancel", e));
@@ -32177,6 +30920,10 @@ void main(){
         Shift: "nos",
         e: "up",
         q: "down",
+        PageUp: "up",
+        PageDown: "down",
+        Control: "nos",
+        n: "nos",
       };
       (addEventListener("keydown", (r) => {
         let a = n[r.key] || n[r.key.toLowerCase && r.key.toLowerCase()];
@@ -32193,11 +30940,16 @@ void main(){
             l = a === 90 ? r.beta : a === 270 || a === -90 ? -r.beta : r.gamma;
           this.tilt = lt(l / 24, -1, 1);
         }),
-        addEventListener("blur", () => this.reset()));
+        addEventListener("blur", () => this.reset()),
+        this.pult(matchMedia("(hover:hover) and (pointer:fine)").matches));
     }
     reset() {
       (this.t.clear(), (this.keys = {}), (this.k = {}), (this.slide = 0));
       for (let t of this.btn) t.el.classList.remove("on");
+    }
+    /* Tastatur in Benutzung: Touch-Flächen ausblenden */
+    pult(t) {
+      this.desk !== t && ((this.desk = t), document.body.classList.toggle("desk", t), this.measure());
     }
     scan(t) {
       ((this.btn = [...t.querySelectorAll("[data-k]")].map((e) => ({ el: e, k: e.dataset.k, r: null }))), this.measure());
@@ -32252,6 +31004,7 @@ void main(){
       u: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h18L12 5z"/></svg>',
       d: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h18l-9 12z"/></svg>',
       pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>',
+      neu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12a7.500 7.500 0 1 0 2.500-5.600"/><path d="M8.500 1.500 7 7l5.600 1"/></svg>',
       cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4z"/></svg>',
     },
     s2 = (s) =>
@@ -32284,6 +31037,16 @@ void main(){
         "",
       )}${e.closed ? "" : `<circle cx="${-f.x}" cy="${-f.z}" r="${c * 1.2}" fill="none" stroke="var(--acc)" stroke-width="${c * 0.6}"/>`}<path d="M${-h.x + h.nx * c * 1.7} ${-h.z + h.nz * c * 1.7}L${-u.x} ${-u.z}L${-h.x - h.nx * c * 1.7} ${-h.z - h.nz * c * 1.7}Z" fill="var(--acc)"/></svg>`;
   }
+  var tastenTafel = (m, e, kurz) => {
+    let k = (...t) => t.map((q) => `<kbd>${q}</kbd>`).join(""),
+      Z = [["Lenken", k("\u2190", "\u2192") + " oder " + k("A", "D")]];
+    m === "drag" ? (Z = [["Spur wechseln", k("\u2190", "\u2192")], ["Gas", k("\u2191") + " oder " + k("W")], ["Schalten", k("E") + " hoch " + k("Q") + " runter"], ["Nitro", k("Umschalt")]])
+      : (e.auto || Z.push(["Gas", k("\u2191") + " oder " + k("W")]), Z.push(["Bremse", k("\u2193") + " oder " + k("S")], ["Drift", k("Leertaste")]),
+        m !== "drift" && Z.push(["Nitro", k("Umschalt")]), (e.gear !== "auto" || !kurz) && Z.push(["Schalten", k("E") + " hoch " + k("Q") + " runter"]), Z.push(["Zur\xFCcksetzen", k("R")]));
+    Z.push(["Kamera", k("C")], ["Pause", k("Esc")], ["Diese Tafel", k("H")]);
+    kurz || Z.push(["Men\xFC", k("\u2190", "\u2191", "\u2193", "\u2192") + " " + k("Enter")], ["Men\xFC zur\xFCck", k("Esc")]);
+    return `<div ${kurz ? 'id="tasten"' : 'class="tafel"'}>${Z.map((q) => `<div><span>${q[0]}</span><b>${q[1]}</b></div>`).join("")}</div>`;
+  };
   var Zn = (s, t = {}) =>
       `<div class="strip">${t.nob ? "" : `<button class="back" data-act="back" aria-label="Zur\xFCck">${on.back}</button>`}<h1 class="${t.big ? "big" : ""}">${s}</h1>${t.tabs || ""}<span class="sp"></span><span class="v n">${t.right ?? `Stil ${Yn()}`}</span><span class="v n">${Mn(Nt.d.money)}</span></div>`,
     Be = (s, t, e) =>
@@ -32294,7 +31057,7 @@ void main(){
           (this.el = je("#ui")),
           (this.hud = je("#hud")),
           (this.g = { tab: "perf", cat: "engine", sel: 0 }),
-          (this.q = { mode: "sprint", ort: 1, track: "t2", rev: 0, laps: 2, opps: 3, diff: 1, traffic: 3, car: "own" }),
+          (this.q = { mode: "circuit", track: "u1", rev: 0, laps: 2, opps: 7, diff: 1, traffic: 2, car: "own" }),
           document.addEventListener("click", (e) => {
             let i = e.target.closest("[data-act]");
             if (!i || i.disabled) return;
@@ -32350,7 +31113,7 @@ void main(){
           e = $c()[0];
         this.html(
           Zn("Nachtschicht", { nob: 1, big: 1 }) +
-            `<nav class="menu"><button class="pri" data-act="career"><b>Karriere</b><span>${t >= 111 ? "Alle 111 Events gewonnen" : `${t} von 111 Events gewonnen`}</span></button><button data-act="quick"><b>Schnelles Rennen</b><span>Alle Strecken, neu mit Tokio</span></button><button data-act="garage"><b>Garage</b><span>Tuning, Lack, Vinyl, Neon</span></button><button data-act="dealer"><b>Autohaus</b><span>${vi.filter((i) => i.unlock <= t).length} von 20 Autos verf\xFCgbar</span></button><button data-act="settings"><b>Einstellungen</b><span>Lenkung, Grafik, Ton</span></button></nav>`,
+            `<nav class="menu"><button class="pri" data-act="career"><b>Karriere</b><span>${t >= 111 ? "Alle 111 Events gewonnen" : `${t} von 111 Events gewonnen`}</span></button><button data-act="quick"><b>Schnelles Rennen</b><span>Alle Strecken und Rennarten</span></button><button data-act="garage"><b>Garage</b><span>Tuning, Lack, Vinyl, Neon</span></button><button data-act="dealer"><b>Autohaus</b><span>${vi.filter((i) => i.unlock <= t).length} von 20 Autos verf\xFCgbar</span></button><button data-act="settings"><b>Einstellungen</b><span>Lenkung, Grafik, Ton</span></button></nav>`,
           "main",
         );
       }
@@ -32359,7 +31122,7 @@ void main(){
         if (!t.length) {
           this.html(
             Zn("Karriere") +
-              '<div class="center"><h2 class="d" style="font-size:1.6rem">Die Stadt geh\xF6rt dir</h2><p>Alle 111 Events gewonnen. Im schnellen Rennen geht es weiter.</p></div>',
+              '<div class="center"><h2 class="d" style="font-size:1.6rem">Tokio geh\xF6rt dir</h2><p>Alle 111 Events gewonnen. Im schnellen Rennen geht es weiter.</p></div>',
             "career",
           );
           return;
@@ -32376,7 +31139,7 @@ void main(){
           h = e.tour
             ? [
                 ["Rennen", e.tour.map((u) => xs[u.mode]).join(", ")],
-                ["Wertung", "10, 6, 4 und 2 Punkte"],
+                ["Wertung", "10, 8, 6, 5, 4, 3, 2 und 1 Punkte"],
                 ["Preisgeld", Mn(e.cash)],
               ]
             : [
@@ -32400,9 +31163,10 @@ void main(){
           n = ["Leicht", "Normal", "Schwer"],
           r = e.type === "circuit" || e.type === "drift",
           a = t.car === "own" ? `${ze[Nt.d.car].name} (deiner)` : ze[t.car].name;
+        this.a.wagenZeigen(t.car);
         this.html(
           Zn("Schnelles Rennen") +
-            `<div class="main wide"><div class="scr" data-sc="q"><div class="set">${Be("Rennart", "mode", xs[t.mode])}${Be("Ort", "ort", t.ort ? "Tokio" : "Nachtstadt")}${Be("Strecke", "track", e.name)}${e.type === "circuit" || e.type === "sprint" ? Be("Richtung", "rev", t.rev ? "R\xFCckw\xE4rts" : "Normal") : ""}${r && t.mode !== "free" && t.mode !== "knockout" ? Be("Runden", "laps", t.laps) : ""}${["circuit", "knockout", "sprint", "drag"].includes(t.mode) ? Be("Gegner", "opps", t.opps) : ""}${t.mode !== "free" ? Be("St\xE4rke", "diff", n[t.diff]) : ""}${e.type === "circuit" || e.type === "sprint" ? Be("Verkehr", "traffic", ["Keiner", "Wenig", "Normal", "Viel"][t.traffic]) : ""}${Be("Auto", "car", a)}</div></div><div style="display:flex;flex-direction:column;min-height:0">${Zf(t.track, t.rev)}<p style="color:var(--mut);text-align:center">${lf[e.theme]}, ${((e.type === "sprint" || e.type === "drag" ? Kn(t.track, t.rev).raceLen : Kn(t.track, t.rev).L) / 1e3).toFixed(1).replace(".", ",")} km${e.echt ? '<br><small>Streckenverlauf \xA9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap-Mitwirkende</a>, ODbL' + (e.echt.y ? "; H\xF6hen: \u56FD\u571F\u5730\u7406\u9662, bearbeitet" : "") + "</small>" : ""}</p></div><div class="foot"><span class="sp">${t.car === "own" ? "Siege bringen etwas Geld und Stilpunkte." : "Leihwagen sind voll getunt."}</span><button class="btn" data-act="qgo">Rennen starten</button></div></div>`,
+            `<div class="main wide qk"><div class="scr" data-sc="q"><div class="set">${Be("Auto", "car", a)}${Be("Rennart", "mode", xs[t.mode])}${Be("Strecke", "track", e.name)}${e.type === "circuit" || e.type === "sprint" ? Be("Richtung", "rev", t.rev ? "R\xFCckw\xE4rts" : "Normal") : ""}${r && t.mode !== "free" && t.mode !== "knockout" ? Be("Runden", "laps", t.laps) : ""}${["circuit", "knockout", "sprint", "drag"].includes(t.mode) ? Be("Gegner", "opps", t.mode === "drag" ? Math.min(3, t.opps) : t.opps) : ""}${t.mode !== "free" ? Be("St\xE4rke", "diff", n[t.diff]) : ""}${e.type === "circuit" || e.type === "sprint" ? Be("Verkehr", "traffic", ["Keiner", "Wenig", "Normal", "Viel"][t.traffic]) : ""}</div>${e.echt ? '<small style="display:block;color:var(--mut);margin-top:.6rem;line-height:1.3">Streckenverlauf \xA9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap-Mitwirkende</a>, ODbL' + (e.echt.y ? "; H\xF6hen: \u56FD\u571F\u5730\u7406\u9662, bearbeitet" : "") + "</small>" : ""}</div><div class="qm">${Zf(t.track, t.rev)}<p>${lf[e.theme]}, ${((e.type === "sprint" || e.type === "drag" ? Kn(t.track, t.rev).raceLen : Kn(t.track, t.rev).L) / 1e3).toFixed(1).replace(".", ",")} km</p></div><div class="foot"><span class="sp"><b style="color:var(--pap)">${ze[t.car === "own" ? Nt.d.car : t.car].brand} ${ze[t.car === "own" ? Nt.d.car : t.car].name}</b><br>${MOTOR[t.car === "own" ? Nt.d.car : t.car].bau}, ${cf[ze[t.car === "own" ? Nt.d.car : t.car].drive]}. ${t.car === "own" ? "Dein Auto." : "Leihwagen, voll getunt."}</span><button class="btn" data-act="qgo">Rennen starten</button></div></div>`,
           "quick",
         );
       }
@@ -32411,7 +31175,7 @@ void main(){
         let e = Nt.d.set;
         this.html(
           Zn("Einstellungen", t === "pause" ? { right: "" } : {}) +
-            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p></div></div>`,
+            `<div class="main wide" style="grid-template-columns:1fr"><div class="scr" data-sc="s"><div class="set">${Be("Lenkung", "steer", { tasten: "Pfeiltasten", lenkrad: "Schieberegler", neigen: "Handy neigen" }[e.steer])}${Be("Gas", "auto", e.auto ? "Automatisch" : "Selbst dr\xFCcken")}${Be("Lenkhilfe", "assist", ["Aus", "Normal", "Stark"][e.assist])}${Be("Getriebe", "gear", e.gear === "auto" ? "Automatik" : "Von Hand")}${Be("Gegnerst\xE4rke", "cdiff", ["Leicht", "Normal", "Schwer"][e.diff])}${Be("Kamera", "cam", ["Nah", "Weit", "Motorhaube", "Sto\xDFstange"][e.cam])}${Be("Grafik", "q", { niedrig: "Niedrig", mittel: "Mittel", hoch: "Hoch" }[e.q])}${Be("Vibration", "vib", e.vib ? "An" : "Aus")}${Be("Musik", "music", e.music ? e.music + " %" : "Aus")}${Be("Ger\xE4usche", "sfx", e.sfx ? e.sfx + " %" : "Aus")}${Be("Musikst\xFCck", "song", e.song == null ? "Wechselnd" : dl[e.song].name)}${this.setFrom === "main" ? `<div class="st"><span>Spielstand</span><button class="btn sec" data-act="reset">${this.rs ? "Wirklich alles l\xF6schen?" : "L\xF6schen"}</button></div>` : ""}</div><p style="color:var(--mut);margin-top:.7rem">Wenn es ruckelt: Grafik auf Niedrig stellen. Die Aufl\xF6sung passt sich auch von selbst an.</p><h2 class="d" style="margin:1rem 0 .4rem">Tastenbelegung</h2>${tastenTafel("", { gear: "hand" })}</div></div>`,
           "settings",
         );
       }
@@ -32510,14 +31274,14 @@ void main(){
           let v = i.decals[t.cat];
           ((l =
             `<button class="opt ${v == null ? "sel" : ""}" data-act="dec:-1"><b>Leer</b></button>` +
-            ms.map((d, g) => `<button class="opt ${v === g ? "sel" : ""}" data-act="dec:${g}"><b>${d}</b></button>`).join("") +
+            ms.map((d, g) => `<button class="opt ${v === g ? "sel" : ""}" data-act="dec:${g}"><img class="mk" src="${markenBild(g)}" alt="${d}"></button>`).join("") +
             ["#ffffff", "#0a0b0d", "#ffd21f", "#ff3a2f", "#1fb4d8"]
               .map(
                 (d) =>
                   `<button class="sw ${(i.decalC || "#ffffff") === d ? "sel" : ""}" style="background:${d}" data-act="dcol:${d}" aria-label="Farbe ${d}"></button>`,
               )
               .join("")),
-            (c = `<p>Sechs Pl\xE4tze, sechzehn Aufkleber.</p>${this.a.dirty ? p(50) : ""}`));
+            (c = `<p>Acht Pl\xE4tze, 28 Marken.</p>${this.a.dirty ? p(50) : ""}`));
         } else
           t.tab === "neon"
             ? ((a = m("neon", "Unterboden", yn[i.neon || 0][0]) + m("pulse", "Pulsieren", i.pulse ? "An" : "Aus")),
@@ -32565,7 +31329,7 @@ void main(){
       }
       pause() {
         this.html(
-          '<div class="center veil"><h2 class="d" style="font-size:1.6rem">Pause</h2><div class="pm"><button class="btn" data-act="resume" style="color:var(--ink)">Weiterfahren</button><button class="btn sec" data-act="retry">Neu starten</button><button class="btn sec" data-act="psettings">Einstellungen</button><button class="btn sec" data-act="quit">Rennen verlassen</button></div></div>',
+          '<div class="center veil"><h2 class="d" style="font-size:1.6rem">Pause</h2><div class="pm"><button class="btn" data-act="resume" style="color:var(--ink)">Weiterfahren</button><button class="btn sec" data-act="retry">Neu starten</button><button class="btn sec" data-act="psettings">Einstellungen</button><button class="btn sec" data-act="quit">Rennen verlassen</button></div>' + tastenTafel(this.a.R && this.a.R.mode, Nt.d.set) + '</div>',
           "pause",
         );
       }
@@ -32593,7 +31357,7 @@ void main(){
                 : `<div class="k l" data-k="l" role="button" aria-label="Links">${on.l}</div><div class="k r" data-k="r" role="button" aria-label="Rechts">${on.r}</div>`;
         if (
           ((this.hud.className = r ? "man" : ""),
-          (this.hud.innerHTML = `<canvas id="map"></canvas><div class="pos"><b id="hp">1</b><span id="hn"></span></div><div class="tm n"><div id="h1"></div><div id="h2"></div></div><div id="feed"></div><div id="dr"></div><div id="st"></div><div id="mid"></div><canvas id="tach"></canvas>${i ? '<div id="heat"><span>Motor</span><i></i></div>' : ""}<button class="hb p" data-act="pause" aria-label="Pause">${on.pause}</button><button class="hb c" data-act="cam" aria-label="Kamera wechseln">${on.cam}</button>${a}${i ? `<div class="k up" data-k="up"><span>Hoch-<br>schalten</span></div><div class="k dn" data-k="down">${on.d}</div>` : '<div class="k brake" data-k="brake">Bremse</div><div class="k hand" data-k="hand">Drift</div>'}${r ? `<div class="k up" data-k="up">${on.u}</div><div class="k dn" data-k="down">${on.d}</div>` : ""}${e.auto && !i ? "" : '<div class="k gas" data-k="gas">Gas</div>'}${n ? "" : '<div class="k nos" data-k="nos">Nitro</div>'}`),
+          (this.hud.innerHTML = `<canvas id="map"></canvas><div class="pos"><b id="hp">1</b><span id="hn"></span></div><div class="tm n"><div id="h1"></div><div id="h2"></div></div><div id="feed"></div><div id="dr"></div><div id="st"></div><div id="mid"></div><canvas id="tach"></canvas>${i ? '<div id="heat"><span>Motor</span><i></i></div>' : ""}<button class="hb p" data-act="pause" aria-label="Pause">${on.pause}</button><button class="hb c" data-act="cam" aria-label="Kamera wechseln">${on.cam}</button>${i ? "" : `<button class="hb z" data-act="zurueck" aria-label="Zur\xFCck auf die Strecke">${on.neu}</button>`}${n ? "" : '<div id="nosb"><i></i><b>100</b><span>Nitro</span></div>'}${tastenTafel(t.mode, e, 1)}${a}${i ? `<div class="k up" data-k="up"><span>Hoch-<br>schalten</span></div><div class="k dn" data-k="down">${on.d}</div>` : '<div class="k brake" data-k="brake">Bremse</div><div class="k hand" data-k="hand">Drift</div>'}${r ? `<div class="k up" data-k="up">${on.u}</div><div class="k dn" data-k="down">${on.d}</div>` : ""}${e.auto && !i ? "" : '<div class="k gas" data-k="gas">Gas</div>'}${n ? "" : '<div class="k nos" data-k="nos">Nitro</div>'}`),
           (this.hud.style.display = "block"),
           e.auto && !i)
         ) {
@@ -32637,6 +31401,7 @@ void main(){
         }
         ((this.acc = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()),
           (this.nosEl = this.hud.querySelector(".nos")),
+          (this.nosB = this.hud.querySelector("#nosb")),
           (this.padEl = this.hud.querySelector(".pad i")),
           (this.fr = 0));
       }
@@ -32727,7 +31492,8 @@ void main(){
           r && (r.innerHTML = "");
         }
         if (
-          (this.nosEl && this.fr % 3 === 0 && this.nosEl.style.setProperty("--v", i.nos.toFixed(3)),
+          (this.fr % 3 === 0 && this.nosB && (this.nosB.style.setProperty("--v", i.nos.toFixed(3)), (this.nosB.children[1].textContent = Math.round(i.nos * 100)), this.nosB.classList.toggle("an", !!i.nosOn), this.nosB.classList.toggle("leer", i.nos < 0.08)),
+          this.nosEl && this.fr % 3 === 0 && this.nosEl.style.setProperty("--v", i.nos.toFixed(3)),
           this.padEl && (this.padEl.style.transform = `translateX(${(e.slideRaw || 0) * 5}rem)`),
           t.mode === "drag" && this.fr % 3 === 0)
         ) {
@@ -32859,6 +31625,7 @@ void main(){
           (this.last = 0),
           (this.orb = { y: 0.72, p: 0.16, d: 7.1, ty: 0.72, tp: 0.16, td: 7.1, x: 0, tx: 0 }),
           addEventListener("resize", () => this.resize()),
+          addEventListener("keydown", (n) => this.taste(n)),
           document.addEventListener("visibilitychange", () => {
             document.hidden ? this.pauseApp() : this.audio.resume();
           }),
@@ -32949,6 +31716,77 @@ void main(){
           try {
             navigator.vibrate(t);
           } catch {}
+      }
+      taste(t) {
+        if (t.ctrlKey && t.key !== "Control" || t.metaKey || t.altKey) return;
+        if (this.state === "race" || t.key.startsWith("Arrow") || t.key === "Enter") this.input.pult(!0);
+        let e = t.key.length === 1 ? t.key.toLowerCase() : t.key,
+          i = this.ui.el,
+          n = [...i.querySelectorAll("[data-act]")].filter((l) => !l.disabled && l.offsetParent !== null && !l.closest(".st .step"));
+        if (this.state === "race" && !this.paused && !n.length) {
+          if (t.repeat) return;
+          e === "c"
+            ? this.act("cam")
+            : e === "r"
+              ? this.act("zurueck")
+              : e === "Escape" || e === "p"
+                ? this.R.done || this.pause()
+                : (e === "h" || e === "F1") && (t.preventDefault(), document.querySelector("#tasten")?.classList.toggle("zu"));
+          return;
+        }
+        if (e === "Escape" || e === "Backspace" || (e === "p" && this.paused)) {
+          (t.preventDefault(), t.repeat || this.back());
+          return;
+        }
+        let r = [...n, ...i.querySelectorAll(".st:has(.step)")].filter((l) => l.offsetParent !== null),
+          a = document.activeElement,
+          g = r.includes(a) ? a : null,
+          f = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e];
+        if (f) {
+          t.preventDefault();
+          if (g && g.classList.contains("st") && f[0]) {
+            let l = [...r].indexOf(g);
+            (g.querySelectorAll(".step button")[f[0] < 0 ? 0 : 1].click(), this.fokus(l));
+            return;
+          }
+          let l = (g || i.querySelector(".sel,.pri") || r[0])?.getBoundingClientRect();
+          if (!g) return void this.waehle(i.querySelector("[data-act].sel,[data-act].pri") || r[0]);
+          let o = null,
+            c = 1e9;
+          for (let h of r) {
+            if (h === g) continue;
+            let u = h.getBoundingClientRect(),
+              m = u.left + u.width / 2 - l.left - l.width / 2,
+              p = u.top + u.height / 2 - l.top - l.height / 2,
+              v = m * f[0] + p * f[1],
+              d = f[0] ? Math.max(0, Math.max(l.top, u.top) - Math.min(l.bottom, u.bottom)) : Math.max(0, Math.max(l.left, u.left) - Math.min(l.right, u.right));
+            if (v < 4) continue;
+            let x = v + d * 3;
+            x < c && ((c = x), (o = h));
+          }
+          this.waehle(o);
+        } else if (e === "Enter" || e === " ") {
+          t.preventDefault();
+          if (t.repeat) return;
+          if (this.ui.scr === "title") return void i.querySelector("[data-act]").click();
+          let l = g || i.querySelector(".pm .btn,.dock .btn,.foot .btn,[data-act].pri,.btn");
+          if (!l) return;
+          let o = r.indexOf(l);
+          (l.classList.contains("st") ? l.querySelectorAll(".step button")[1].click() : l.click(), this.fokus(o));
+        }
+      }
+      waehle(t) {
+        t && (t.classList.contains("st") && (t.tabIndex = -1), t.focus({ preventScroll: !0 }), t.scrollIntoView({ block: "nearest", inline: "nearest" }));
+      }
+      /* nach dem Neuzeichnen denselben Platz wieder ansteuern */
+      fokus(t) {
+        let e = this.ui.scr;
+        setTimeout(() => {
+          if (this.ui.scr !== e) return;
+          let i = this.ui.el,
+            n = [...[...i.querySelectorAll("[data-act]")].filter((r) => !r.disabled && r.offsetParent !== null && !r.closest(".st .step")), ...i.querySelectorAll(".st:has(.step)")].filter((r) => r.offsetParent !== null);
+          this.waehle(n[t]);
+        }, 0);
       }
       back() {
         let t = this.ui.scr;
@@ -33117,6 +31955,9 @@ void main(){
           case "pause":
             this.pause();
             break;
+          case "zurueck":
+            this.state === "race" && this.R.state === "run" && !this.R.done && this.R.mode !== "drag" && !(this.R.t - (this.rz ?? -9) < 1.5 && this.R.t > (this.rz ?? 0)) && ((this.rz = this.R.t), this.R.reset());
+            break;
           case "resume":
             ((this.paused = !1),
               i.clear(),
@@ -33174,6 +32015,7 @@ void main(){
           quartR: [-1.95, 0.14, 5.4],
           wind: [-0.25, 0.34, 5.6],
           back: [2.9, 0.32, 5.8],
+          band: [-1.45, 0.08, 5.6],
           neon: [-0.9, 0.3, 7],
           v0: [-1.15, 0.16, 6.6],
         }[t] || [-0.62, 0.16, 7.1];
@@ -33185,10 +32027,17 @@ void main(){
       upd() {
         (this.show(Nt.d.car, this.pv), this.ui.garage());
       }
+      /* Einzelrennen: gewähltes Auto in der Garage zeigen */
+      wagenZeigen(t) {
+        if (t !== "own" && !this.loan) this.loan = { ...Zc("Leih" + t + Math.random(), 95), low: 3 };
+        if (this.zeigt === t && this.loanZ === this.loan) return;
+        (this.show(t === "own" ? Nt.d.car : t, t === "own" ? null : this.loan), (this.zeigt = t), (this.loanZ = this.loan), (this.orb.ty = -0.7), (this.orb.hold = 0));
+      }
       gasstoss(t) {
         this.audio.on && (this.audio.motor(t), (this.rv = { t: 0, r: 0.12 }));
       }
       show(t, e) {
+        this.zeigt = null;
         let i = e || Nt.d.cars[t] || Ei();
         (this.gcar.set(t, { ...i, low: Math.min(3, Nt.d.perf.susp || 0) }), (this.gcar.look2 = i), this.pv || this.accent());
       }
@@ -33249,19 +32098,17 @@ void main(){
               drag: ["drag"],
               free: ["circuit", "sprint", "drift"],
             },
-            o = () => Hn.filter((h) => l[n.mode].includes(h.type) && !!h.echt === !!n.ort).map((h) => h.id);
+            o = () => Hn.filter((h) => l[n.mode].includes(h.type)).map((h) => h.id);
           t === "mode"
             ? ((n.mode = r(["circuit", "knockout", "sprint", "drift", "drag", "trial", "free"], n.mode)), o().includes(n.track) || (n.track = o()[0]))
-            : t === "ort"
-              ? ((n.ort = n.ort ? 0 : 1), (n.track = o()[0]), (n.laps = n.ort ? 1 : 2))
-              : t === "track"
-              ? ((n.track = r(o(), n.track)), Oi[n.track].echt && Oi[n.track].type === "circuit" && (n.laps = 1))
+            : t === "track"
+              ? ((n.track = r(o(), n.track)), Oi[n.track].type === "circuit" && (n.laps = n.track === "t1" ? 1 : 2))
               : t === "rev"
                 ? (n.rev = n.rev ? 0 : 1)
                 : t === "laps"
                   ? (n.laps = r([1, 2, 3, 4, 5, 6, 8, 10], n.laps))
                   : t === "opps"
-                    ? (n.opps = r([1, 2, 3], n.opps))
+                    ? (n.opps = r([1, 2, 3, 4, 5, 6, 7], n.opps))
                     : t === "diff"
                       ? (n.diff = r([0, 1, 2], n.diff))
                       : t === "traffic"
@@ -33319,7 +32166,7 @@ void main(){
           o = Oi[e.track],
           c = Kn(e.track, e.rev),
           h = l.map((f, m) =>
-            this.opp(f, t.n, r, e.mode === "drift" ? [1, 0.84, 0.68][m] : a, e.mode === "drift" ? 0 : [0.012, -0.01, -0.03][m] || 0),
+            this.opp(f, t.n, r, e.mode === "drift" ? [1, 0.84, 0.68][m] : a, e.mode === "drift" ? 0 : [0.012, -0.01, -0.03, 0, -0.02, -0.045, -0.06][m] || 0),
           ),
           u = (c.closed ? c.L * e.laps : c.raceLen) / 1e3;
         this.launch({
@@ -33355,12 +32202,12 @@ void main(){
           c = ["Jola", "Moritz", "Dschinn", "Ruck", "Nadja", "Pavel", "Lux", "M\xFCcke", "Anouk", "Tilda", "Malu", "Bruno"].sort(
             () => Math.random() - 0.5,
           ),
-          h = ["trial", "free"].includes(t.mode) ? 0 : t.mode === "drift" ? 3 : t.opps,
+          h = ["trial", "free"].includes(t.mode) ? 0 : t.mode === "drift" || t.mode === "drag" ? Math.min(3, t.opps) : t.opps,
           u = t.mode === "knockout" ? Math.max(1, h) : t.laps,
           f = c
             .slice(0, h)
             .map((p, v) =>
-              this.opp(p, Math.max(12, a), a / 111, t.mode === "drift" ? [1, 0.84, 0.68][v] : o, t.mode === "drift" ? 0 : [0.012, -0.01, -0.03][v]),
+              this.opp(p, Math.max(12, a), a / 111, t.mode === "drift" ? [1, 0.84, 0.68][v] : o, t.mode === "drift" ? 0 : [0.012, -0.01, -0.03, 0, -0.02, -0.045, -0.06][v]),
             ),
           m = (l.closed ? l.L * u : l.raceLen) / 1e3;
         this.launch({
@@ -33563,7 +32410,7 @@ void main(){
           (e.p = de(e.p, e.tp, 5, t)),
           (e.d = de(e.d, e.td, 4, t)));
         let i = this.ui.scr,
-          n = { main: 0.17, first: 0.015, dealer: 0.015, garage: 0.015, title: 0 }[i] ?? 0,
+          n = { main: 0.17, quick: 0.19, first: 0.015, dealer: 0.015, garage: 0.015, title: 0 }[i] ?? 0,
           r = innerWidth / innerHeight > 1.9 ? 1 : 1.12,
           a = ["first", "dealer", "garage"].includes(i) ? 1.12 * r : 1,
           l = i === "garage" ? 0.12 : i === "title" ? -0.17 : 0.02;
@@ -33968,7 +32815,7 @@ void main(){
               (e.mid(n.n, "", 900, 1), i.play("count"));
               break;
             case "go":
-              (e.mid("Los!", "", 800, 1), i.play("go"), this.vib(60));
+              (setTimeout(() => document.querySelector("#tasten")?.classList.add("zu"), 7e3), e.mid("Los!", "", 800, 1), i.play("go"), this.vib(60));
               break;
             case "wall":
               if ((i.play(n.v > 9 ? "crash" : "bump", n.v), (this.cs.sh = Math.min(1, this.cs.sh + n.v * 0.06)), n.v > 3)) {
@@ -34145,7 +32992,7 @@ void main(){
         ) {
           ((h.length = 0), h.push(`Stilpunkte: ${ii(t.style)}`));
           let p = this.tour,
-            v = [10, 6, 4, 2];
+            v = [10, 8, 6, 5, 4, 3, 2, 1];
           r.list.forEach((x) => {
             let _ = x.me ? "Du" : x.name;
             p.pts[_] = (p.pts[_] || 0) + (t.mode === "drag" && x.out ? 0 : v[x.pos - 1] || 0);
@@ -34194,7 +33041,7 @@ void main(){
                   ["retry", "Nochmal", 1],
                 ]));
         else {
-          let p = t.mode === "free" ? 0 : Math.round(([260, 120, 60, 30][r.pos - 1] * (1 + sn() / 40)) / 10) * 10;
+          let p = t.mode === "free" ? 0 : Math.round((([260, 180, 120, 80, 50, 30, 20, 10][r.pos - 1] || 0) * (1 + sn() / 40)) / 10) * 10;
           (p && ((e.money += p), h.push(`Preisgeld: ${ii(p)} \u20AC`)),
             this.lvl(o, h),
             (u = a ? "Gewonnen" : t.me.out ? "Nicht im Ziel" : `Platz ${r.pos}`),
@@ -34252,5 +33099,6 @@ void main(){
         return ((e.colorSpace = Fe), new Pn({ map: e }));
       })());
   window.app = new sh();
+
   window.app.boot();
 })();

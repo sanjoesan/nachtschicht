@@ -57,4 +57,32 @@ button:active,.sel{transition:none}.menu button:active,.row:active{background:rg
 #heat{position:absolute;left:calc(50% - 9.4rem);bottom:1rem;width:.7rem;height:7rem;background:rgba(11,17,23,.55);border:1px solid var(--ln)}#heat i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#58b8ff,#ffd23a 60%,#ff3a3a);height:0}#heat span{position:absolute;top:-1.4rem;left:-1.2rem;width:3rem;text-align:center;font-size:.9rem;font-weight:600}
 @media (max-aspect-ratio:1/1){#rot{display:grid!important}}#rot{display:none;position:absolute;inset:0;z-index:20;background:var(--ink);place-items:center;text-align:center;font-size:1.3rem;padding:2rem}
 @media (prefers-reduced-motion:reduce){#feed div{animation-duration:1.9s;animation-timing-function:steps(1)}}
-.hoer{font:inherit;font-weight:600;color:var(--acc);background:none;border:0;border-bottom:2px solid;padding:.35rem 0;margin-left:.4rem;pointer-events:auto;cursor:pointer}</style></head><body><canvas id="c"></canvas><div id="hud"></div><div id="ui"></div><div id="msg"></div><div id="fade"></div><div id="rot">Dreh dein Handy ins Querformat.</div><script>
+.hoer{font:inherit;font-weight:600;color:var(--acc);background:none;border:0;border-bottom:2px solid;padding:.35rem 0;margin-left:.4rem;pointer-events:auto;cursor:pointer}.mk{display:block;width:6.6rem;height:auto}
+#hud .hb.z{right:calc(var(--sr) + 6.2rem)}
+#nosb{position:absolute;left:calc(50% + 6.7rem);bottom:.9rem;width:1.15rem;height:6.6rem;background:rgba(8,14,20,.72);border:2px solid rgba(233,240,241,.55);border-radius:.3rem;overflow:visible}
+#nosb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 2px),rgba(8,14,20,.85) calc(25% - 2px) 25%);z-index:1}
+#nosb i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--v,1)*100%);background:linear-gradient(0deg,#1c7dff,#5fe0ff)}
+#nosb b{position:absolute;left:1.6rem;bottom:1.15rem;font-size:1.25rem;line-height:1;text-shadow:0 1px 5px #000}
+#nosb span{position:absolute;left:1.6rem;bottom:0;font-size:.95rem;font-weight:600;line-height:1;text-shadow:0 1px 5px #000}
+#nosb.an i{background:linear-gradient(0deg,#ffffff,#8ff0ff)}#nosb.an{border-color:#8ff0ff}
+#nosb.leer{border-color:#ff5a4a}#nosb.leer b{color:#ff8a7a}
+#hud.end #nosb,#hud.end #tasten{display:none}
+.desk #hud .k{display:none}
+#tasten{display:none}
+.desk #tasten{display:block;position:absolute;left:var(--sl);bottom:1.1rem;background:rgba(8,14,20,.72);padding:.7rem .9rem;border-radius:.3rem;transition:opacity .4s}
+.desk #tasten.zu{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#tasten div,.tafel div{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;padding:.14rem 0}
+#tasten b,.tafel b{font-weight:500;white-space:nowrap}
+kbd{display:inline-block;min-width:1.7em;padding:.1em .42em;margin:0 .12em;border:1px solid rgba(233,240,241,.5);border-bottom-width:3px;border-radius:.28em;font:600 .95em/1.25 "Saira Condensed",sans-serif;text-align:center;background:rgba(233,240,241,.1)}
+.tafel{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.1rem 2.2rem}
+.veil .tafel{display:none}.desk .veil .tafel{display:grid;width:min(44rem,90vw);margin-top:1rem}
+.desk [data-act]:focus,.desk .st:focus{outline:3px solid var(--acc);outline-offset:2px}
+.main.qk{background:linear-gradient(90deg,rgba(11,17,23,.94) 0 23rem,rgba(11,17,23,0) 33rem);grid-template-columns:minmax(0,22rem) 1fr}
+.qk .set{grid-template-columns:1fr}.qk .st{min-height:2.45rem}
+.qm{justify-self:end;width:9.5rem;display:flex;flex-direction:column;min-height:0}
+.qm .map{max-height:8rem;height:auto;flex:0 1 8rem;filter:drop-shadow(0 0 5px #000)}
+.qm p{text-align:center;color:var(--pap);text-shadow:0 1px 4px #000;margin:.2rem 0 0;line-height:1.2}
+.qk .foot .sp{color:var(--mut);text-align:right;text-shadow:0 1px 4px #000}
+#map{right:calc(var(--sr) + 9.5rem)}
+body:has(#ui .veil) #tasten{visibility:hidden}
+</style></head><body><canvas id="c"></canvas><div id="hud"></div><div id="ui"></div><div id="msg"></div><div id="fade"></div><div id="rot">Dreh dein Handy ins Querformat.</div><script>
