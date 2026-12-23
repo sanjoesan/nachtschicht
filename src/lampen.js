@@ -53,18 +53,18 @@
       }
       if (z === 1 || z === 4) { c.strokeStyle = licht; c.lineWidth = .008; c.beginPath(); form.slice(0, form.length).forEach((q, i) => { let y = q[1] - .018; i ? c.lineTo(q[0], y) : c.moveTo(q[0], y); }); c.globalAlpha = .6; c.stroke(); c.globalAlpha = 1; }
     });
-    zelle(2, 0, () => { if (!form) return; pfad(form); c.fillStyle = "#f00"; c.fill(); c.lineWidth = .014; c.lineJoin = "round"; c.strokeStyle = "#0f0"; c.globalCompositeOperation = "lighter"; c.stroke(); c.globalCompositeOperation = "source-over"; });
+    zelle(2, 0, () => { if (!form) return; for (let P of r.hp === "c" && z !== 6 ? [form.slice(0, 25), form.slice(25)] : [form]) { pfad(P); c.fillStyle = "#f00"; c.fill(); c.lineWidth = .014; c.lineJoin = "round"; c.strokeStyle = "#0f0"; c.globalCompositeOperation = "lighter"; c.stroke(); c.globalCompositeOperation = "source-over"; } });
     /* ---- hinten */
     let ct = null;
     zelle(0, 1, () => { c.fillStyle = N === 1 ? "#cfc4c4" : N ? "#0b0c0e" : "#5a080d"; c.fillRect(-1, I - 1, 3, 2); ct = W(c, 1, !1); });
     zelle(1, 1, () => W(c, 1, !0));
     zelle(2, 1, () => {
       c.fillStyle = "#f00"; c.strokeStyle = "#0f0"; c.lineWidth = .013;
-      let U = r.tk === "quad" && !N ? r.tq.map((q) => ellPfad(q[0], I, q[1] * 1.12, q[1] * 1.12)) : ct ? [ct] : [];
+      let U = r.tg && !N ? [glatt(r.tg.map((q) => [q[0], I + q[1]]))] : r.tk === "quad" && !N ? r.tq.map((q) => ellPfad(q[0], I, q[1] * 1.12, q[1] * 1.12)) : ct ? [ct] : [];
       for (let P of U) { pfad(P); c.globalCompositeOperation = "source-over"; c.fill(); c.globalCompositeOperation = "lighter"; c.stroke(); }
       c.globalCompositeOperation = "source-over";
     });
     /* Schnittkanten: wie weit die Lampe um die Ecke läuft */
     let hs = r.hs || .3;
-    return [l - (r.ny || 0) * .75 - Math.max(.2, hs) * .95, T, -l + (r.ny || .08) * .35 + (r.tk === "quad" && !N ? .12 : .27), I];
+    return [l - (r.ny || 0) * .75 - Math.max(.2, hs) * .95, T, -l + (r.ny || .08) * .35 + (r.tk === "quad" && !N && !r.tg ? .12 : .27), I];
   }

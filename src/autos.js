@@ -286,7 +286,8 @@
         }
       };
     if (r.tk === "quad") {
-      for (let [x, R] of r.tq) { kreis(x, I, R * 1.12, an ? "#000" : "#0a0b0c"); linse(x, I, R * .96); ring(x, I, R * .62, .006, an ? "#ff7a60" : "#5c060a"); kreis(x, I, R * .3, an ? "#ffb09a" : "#a8242a"); an || ring(x, I, R * 1.08, .005, "rgba(255,255,255,.28)"); }
+      if (r.tg) { pfad(glatt(r.tg.map((q) => [q[0], I + q[1]]))); E.fillStyle = an ? "#000" : "#15171a"; E.fill(); }
+      for (let [x, R, fa] of r.tq) { if (fa) { kreis(x, I, R, an ? "#120400" : fa); ring(x, I, R * .96, .005, an ? "#000" : "#e8ecee90"); an || kreis(x, I, R * .4, "#ffffff40"); continue; } kreis(x, I, R * 1.12, an ? "#000" : "#0a0b0c"); linse(x, I, R * .96); ring(x, I, R * .62, .006, an ? "#ff7a60" : "#5c060a"); kreis(x, I, R * .3, an ? "#ffb09a" : "#a8242a"); an || ring(x, I, R * 1.08, .005, "rgba(255,255,255,.28)"); }
       return;
     }
     let xs = ct.map((q) => q[0]), ys = ct.map((q) => q[1]), a = Math.min(...xs), b = Math.min(.86, Math.max(...xs)), c = Math.min(...ys), d = Math.max(...ys), h = d - c, B = b - a;
@@ -308,6 +309,7 @@
       if (r.tk === "band") { box(a - .1, 1.1, I - .006, I + .006, tief); box(a + B * .55, a + B * .78, c - .1, I - .006, gelb); if (a > .1) box(a, a + B * .22, c - .1, I - .006, klar); }
       if (r.tk === "stack") { box(a - .1, 1.1, c + h * .42, c + h * .64, gelb); box(a - .1, 1.1, c + h * .28, c + h * .42, klar); linse(a + B * .5, d - h * .2, h * .16); }
       if (r.tk === "tri") { linse(a + B * .62, I + h * .12, h * .24); an || kreis(a + B * .42, I - h * .12, h * .13, klar); an || kreis(a + B * .72, I - h * .26, h * .12, gelb); }
+      if (r.tk === "drei") for (let [k, f] of [[.3, 0], [.56, 0], [.8, 1]]) { linse(a + B * k, I + h * .06, h * .27); an || !f || kreis(a + B * k, I + h * .06, h * .14, klar); }
       if (r.tk === "oval") { linse(a + B * .3, I, h * .27); linse(a + B * .7, I + h * .06, h * .29); an || kreis(a + B * .7, I + h * .06, h * .13, gelb); }
       if (!an) { let G = E.createLinearGradient(0, d, 0, c); G.addColorStop(0, "rgba(255,255,255,.34)"); G.addColorStop(.25, "rgba(255,255,255,.05)"); G.addColorStop(1, "rgba(0,0,0,.32)"); E.fillStyle = G; E.fillRect(-1.05, c - .1, 2.1, h + .2); }
     }
@@ -318,7 +320,7 @@
   var flanke = (E, r, n, Ra, vF, hF, g, x) => {
     let a = hF + Ra + .04, b = vF - Ra - .04, m = (a + b) / 2;
     if (r.sq >= .55) { let k = (o) => Array.from({ length: 13 }, (_, i) => { let z = gt(-n.Lh + .25, n.Lh - .35, i / 12); return [z, n.belt(z) - .165 + o]; }); g(E, k(0), .012, "rgba(0,0,0,.16)"); g(E, k(.012), .008, "rgba(255,255,255,.12)"); }
-    if (r.trim) { x(E, m, .43, b - a, .055, .012, "#15181b"); x(E, m, .452, b - a - .03, .008, .004, "rgba(255,255,255,.14)"); }
+    if (r.trim && !r.bau) { x(E, m, .43, b - a, .055, .012, "#15181b"); x(E, m, .452, b - a - .03, .008, .004, "rgba(255,255,255,.14)"); }
     if (r.vent === 1) for (let i = 0; i < 2; i++) g(E, [[b - .06 - i * .1, .6], [b - .1 - i * .1, .45]], .03, "#08090a");
     if (r.vent === 2) { let P = glatt([[a + .06, .42], [a + .02, .6], [a + .1, .63], [a + .17, .52]], .02); E.beginPath(); P.forEach((q, i) => (i ? E.lineTo(...q) : E.moveTo(...q))); E.closePath(); E.fillStyle = "#08090a"; E.fill(); }
     if (r.soft) { E.fillStyle = "#131518"; let z0 = r.zd - .1, z1 = r.zf - .05; E.beginPath(); E.moveTo(z0, n.belt(r.zd) + .015); E.lineTo(z0, 1.5); E.lineTo(z1, 1.5); E.lineTo(z1, n.belt(0) + .03); E.lineTo(r.zd + .1, n.belt(r.zd + .1) + .02); E.closePath(); E.fill(); }

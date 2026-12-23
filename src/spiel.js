@@ -21541,6 +21541,7 @@ void main() {
       },
     ];
   /*#include autos.js*/
+  /*#include autos_bau.js*/
   /*#include cockpit.js*/
   /*#include lampen.js*/
   function Vn(s, t = {}) {
@@ -27294,7 +27295,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       let pt = (at) => {
         (x(E, at, G - 0.115, 0.15, 0.028, 0.013, "rgba(0,0,0,.7)"), x(E, at, G - 0.111, 0.13, 0.012, 0.006, "rgba(255,255,255,.25)"));
       };
-      if ((pt(J + 0.14), r.dr === 4)) {
+      if (r.dr === 4) {
         let at = Math.max(r.zr + 0.02, c + h * 0.35);
         (g(
           E,
@@ -27308,7 +27309,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           0.0085,
           w,
         ),
-          pt(at + 0.13));
+          0);
       }
       (g(
         E,
@@ -27769,9 +27770,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           break;
       }
       E.restore();
-      let vt = r.trim ? 0.512 : Math.min(0.47, T - 0.135);
+      let vt = r.vy ?? (r.trim ? 0.512 : Math.min(0.47, T - 0.135));
       if (r.mk) for (let Ct of [1, -1]) (x(E, Ct * r.mk[0], r.mk[1], r.mk[2] + 0.014, r.mk[3] + 0.014, 0.014, "#0b0d0f"), x(E, Ct * r.mk[0], r.mk[1], r.mk[2], r.mk[3], 0.012, "#d2dade"), x(E, Ct * (r.mk[0] + r.mk[2] * 0.3), r.mk[1], r.mk[2] * 0.4, r.mk[3], 0.012, "#c8741e"));
-      if (r.trim) x(E, 0, 0.44, 1.7, 0.05, 0.012, "#15181b");
+      if (r.trim && !r.bau) x(E, 0, 0.44, 1.7, 0.05, 0.012, "#15181b");
       tokioSchild(E,e.id,vt);
     }),
       p.front((E) => {
@@ -27920,26 +27921,8 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           0.007,
           w,
         ),
-        r.t === "hatch" &&
-          (g(
-            E,
-            [
-              [-0.55, 0.6],
-              [-0.56, r.dk + 0.05],
-            ],
-            0.008,
-            w,
-          ),
-          g(
-            E,
-            [
-              [0.55, 0.6],
-              [0.56, r.dk + 0.05],
-            ],
-            0.008,
-            w,
-          )));
-      const plateY=Math.min(.56,I-.155);
+        0);
+      const plateY=r.py ?? Math.min(.56,I-.155);
       x(E,0,plateY,.475,.226,.041,"rgba(0,0,0,.32)");
       x(E,0,plateY+.109,.421,.015,.006,"rgba(0,0,0,.65)");
       tokioSchild(E,e.id,plateY);
@@ -28769,76 +28752,6 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       for (let n = -3; n <= 3; n++) i += Zg(s, t + (n * e) / 3);
       return i / 7;
     };
-  function Kg(s, t) {
-    let e = t.parts || {},
-      i = e.wide || 0,
-      n = s.L / 2,
-      r = n - (s.fo || 0.86),
-      a = r - s.wb,
-      l = [0.018, 0.055, 0.095][i],
-      fb = s.fb || [0, 0],
-      sm = s.sm ?? 0.09,
-      o = (t.low || 0) * 0.011,
-      c = [
-        [-n, s.dk - 0.1],
-        [-n + 0.07, s.dk - 0.015],
-        [Math.max(s.zd, -n + 0.12), s.dk],
-        [s.zr, s.H - (s.rd ?? 0.03)],
-        [gt(s.zf, s.zr, 0.42), s.H],
-        [s.zf, s.H - 0.02],
-        [s.zw, s.hc],
-        [(s.zw + n) / 2, gt(s.hc, s.hn, 0.42)],
-        [n - (s.nl ?? 0.16), s.hn - 0.015],
-        [n - (s.nl ?? 0.16) * 0.35, s.hn - 0.015 - (s.nd ?? 0.13) * 0.36],
-        [n, s.hn - (s.nd ?? 0.13)],
-      ].sort((g, x) => g[0] - x[0]),
-      h = [
-        [-n, s.dk - 0.13],
-        [-n + 0.2, s.dk - 0.05],
-        [s.zd, s.dk - 0.045],
-        [s.zr, s.bt + 0.005],
-        [0, s.bt - 0.005],
-        [s.zw, s.hc - 0.035],
-        [n - Math.max(0.2, (s.nl ?? 0.16) + 0.08), s.hn - 0.05],
-        [n, s.hn - (s.nd ?? 0.13) - 0.03],
-      ].sort((g, x) => g[0] - x[0]),
-      u = 2 * s.wr + 0.05 + 0.055,
-      f = (g) => zf(h, g, Math.min(0.12, sm * 1.4)),
-      m = (g) => {
-        let x = f(g),
-          _ = x;
-        for (let M of [r, a]) {
-          let y = Math.exp(-(((g - M) / 0.46) ** 2) * 1.15);
-          u > x && (_ = Math.max(_, gt(x, u, y)));
-        }
-        return _;
-      },
-      p = s.ft ?? (s.t === "sedan" ? 0.85 : s.t === "hatch" ? 0.82 : 0.77),
-      v = s.rt ?? 0.87,
-      d = s.hip ?? (s.t === "coupe" ? 0.034 : 0.012);
-    return {
-      b: s,
-      p: e,
-      Lh: n,
-      zF: r,
-      zR: a,
-      wide: i,
-      flare: l,
-      low: o,
-      fb,
-      top: (g) => Math.max(zf(c, g, sm), m(g) - 0.02),
-      belt: m,
-      hw(g) {
-        let x = s.W / 2,
-          _ = lt((n - g) / (s.fl ?? 0.5), 0, 1),
-          M = lt((g + n) / (s.rl ?? 0.42), 0, 1),
-          y = Math.exp(-(((g - (r + a) / 2 - 0.05) / 0.75) ** 2));
-        return x * (p + (1 - p) * Math.sqrt(1 - (1 - _) ** 2)) * (v + (1 - v) * Math.sqrt(1 - (1 - M) ** 2)) - d * y;
-      },
-      Ra: s.wr + 0.05,
-      yb: (g) => 0.188 - 0.012 * (e.skirt ? 1 : 0) - (g > r + 0.4 ? 0.012 : 0),
-    };
-  }
   /* Normalen über Nahtstellen hinweg mitteln: ruhige Spiegelungen im Lack */
   function glaetten(u) {
     let n = u.p.length / 3,
@@ -28878,168 +28791,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       if (d > 0.35) for (let j = 0; j < 3; j++) u.n[i * 3 + j] = N[x + j];
     }
   }
-  function Jg(s, t, e = 1) {
-    let i = s.b,
-      n = Kg(i, t),
-      { p: r, Lh: a, zF: l, zR: o, Ra: c, flare: h } = n,
-      u = new ih(),
-      f = i.wr,
-      m = [],
-      p = (y) => m.push(lt(y, -a, a)),
-      v = e ? 0.062 : 0.16;
-    for (let y = -a; y <= a + 0.001; y += i.L / Math.round(i.L / v)) p(y);
-    for (let y of [l, o]) {
-      let S = e ? 18 : 6;
-      for (let b = 0; b <= S; b++) p(y + c * Math.cos((Math.PI * b) / S) * 0.999);
-      (p(y - c - 0.004), p(y + c + 0.004));
-    }
-    for (let y of [0.012, 0.03, 0.06, 0.1, 0.16]) (p(a - y), p(-a + y));
-    for (let y of [i.zw, i.zf, i.zr, i.zd]) p(y);
-    if (e) for (let y = 1; y < 6; y++) (p(gt(i.zd, i.zr, y / 6)), p(gt(i.zf, i.zw, y / 6)));
-    (m.sort((y, S) => y - S), (m = m.filter((y, S) => S === 0 || y - m[S - 1] > 0.0035)));
-    let d = (y) => {
-        let S = 0,
-          b = 0;
-        for (let w of [l, o]) {
-          let A = Math.abs(y - w);
-          (A < c && (S = f + Math.sqrt(c * c - A * A)), (b = Math.max(b, 1 - be(c * 0.9, c + 0.2, A))));
-        }
-        return [S, b];
-      },
-      g = i.bp ?? (i.zf + i.zr) / 2 + (i.dr === 4 ? 0.02 : -0.12),
-      q = i.sq ?? 0.3,
-      cp = i.cp ?? i.zd,
-      backe = (y) =>
-        n.fb[0] * Math.exp(-(((y - l) / 0.5) ** 2)) + n.fb[1] * Math.exp(-(((y - o) / 0.55) ** 2)),
-      x = (y) => {
-        let S = n.hw(y),
-          [b, w] = d(y),
-          A = n.belt(y),
-          T = n.top(y),
-          L = n.yb(y),
-          z = [],
-          B = be(0.02, 0.24, T - A),
-          H = w * h,
-          bk = backe(y),
-          $ = (ct) => H * (1 - be(f + c + 0.02, f + c + 0.2, ct)),
-          F = (ct, ht, vt, $t) => z.push([ct, ht, y, vt ?? -1, $t ?? 1]),
-          D = Math.max(L, b),
-          I = Math.max(D + 0.05, gt(L, A, 0.45)),
-          N = be(a - 0.5, a, Math.abs(y)),
-          O = [
-            D,
-            Math.max(L + 0.05, D + 0.012),
-            Math.max(L + 0.15, D + 0.03),
-            Math.max(I, D + 0.06),
-            Math.max(A - 0.17, D + 0.09),
-            Math.max(A - 0.07, D + 0.1),
-            A - 0.012,
-          ],
-          U = [0.95, 0.982, 0.99, 1, 0.99, 0.962, 0.915].map((ct, ht) => gt(ct, [0.968, 0.985, 0.985, 0.992, 1, 0.996, 0.965][ht], q)),
-          W = [0.42, 0.6, 0.8, 1, 1, 1, 1];
-        for (let ct = 0; ct < 7; ct++) {
-          let ht = O[ct],
-            vt = b > 0 ? 0.55 + 0.45 * be(0, 0.12, ht - D) : 1;
-          F(S * U[ct] + $(ht) + bk * [0.6, 0.8, 0.95, 1, 1, 0.85, 0.6][ct], ht, -1, W[ct] * vt);
-        }
-        let E = i.rw,
-          P = (ct) => gt(S * 0.9, E, lt((ct - A) / (i.H - A), 0, 1)),
-          G = T - gt(0.004, 0.055, B),
-          X = gt(S * 0.8, P(G), B),
-          J = S * gt(0.895, 0.935, q) + bk * 0.3,
-          K = A,
-          et = (ct) => {
-            if (T - A < 0.03) return -0.2;
-            let ht = Math.min(ct - (A + 0.03), T - 0.062 - ct);
-            if (
-              ((ht = Math.min(ht, Math.abs(y - g) - (i.dr === 4 ? 0.05 : 0.045))),
-              (ht = Math.min(ht, i.zw - 0.1 - y, y - i.zd - 0.03, (y - cp - (i.cs || 0) * (ct - A)) * 0.8)),
-              i.dr === 4 && i.zr - cp > 0.12)
-            ) {
-              let vt = i.zr - 0.02;
-              ht = Math.min(ht, Math.abs(y - vt) - 0.055);
-            }
-            return ht;
-          };
-        for (let ct = 0; ct < 5; ct++) {
-          let ht = ct / 4,
-            vt = gt(K, G, ht),
-            $t = gt(J, X, ht) + Math.sin(ht * Math.PI) * 0.018 * B;
-          F($t, vt, et(vt));
-        }
-        let pt = (ct) => {
-            let ht = -0.2;
-            return (
-              y < i.zw + 0.05 && y > i.zf - 0.05 && (ht = Math.min(i.zw - 0.05 - y, y - i.zf - 0.05, X - 0.055 - ct)),
-              y < i.zr + 0.05 &&
-                y > i.zd - 0.08 &&
-                (ht = Math.max(ht, Math.min(i.zr - 0.05 - y, y - (i.zd + (i.t === "sedan" ? 0.05 : 0.1)), X - 0.06 - ct))),
-              ht
-            );
-          },
-          at = gt(0.022, 0.018, B);
-        for (let ct of [0.965, 0.86, 0.62, 0.32, 0]) {
-          let ht = X * ct;
-          const hood=be(i.zw,i.zw+.23,y)*(1-be(a-.39,a-.08,y));
-          const ridge=hood*Math.exp(-(((ct-.62)/.19)**2))*(i.ridge ?? (.012+.014*q));
-          F(ht, ridge + gt(G, T, Math.min(1, (1 - ct) * 3.2)) + at * (1 - ct * ct) - at * 0.3, pt(ht));
-        }
-        if (N > 0) {
-          let ct = Math.sign(y),
-            ht = be(a - 0.2, a, Math.abs(y));
-          for (let vt of z) {
-            let $t = vt[1],
-              Ct = ct > 0 ? ($t - 0.4) / 0.36 : ($t - 0.5) / 0.42;
-            vt[2] -= ct * ht * 0.055 * Ct * Ct;
-            let pf = vt[0] / (S || 1);
-            vt[2] -= ct * N * (ct > 0 ? (i.ny ?? 0.08) : (i.ny ?? 0.08) * 0.45) * pf * pf * pf;
-          }
-        }
-        return z;
-      },
-      _ = m.map(x),
-      M = _[0].length;
-    u.grid(m.length, M, (y, S) => _[y][S], 0, !0, !0);
-    for (let y of [1, -1]) {
-      let S = _[y > 0 ? m.length - 1 : 0],
-        b = S[3][0],
-        w = e ? [1,.94,.87,.79,.69,.57,.45,.34,.27,.21,.11,0] : [1,.86,.64,.4,.18,0];
-      u.grid(
-        w.length,
-        M,
-        (A, T) => {
-          let L = S[T],
-            z = w[A];
-          let pf = Math.min(1, L[0] / b),
-              ny = (i.ny ?? 0.08) * (y > 0 ? 1 : 0.45);
-            // Vertiefung für Kennzeichen und Grill. Rand der Haube bleibt bündig.
-            const recess = y<0 ? .045*(1-be(.19,.31,L[0]*z))*(1-be(.09,.18,Math.abs(L[1]-.54))) :
-              .029*(1-be(.47,.65,L[0]*z))*(1-be(.075,.17,Math.abs(L[1]-.31)));
-            return [L[0] * z, L[1], L[2] - y*recess + y * ((0.03 + 0.03 * (1 - (i.sq ?? 0.3))) * (1 - z * z) * (T < 10 ? 1 : 0.5) + ny * pf * pf * pf * (1 - z * z * z)), -1, L[4]];
-        },
-        0,
-        y > 0,
-        !0,
-      );
-    }
-    e && glaetten(u);
-    return (
-      u.grid(
-        m.length,
-        3,
-        (y, S) => {
-          let b = _[y][0];
-          return [[b[0], i.W * 0.36, 0][S], b[1] + [0, 0.004, 0.004][S], b[2], -1, 0.3];
-        },
-        9,
-        !1,
-        !0,
-      ),
-      jg(u, s, n, t, e),
-      e2(u, s, n, t, e),
-      { geo: u.geo(), S: n }
-    );
-  }
+  /*#include karosserie.js*/
   function jg(s, t, e, i, n) {
     let { b: r, p: a, Lh: l, zF: o, zR: c } = e,
       h = r.W / 2,
@@ -29063,15 +28815,15 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           4,
           (N, O) => {
             let U = N / I,
-              W = (h * (.89 + .09 * (r.ft ?? .85)) + x * .38) * U,
-              E = _ + M - ((r.ny ?? .1) + (1 - (r.ft ?? .85)) * .48) * U ** 3 - .03 * U * U,
+              rg = e.ring(0.2, U * 0.93),
               P = [
                 [-0.16, D],
                 [0, D],
                 [0, 0],
                 [-0.2, 0],
               ][O];
-            return [W, 0.165 + P[1], E + P[0], -1, 0.8];
+            let of = P[0] + M + 0.015;
+            return [N ? rg[0] + rg[2] * of : 0, 0.165 + P[1], rg[1] + rg[3] * of, -1, 0.8];
           },
           y,
           !1,
@@ -29082,20 +28834,9 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
         for (let N of [1, -1])
           for (let O = 0; O < (f === 12 ? 2 : 1); O++) {
             let U = 0.3 + O * 0.09,
-              W = h * 0.8 * N;
-            s.hex(
-              [
-                [W - 0.07 * N, U, l - 0.12],
-                [W + 0.1 * N, U + 0.01, l - 0.3],
-                [W + 0.1 * N, U + 0.022, l - 0.3],
-                [W - 0.07 * N, U + 0.012, l - 0.12],
-                [W - 0.06 * N, U - 0.015, l - 0],
-                [W + 0.075 * N, U - 0.005, l - 0.13],
-                [W + 0.075 * N, U + 0.007, l - 0.13],
-                [W - 0.06 * N, U - 0.003, l - 0],
-              ],
-              (N > 0, 7),
-            );
+              q = (y, w, of) => { let p = e.ring(y, w); return [N * (p[0] + p[2] * of), y, p[1] + p[3] * of]; },
+              k = [q(U, 0.46, -0.015), q(U + 0.02, 0.8, -0.015), q(U + 0.02, 0.8, 0.075), q(U, 0.46, 0.035)];
+            s.hex([...k, ...k.map((p) => [p[0], p[1] + 0.012, p[2]])], 7);
           }
     }
     let S = -l - 0.03;
@@ -29109,15 +28850,15 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
           4,
           (N, O) => {
             let U = N / D,
-              W = (h * (.86 + .1 * (r.rt ?? .85)) + x * .35) * U,
-              E = S - I + (.055 + .48 * (1 - (r.rt ?? .85))) * U ** 3,
+              rg = e.ring(0.2, 3 - U * 0.93),
               P = [
                 [0.15, 0.05],
                 [0, 0.05],
                 [0.02, 0],
                 [0.2, 0],
               ][O];
-            return [W, 0.185 + P[1], E + P[0], -1, 0.8];
+            let of = I + 0.02 - P[0];
+            return [N ? rg[0] + rg[2] * of : 0, 0.185 + P[1], rg[1] + rg[3] * of, -1, 0.8];
           },
           F,
           !0,
@@ -29148,7 +28889,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
                 [N + 0.004, 0],
                 [-0.05, 0],
               ][E];
-            return [h * 0.985 + J[0], 0.158 + J[1], G, -1, 0.75];
+            return [e.hwS(G, 0.2) + 0.004 + J[0], 0.158 + J[1], G, -1, 0.75];
           },
           I,
           !0,
@@ -29327,7 +29068,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
     let H = a.ex || 0,
       $ = (F, D, I, N, O = 1, U = 0) => {
         let W = n ? 24 : 8,
-          E = -l - 0.045 - (m ? 0.03 : 0);
+          E = -l + 0.012 - (m ? 0.05 : 0);
         for (let P = 0; P < W; P++) {
           let G = (P / W) * 6.2832,
             X = ((P + 1) / W) * 6.2832,
@@ -29365,6 +29106,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
   }
   function Qg(s, t, e, i, n) {
     if (!i) return;
+    if (typeof i === "string") return serienSpoiler(s, e, i, n);
     let { b: r, Lh: a } = e,
       l = r.W / 2,
       o = r.t === "hatch",
@@ -29705,7 +29447,7 @@ void main(){float d=vU.x,s=vU.y,W=vW;vec4 n1=texture2D(uN,vP.xz*.21),n2=texture2
       c = r.W / 2,
       h = r.wr,
       u = a.size || 0;
-    s.rr = h * (0.66 + 0.045 * u);
+    s.rr = h * (0.685 + 0.04 * u);
     let f = 0.2 + e.wide * 0.035,
       m = c - 0.035 - f / 2 + e.flare * 0.75 + 0.012 + Math.min(e.fb[0], e.fb[1]) * 0.8;
     ((e.wx = m), (e.wd = f));
@@ -29728,8 +29470,20 @@ void main(){vec3 p=position,n=normal;vA=aA;vO=p;vNo=n;
     n2 = `
 precision highp float;
 uniform sampler2D uAt,uEm,uEnv;uniform vec4 uPal[17];uniform vec3 uCol2,uNeon,uTint,uFog,uAmb,uSky,uLampC;uniform vec4 uLamp;uniform float uFin,uBrake,uHead,uGar,uFogD,uTime,uLh,uGl,uTail,uNos,uGy;uniform vec3 uFw;
-varying vec3 vO,vN,vP,vA,vNo,vV;uniform sampler2D uLa;uniform vec4 uLz;
+varying vec3 vO,vN,vP,vA,vNo,vV;uniform sampler2D uLa;uniform vec4 uLz,uIn,uIo;
 vec3 env(vec3 r,float b){vec2 u=vec2(atan(r.x,r.z)*.15915+.5,asin(clamp(r.y,-1.,1.))*.31831+.5);return textureLod(uEnv,u,b).rgb;}
+float kasten(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+/* Blick durch die Scheibe: Sitze, Armaturenbrett, Lenkrad und das Licht auf der anderen Seite */
+vec3 innen(vec3 o,vec3 d,vec3 w){
+ float ty=d.y>0.?(uIn.w-o.y)/d.y:(uIn.z-o.y)/d.y,tx=((d.x>0.?.6:-.6)-o.x)/d.x,te=min(ty,tx<.05?9.:tx);vec3 a=o+d*te;
+ bool frei=a.y>uIn.z+.03&&a.y<uIn.w-.05&&a.z<uIo.x+.1&&a.z>uIo.y-.1;
+ vec3 c=frei?env(w,1.)*.34:vec3(.012);float t=te;
+ for(int i=0;i<2;i++){float zs=i==0?uIn.x:uIn.y;if(zs<-5.)continue;float q=(zs-(o.y-uIn.z)*.22-o.z)/(d.z-d.y*.22+1e-4);if(q<.02||q>t)continue;vec3 p=o+d*q;float ax=abs(abs(p.x)-.35);float y=p.y-uIn.z;
+  float s=min(kasten(vec2(ax,y+.3),vec2(.23,.44),.09),kasten(vec2(ax,y-.235),vec2(.125,.075),.05));
+  if(s<0.){t=q;c=vec3(.045,.048,.054)*(.55+.45*smoothstep(-.1,.02,s))*(d.z>0.?.8:1.1)+env(vec3(0.,1.,0.),5.)*.05;}}
+ float qz=(uIo.x-.42-o.z)/(d.z+1e-4);if(qz>.02&&qz<t){vec3 p=o+d*qz;float r=length((p.xy-vec2(uIo.z*.35,uIn.z-.02))*vec2(1.,1.12));if(abs(r-.175)<.016||(r<.175&&abs(p.y-uIn.z+.03)<.02))c=vec3(.05,.052,.056);}
+ float qd=(uIn.z+.02-o.y)/d.y;if(d.y<0.&&qd<t){vec3 p=o+d*qd;if(p.z>uIo.x-.32)c=vec3(.028,.03,.034)+env(vec3(0.,1.,0.),5.)*.06;}
+ return c;}
 void main(){
  vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(!gl_FrontFacing)N=-N;
  int k=int(vA.x+.5);float ao=vA.z;vec4 pal=uPal[k];vec3 base=pal.rgb,emi=vec3(0.);float gloss=pal.a,metal=k==3||k==10||k==14?1.:0.;float clear=(k<2||(k>3&&k<8))?1.:0.;bool glass=false;float deco=0.;
@@ -29758,7 +29512,7 @@ void main(){
     vec3 inn=texture2D(uLa,vec2(qi.x/3.,ry+qi.y*.5)).rgb,le=texture2D(uLa,vec2((qi.x+1.)/3.,ry+qi.y*.5)).rgb;
     lrand=max(m.g*smoothstep(.2,.6,m.g),1.-smoothstep(.5,1.,kante));
     base=mix(base,mix(inn,vec3(.006),lrand),mk);lampe=mk>.5;gloss=1.;
-    emi=mix(emi,le*(vo?uHead*1.5:uTail*.9+uBrake*1.9)*(1.-lrand),mk);}
+    emi=mix(emi,le*(vo?uHead*1.5:uTail*.62+uBrake*1.9)*(1.-lrand),mk);}
   }}
  if(k==8)emi=vec3(1.,.05,.04)*(.15+uBrake*1.4);
  vec3 R=reflect(-V,N);float nv=clamp(dot(N,V),0.,1.),f5=pow(1.-nv,5.);
@@ -29781,7 +29535,7 @@ void main(){
  vec3 dif=mix(uAmb,uSky,hemi)*(.55+.45*ao)+uLampC*pool*max(0.,N.y*.8+.2)*(uGar>.5?1.:.62);
  dif+=uSky*.55*max(0.,dot(N,L1));
  vec3 c;
- if(glass){vec3 g=uTint;c=g*(.25+.35*hemi)+er*(.13+.9*f5)*mix(vec3(1.),g*3.+.35,.5)+uLampC*lamp*.35;c=mix(c,vec3(.80,.84,.86),smoothstep(.1,.45,deco));emi=vec3(0.);}
+ if(glass){vec3 g=uTint;c=innen(vO,-normalize(vV),-V)*min(g*15.,vec3(1.))*(uGar>.5?1.5:1.)+g*.12*hemi+er*(.13+.9*f5)*mix(vec3(1.),g*3.+.35,.5)+uLampC*lamp*.35;c=mix(c,vec3(.80,.84,.86),smoothstep(.1,.45,deco));emi=vec3(0.);}
  else if(lampe){c=base*(dif*.75+er*.28)*ao+(er*(.05+.75*f5)+uLampC*lamp*.3)*ao;}
  else{
   vec3 bc=base;if(k<2&&uFin>1.5&&uFin<2.5)bc=mix(base,uCol2,pow(1.-nv,1.6)*.85);
@@ -29827,6 +29581,8 @@ void main(){
             uEm: { value: null },
             uLa: { value: null },
             uLz: { value: new ae() },
+            uIn: { value: new ae() },
+            uIo: { value: new ae() },
             uPal: { value: Array.from({ length: 17 }, () => new ae(1, 1, 1, 1)) },
             uCol2: { value: new Z() },
             uNeon: { value: new Z() },
@@ -29913,7 +29669,7 @@ void main(){
       }
       let a = this.S,
         l = this.mat.uniforms;
-      (l.uWh.value.set(a.wx, a.zF, a.zR, 0), (l.uR.value = n.wr), (l.uLh.value = a.Lh), (l.uLow.value = a.low));
+      (l.uWh.value.set(a.wx, a.zF, a.zR, 0), (l.uR.value = n.wr), (l.uLh.value = a.Lh), (l.uLow.value = a.low), l.uIn.value.set(n.bp - 0.3, n.dlo2 ?? (n.dr === 4 || n.t === "hatch" ? n.bp - 1.12 : n.soft ? -9 : n.bp - 1.02), n.bau.b[2] - 0.02, n.H - 0.03), l.uIo.value.set(n.zw + 0.05, n.zd + 0.2, cockpitSeite(t), 0));
       let o = e.paint,
         c = ir(o.body.c),
         h = (v, d, g) => l.uPal.value[v].set(d[0], d[1], d[2], g),
