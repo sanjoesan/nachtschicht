@@ -21543,6 +21543,7 @@ void main() {
   /*#include autos.js*/
   /*#include autos_bau.js*/
   /*#include cockpit.js*/
+  /*#include innenraum.js*/
   /*#include lampen.js*/
   function Vn(s, t = {}) {
     let e = (f) => {
@@ -32248,9 +32249,9 @@ void main(){
           this.world.step(o, this.wt),
           this.world.update(this.cam, grafikStufe(Nt.d.set.q) === "niedrig" ? 430 : 650),
           this.fernstufen(),
+          cockpitHUD(this.ui, this),
           this.gfx.render(this.sc, this.cam, { bloom: 1, P: this.mP, N: this.mN }),
           this.ui.tick(e, this.input),
-          cockpitHUD(this.ui, this.cfg.car, e, Nt.d.set.cam),
           this.sound(t));
       }
       raceCam(t, e) {
@@ -32286,16 +32287,16 @@ void main(){
         if (l >= 2 && !b && !w) {
           let innen = l === 4, H = n.pp || 0,
             $ = l === 2,
-            F = innen ? .12 : $ ? S.zw - 0.02 : y.Lh + 0.06,
-            D = innen ? S.H - .235 - y.low : $ ? S.hc + 0.27 - y.low : 0.52,
+            AU = innen ? KOCKPITAUGE(this.cfg.car) : null, F = innen ? AU[2] : $ ? S.zw - 0.02 : y.Lh + 0.06,
+            D = innen ? AU[1] - y.low : $ ? S.hc + 0.27 - y.low : 0.52,
             I = this._up || (this._up = new Z()),
-            N = this.cars[0].pt(innen ? cockpitSeite(this.cfg.car) * .32 : 0, D, F, this._cv || (this._cv = new Z()));
-          ((A = $ ? 0.09 : 0.12), r.position.set(N.x + p * 0.5, N.y + v * 0.5, N.z + p * 0.5));
+            N = this.cars[0].pt(innen ? AU[0] : 0, D, F, this._cv || (this._cv = new Z()));
+          ((A = innen ? 0.07 : $ ? 0.09 : 0.12), r.position.set(N.x + p * 0.5, N.y + v * 0.5, N.z + p * 0.5));
           let O = n.h + c * 0.22,
             U = 24;
           (r.up.set(Math.cos(n.h) * (-(n.lean || 0) * 0.5 - (n.rr || 0)), 1, -Math.sin(n.h) * (-(n.lean || 0) * 0.5 - (n.rr || 0))),
-            r.lookAt(N.x + Math.sin(O) * U, N.y - Math.tan(H) * U - (innen ? 1.28 : $ ? 1.7 : 0.4), N.z + Math.cos(O) * U),
-            (M += $ ? 4 : 8));
+            r.lookAt(N.x + Math.sin(O) * U, N.y - Math.tan(H) * U - (innen ? 3.4 : $ ? 1.7 : 0.4), N.z + Math.cos(O) * U),
+            (M += innen ? -7 : $ ? 4 : 8));
         } else {
           let z = (l === 1 ? 7.4 : 5.5) + u * 0.9 + f * 0.5,
             B = (l === 1 ? 2.45 : 1.78) + u * 0.12,
